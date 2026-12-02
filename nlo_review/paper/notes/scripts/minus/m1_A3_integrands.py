@@ -52,3 +52,34 @@ if __name__ == '__main__':
         (b45, b6a, b6b, b7) = out[1]
         print(f"|r|={rr:7.2f}: s*F45={1e-6*b45: .5f} s*F6a={1e-6*b6a: .5f} s*F6b={1e-6*b6b: .5f} | r^2 x [45 {rr**2*b45: .5f} 6a {rr**2*b6a: .5f} 6b {rr**2*b6b: .5f} 7 {rr**2*b7: .5f}] sum {rr**2*(b45+b6a+b6b+b7): .6f}"
               f"  (s=1e-4: {rr**2*sum(out[0]): .6f})")
+
+def F3u(s, r, K):
+    """commutator part of psi_g^{3u} (LM (3.58): emission of a gluon of plus momentum (1+s)K+ followed by the instantaneous
+    interaction with the source, final gluon (K+, K)); soft line = exchanged momentum r = k - K, plus s K+.  Zero in DR
+    (int d^2k k^j/k^2 = 0); per ds/s d^2r in units u:  (2+s)/(s(1+s)) (K+r).K/(K^2 (K+r)^2)."""
+    k = K + r
+    return (2 + s) / (s * (1 + s)) * (k @ K) / ((K @ K) * (k @ k))
+
+def F3d(s, r, K):
+    """commutator part of psi_g^{3d} (LM (G.17): emission of a gluon of plus momentum (1-s)K+ followed by the instantaneous
+    interaction with the source, final gluon (K+, K)); soft line = exchanged momentum r = K - p, plus s K+.  Zero in DR
+    (LM: 'vanishes after integration over p'); per ds/s d^2r in units u:  (2-s)/(s(1-s)) (K-r).K/(K^2 (K-r)^2)."""
+    p = K - r
+    return (2 - s) / (s * (1 - s)) * (p @ K) / ((K @ K) * (p @ p))
+
+def check_double_poles():
+    K = np.array([1.0, 0.0]); s = 1e-6
+    print("1/s parts (s*<F>, angular average at fixed |r|, units u, K=(1,0)):")
+    print("   plus momentum lost to the source:   45, 3u, sum   |  gained:   6a, 3d, sum   |  6b, 7")
+    for rr in (0.3, 0.8, 1.2, 3.0):
+        a = [s * angavg(f, s, rr, K) for f in (F45, F3u)]
+        b = [s * angavg(f, s, rr, K) for f in (F6a, F3d)]
+        c = [s * angavg(f, s, rr, K) for f in (F6b, F7)]
+        print(f"|r|={rr}: {a[0]: .5f} {a[1]: .5f} {a[0]+a[1]: .1e} | {b[0]: .5f} {b[1]: .5f} {b[0]+b[1]: .1e} | {c[0]: .1e} {c[1]: .1e}")
+    print("O(1) SO limits r^2 <F>(s->0) at large |r| (UV tails), units u per ds/s per d^2r:")
+    for rr in (30.0, 300.0):
+        vals = [rr ** 2 * angavg(f, s, rr, K) for f in (F45, F3u, F6a, F3d, F6b, F7)]
+        print(f"|r|={rr}: 45 {vals[0]: .4f} 3u {vals[1]: .4f} 6a {vals[2]: .4f} 3d {vals[3]: .4f} 6b {vals[4]: .4f} 7 {vals[5]: .4f}  sum {sum(vals): .4f}")
+
+if __name__ == '__main__':
+    check_double_poles()
