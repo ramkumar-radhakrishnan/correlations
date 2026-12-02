@@ -1,0 +1,143 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\renewcommand{\v}[1]{\bm{#1}}
+\newcommand{\ab}{\bar\alpha_s}
+\newcommand{\mf}[1]{\mathfrak{#1}}
+\newcommand{\dref}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\MSbar}{\overline{\rm MS}}
+\title{Dilute limit: the target-side cut on the light-cone energy (``$-$'' scheme)\\ instead of the plus momentum --- what can be done, what cannot,\\ and the $N_c$ dependence of the remainder}
+\author{verification note (scripts: \texttt{notes/scripts/minus/})}
+\date{2 December 2026}
+\begin{document}\sloppy
+\maketitle
+
+\noindent\fbox{\parbox{0.97\textwidth}{\textbf{Verdict.}
+\textbf{(1) The requested recomputation is not well defined as a row-by-row change of the cut, and was not carried out; no $C_-$ and no ${\rm DD}[D_-]$ are quoted.} Imposing ``light-cone energy of the soft gluon $<E$'' on the rows of Group~I as they enter the paper (and the momentum-space evaluation of \texttt{ref3\_dilute}/\texttt{dilute2}) does not define a regularisation: the rows are dimensionally regularised objects from which terms that vanish in dimensional regularisation (DR) have been dropped, and a cut on a transverse-momentum-dependent variable revives them. Three explicit instances, verified numerically (Sec.~\ref{sec:obst}): (i)~Row~I.IV has, at every $s=p^+/k^+$, an ultraviolet tail $\frac{2C_F}{\pi}\frac{1}{\v p^2}$ (SU(2) and SU(3), $10^{-6}$), cancelled point by point only by Row~I.I, which is scaleless and zero in DR for a point quark; (ii)~in the soft-line variables the commutator diagrams of $\mf A^{(3)}$ (Lublinsky--Mulian, unintegrated) have power terms $\propto\frac1s\theta(|\v r|<|\v K|)$ of the same sign, $-2$ for $\psi^{4+5}$ and $-2$ for $\psi^6$, which vanish in DR only by shift invariance and are cancelled point by point (to $10^{-5}$) only by the commutator parts of the instantaneous diagrams $\psi^{3u}$, $\psi^{3d}$, which vanish identically in DR and are not part of $\mf A^{(3)}$; with a cut on the soft line and without them the ``$-$'' scheme is power divergent, $\propto e^{L_-}$; (iii)~the commutator part of $\mf A^{(3)}$ has an uncancelled $N_c$ ultraviolet tail ($\frac{N_c}{\pi}\frac{1}{\v p^2}$ in Group~I/LO) that in DR is part of the pole of $\omega(\v K)\log\frac{k^+}{\Lambda}$; under an energy cut it produces $L_-^2$ and $\log\frac{\vee}{k^+}\,L_-$ terms unless cancelled by further DR-scaleless $N_c$ terms (self-energy/recombination remainder, normalisation of the dressed gluon) that the paper sets to zero by convention. DKL's Sec.~4.1 converts only the two-charge part of $\mf A^{(3)}$ (zero for a point quark), at fixed transverse momenta, and does not fix these issues.
+\textbf{(2) What is established for the ``$-$'' scheme} (Secs.~\ref{sec:real}--\ref{sec:conv}): the real emission with the energy cut equals the Fadin--Lipatov real emission identically (soft--collinear region uncut, strongly ordered region exactly multi-Regge); the scheme-conversion term becomes $\frac{\ab}{2}\log\v k^2\log(\v q_a^2\v q_b^2)$; and, exactly, ${\rm DD}[D_-]={\rm DD}[D_+]-{\rm DD}[\Theta]$, where $\Theta$ is the $\log\v p_*^2$ moment of the \emph{complete} target-side strongly-ordered integrand. If that integrand depends on $(\v p,\v q_b)$ only, the remainder is unchanged by the scheme. Explanation~(a) is therefore the statement ${\rm DD}[\Theta]={\rm DD}[D_+]\neq0$; it is neither excluded nor confirmed.
+\textbf{(3) Candidate (c), the $N_c$ dependence, is excluded exactly:} for a point quark every row of Group~I is proportional to $N_c$ except the anticommutator parts $w_2$, $d_2$ of Row~I.IV ($d$-symbol, $\delta=\frac{N^2-4}{4N}$), and these are scaleless and vanish identically in DR (Sec.~\ref{sec:nc}). Hence $C/\ab$, and ${\rm DD}[D]/\ab$, are independent of $N_c$; an $SU(2)$ evaluation gives ${\rm DD}[D]/\ab=-0.229\pm0.024$, $-0.18\pm0.07$, $+0.05\pm0.06$ on the three rectangles, identical to $SU(3)$. No run is needed.}}
+
+\section{Setting and the scheme that was to be used}\label{sec:setting}
+Notation as in \texttt{dilute\_complete.tex}: point-like quark projectile, dilute target at $O(u)$ in amplitude and conjugate amplitude, $\v q_a=\v k+\v l$ from the projectile, $\v q_b=-\v l$ from the target, $s=p^+/k^+$ for the soft line, $V=\log\frac{\vee}{k^+}$, $L=\log\frac{k^+}{\Lambda}$, $\ab=\frac{\alpha_sN_c}{\pi}$, $2\omega(\v q)=\ab[\frac2\epsilon-\log\frac{\v q^2}{\mu^2}]$, $d_\perp=2-\epsilon$, $\MSbar$. Plus scheme (the paper): $\Lambda<p^+<\vee$ for every soft line. Group I/LO $=2\omega(\v q_a)V+2\omega(\v q_b)L+\ab[(\frac2\epsilon-\log\frac{\v k^2}{\mu^2})L+L^2]+C_+$; $D_+\equiv C_+-\frac{\ab}{4}X+\frac{\ab}{2}\log\v k^2\log\frac{\v q_a^2}{\v q_b^2}$ (\texttt{dilute\_complete}, Eq.~(test); the constant $\frac{\ab\pi^2}{12}$ is irrelevant for double differences).
+
+\paragraph{Mixed scheme.} Projectile side unchanged, $p^+<\vee$; target side: instead of $p^+>\Lambda$, the soft line must have light-cone energy $p^-=\v p_*^2/(2p^+)<E$, $L_-\equiv\log\frac{2k^+E}{\v k^2}=\log\frac{E}{k^-}$. \emph{Why mixed:} on the projectile side the plus fraction is the natural variable of both the CGC and of Fadin--Lipatov (FL)/BSV ($s_1=\frac{P^+}{k^+}\v k^2$; the coefficient of $V$ is $2\omega(\v q_a)$ exactly, pole and finite part, at six points) and the kinematic limit $p^+<P^+$ is reproduced with $\vee=P^+$; on the target side FL/BSV use the minus fraction ($s_2=2k^+P^-$, kinematic limit $p^-<P^-$), and in the frequency-ordered (Born--Oppenheimer) picture of Duan--Kovner--Lublinsky (DKL, 2412.05085, 2412.05097) the target is characterised by the frequency, projectile modes having $p^-<E$. Nothing in the material suggests a different choice; a symmetric ``$-$'' cut on the projectile side would only re-introduce on that side the conversion problem discussed here.
+
+\section{The points to be settled}\label{sec:points}
+\paragraph{1. Which line, which momentum.} In the plus scheme the cut acts on $p^+$, which does not change at the shock wave; the energy $p^-=\v p_*^2/2p^+$ does. Lines that cross the shock wave (soft gluon of Rows~I.III, I.IV in the channel ``target on the absorbed gluon'', the soft daughter in channel $x$ of Row~I.V) have $\v p_{\rm in}\neq\v p_{\rm out}$. The physical requirement is that the target be eikonal for every line it couples to and that every line of the in- and out-state wave functions be a mode below $E$, i.e.\ $\max(\v p_{\rm in}^2,\v p_{\rm out}^2)/2p^+<E$; this is DKL's ``highest-frequency mode in the vertex''. For lines that do not cross the shock wave there is no ambiguity. For the instantaneous interactions (Rows~I.III and the $\psi^{3u,3d}$ terms below) the ``frequency'' is that of the exchanged momentum, $\v r^2/2|r^+|$; the material does not state this, but Sec.~\ref{sec:obst}(ii) shows that if the instantaneous terms are not cut on this variable the scheme is power divergent. Virtual and real are consistent in the strongly ordered region (both see the energy of the soft line, the real one has only $\v p_{\rm out}$) and in the soft regions (uncut in both, Sec.~\ref{sec:real}).
+\paragraph{2. $\mf A^{(3)}$ before the $\xi$ integration.} Yes, and more: the cut depends on the transverse momentum of the soft line, so $\mf A^{(3)}$ is needed before the transverse integration as well. The paper quotes $\mf A^{(3)}$ integrated (Eq.~\dref{eq:A3onerho}); Lublinsky--Mulian (LM, 1610.03453v2) give the unintegrated commutator diagrams, Eqs.~(G.27), (3.68), (3.73), (3.58), (G.17). In the soft-line variables these are implemented in \texttt{m1\_A3\_integrands.py} (checks below). DKL Sec.~4.1 treats only $F^2$, the two-charge part ($\propto f^{abc}\{\rho^b,\rho^c\}$, zero for a point quark), at fixed transverse momenta, with both gluons in the frequency window; the one-charge part $F^1$ is not given there (\texttt{dkl\_A3\_check.tex}, item 4c).
+\paragraph{3. Scheme-conversion term.} Derived in Sec.~\ref{sec:conv}: \mbox{$+\frac{\ab}{2}\log\v k^2\log(\v q_a^2\v q_b^2)$} instead of\\ $+\frac{\ab}{2}\log\v k^2\log\frac{\v q_a^2}{\v q_b^2}$; it does not vanish.
+
+\section{Exact statements for the mixed scheme}
+\subsection{Regions}\label{sec:regions}
+Let $F(s,\v p)$ be the total Group~I integrand per $\frac{ds}{s}\frac{d^2p}{(2\pi)^2}$ (ratio to LO), $\v p$ the soft line. For $s\to0$ there are (\texttt{dilute2/e7*}): the strongly ordered (SO) region, $\v p$ fixed, $F\to\tau(\v p;\v k,\v l)$ ($p^-\gg k^-$); the region $\v p^2\sim s\v k^2$ ($p^-\sim k^-$); the soft--collinear region $\v p\sim s\v k$. The energy cut $\v p_*^2<s\,\v k^2e^{L_-}$ acts only in the SO region and, at fixed $s$, on ultraviolet tails; the plus cut acts at $s=e^{-L}$ in all three. Provided the total integrand has no $1/\v p^2$ tail at fixed $s$ (Sec.~\ref{sec:obst}), with $T\equiv\int d^{2-\epsilon}p\,\tau$ and $\Gamma(s)\equiv\int d^{2-\epsilon}p\,[F-\tau]$,
+\begin{align}
+R_--R_+=(L_--L)\,T-T_{\ln}+\int_0^{e^{-L}}\frac{ds}{s}\,\Gamma(s)\,,\qquad T_{\ln}\equiv\int d^{2-\epsilon}p\;\tau(\v p)\,\log\frac{\v p_*^2}{\v k^2}\,.\label{diff}
+\end{align}
+The last term removes the plus-scheme soft bracket $\ab[(\frac2\epsilon-\log\frac{\v k^2}{\mu^2})L+L^2]$ and leaves the uncut soft region (double pole $\propto\epsilon^{-2}$, universal as far as its integrand is universal, \texttt{e7c}); $T=2\omega(\v q_b)$ is required by the plus-scheme result if the bracket is entirely soft.
+\subsection{Real emission}\label{sec:real}
+Groups~II$+$III $=$ QMRK $A_{gg}$ (exact). With the energy cut: the soft--collinear region ($p^-\sim s\,k^-$) is never cut, so it gives the uncut result, Eq.~(nocut) of \texttt{dilute\_complete} with $L\to\infty$, i.e.\ the FL soft--collinear double pole; in the SO region $A_{gg}/(\v q_a^2\v q_b^2)\to1/(\v k^2\v p^2)$ exactly (multi-Regge), so the target side is $\int\frac{d^2p}{\v p^2}\phi_T(\v q_b+\v p)\,\big(L_--\log\frac{\v p^2}{\v k^2}\big)=\int\frac{d^2p}{\v p^2}\phi_T(\v q_b+\v p)\log\frac{s_2}{\v p^2}$ for $E=P^-$: the physical rapidity interval of the second gluon. \emph{The real emission in the mixed scheme is the FL real emission identically}; no conversion and no $\v k$ dependence beyond that of LO.
+\subsection{Conversion term and the reduction}\label{sec:conv}
+FL (BSV form, $s_{0;A}=\v q_a^2$, $s_{0;B}=\v q_b^2$) has virtual logarithms $2\omega(\v q_a)[V+\frac12\log\frac{\v k^2}{\v q_a^2}]+2\omega(\v q_b)[L_-+\frac12\log\frac{\v k^2}{\v q_b^2}]$ ($V=\log\frac{s_1}{\v k^2}$, $L_-=\log\frac{s_2}{\v k^2}$). Define $C_-$ by Group~I/LO $=2\omega(\v q_a)V+2\omega(\v q_b)L_-+(\text{FL double pole})+C_-$. Then the finite part of [mixed] $-$ [FL] in the logarithms is $\frac{\ab}{2}[\log\v q_a^2\log\frac{\v k^2}{\v q_a^2}+\log\v q_b^2\log\frac{\v k^2}{\v q_b^2}]=\frac{\ab}{2}\log\v k^2\log(\v q_a^2\v q_b^2)+F_P+F_T$, and the test reads
+\begin{align}
+D_-\equiv C_--\frac{\ab}{4}X+\frac{\ab}{2}\log\v k^2\log(\v q_a^2\v q_b^2)\overset{?}{=}F_P(\v q_a)+F_T(\v q_b)\,.\label{Dminus}
+\end{align}
+(The pole part of the logarithmic difference, $-\frac{\ab}{\epsilon}\log\frac{\v k^4}{\v q_a^2\v q_b^2}$, is not of the form $F_P+F_T$; it is compensated by the pole part of $-T_{\ln}$, which is $+\frac{2\ab}{\epsilon}\log\v k^2+F_T$ when $\tau$ depends on $(\v p,\v q_b)$ only: like the plus scheme, the mixed scheme has a fixed energy scale on the target side. Units with $\mu_0=1$ here and below.) From Eq.~(\ref{diff}), $C_-=C_+-T_{\ln}^{\rm fin}+(\text{universal})$. If $\tau$ depends on $(\v p,\v q_b)$ only, $T_{\ln}=-2\omega(\v q_b)\log\v k^2+(\text{function of }\v q_b)$, i.e.\ $C_-=C_+-\ab\log\v q_b^2\log\v k^2+F_T$, and Eq.~(\ref{Dminus}) is \emph{identical} to the plus-scheme test, ${\rm DD}[D_-]={\rm DD}[D_+]$. In general
+\begin{align}
+{\rm DD}[D_-]={\rm DD}[D_+]-{\rm DD}[\Theta]\,,\qquad \Theta\equiv T_{\ln}^{\rm fin}+2\omega^{\rm fin}(\v q_b)\log\v k^2\,,\label{red}
+\end{align}
+plus the double differences of any non-universal finite part of the uncut soft regions. So explanation~(a) of \texttt{dilute\_complete} is precisely: ${\rm DD}[\Theta]={\rm DD}[D_+]$, i.e.\ $-0.0174$, $-0.0135$, $+0.0039$. That $\Theta$ can be of this size is plausible: the SO integrand of Rows~III--V depends on $\v k$ at fixed $(\v p,\v l)$ at $O(1)$ (\texttt{dilute2/e7cd.out}: $\tau=-2.45,-9.82,-2.69,-3.01$ at $\v p=(0.4,0.5)$ for four $\v k$), only its integral is the trajectory.
+
+\section{Why $\Theta$ cannot be obtained from the rows as they stand}\label{sec:obst}
+All numbers from \texttt{m1\_A3\_integrands.py} (\texttt{m1.out}), \texttt{m3\_tails.py} (\texttt{m3.out}); units: $u=g^2N_c/(16\pi^3)$ per $\frac{ds}{s}d^2r$ for $\mf A^{(3)}$ (ratio to the LO emission amplitude of the gluon $(K^+,\v K)$), $\frac{ds}{s}\frac{d^2p}{(2\pi)^2}$ for Group I/LO; angular averages at fixed $|\v r|$ (the cut depends on $|\v r|$ only).
+\paragraph{(i) $C_F$ tail of Row~I.IV and Row~I.I.} $s\,\v p^2F_{\rm IV}\to\frac{2C_F}{\pi}$ for $|\v p|\to\infty$ at every $s$ ($0.477465$, $0.848826$ for $SU(2)$, $SU(3)$; independent of $s$ and of $\v k,\v l$), and the total SO integrand of Rows~III--V has the same tail ($0.84883$ at all six corners); Row~I.I for a point quark is $\{\mf N_2,L\}=2\mf N_2L$, i.e.\ $-\frac{2C_F}{\pi}\frac{1}{\v p^2}$ at all $s,\v p$, scaleless. Only the sum is ultraviolet finite (residual tail $<10^{-5}$). Infrared: $\v p^2\tau_{\rm III+IV+V}\to-1.5385$ at all six corners (universal), $-2.3873$ with Row~I.I. In DR the dropped Row~I.I is harmless; with an energy cut it is not, and its $C_F$ tail must be kept.
+\paragraph{(ii) Power terms of $\mf A^{(3)}$.} LM's unintegrated commutator diagrams, written with the plus fraction $s$ and transverse momentum $\v r$ of the soft line (absorbed gluon of $\psi^{4+5}$, Eq.~(G.27); emitted gluon of $\psi^6$, Eq.~(3.68) with the decomposition (3.27), both ends $6a$: $\xi\to0$, $6b$: $\xi\to1$; $\psi^7$, Eq.~(3.73); exchanged momentum of $\psi^{3u}$, Eq.~(3.58), and $\psi^{3d}$, Eq.~(G.17)), have for $s\to0$
+\begin{center}\small
+\begin{tabular}{|l|cc|cc|cc|}\hline
+& $\psi^{4+5}$ & $\psi^{3u}$ & $\psi^{6}$ ($6a$) & $\psi^{3d}$ & $6b$ & $\psi^7$\\\hline
+$s\langle F\rangle$, $|\v r|<|\v K|$ & $-2.0000$ & $+2.0000$ & $-2.0000$ & $+2.0000$ & $0$ & $0$\\
+$\v r^2\langle F\rangle$, $|\v r|\to\infty$ & $+1$ & $0$ & $+1$ & $0$ & $+2$ & $-2$\\\hline
+\end{tabular}
+\end{center}
+(sums $<3\times10^{-5}$ in the first row; units $u/\v K^2$ and $u$). The $\frac1s$ terms of $\psi^{4+5}$ and $\psi^6$ have the same sign; each vanishes in DR because $\int d^{2-\epsilon}r\,\frac{(\v K\pm\v r)\cdot\v K}{(\v K\pm\v r)^2}=0$ (shift), not because they cancel. They are cancelled point by point by the commutator parts of the instantaneous diagrams $\psi^{3u}$ (plus momentum lost to the source) and $\psi^{3d}$ (gained), which are $\propto\int d^2k\,k^j/\v k^2=0$ in any rotation-invariant scheme and are therefore not part of $\mf A^{(3)}$ (LM: ``vanishes after integration''). With an energy cut on the soft line and without them, $\int\frac{ds}{s^2}$ survives: a power divergence $\propto e^{L_-}$. With them (and with the energy of the exchanged momentum as the cut variable of the instantaneous terms, point~1) it cancels.
+\paragraph{(iii) $N_c$ tail of $\mf A^{(3)}$.} The ultraviolet tails of the commutator diagrams add to $+2u/\v r^2$ per $\frac{ds}{s}$, i.e.\ $+\frac{N_c}{\pi}\frac{1}{\v p^2}$ in Group~I/LO (weights $2(P_k-P_q)=2$). Rows~III--V have no $N_c$ tail (their tail is the $C_F$ tail of (i)). In DR this tail is part of the pole of $\omega(\v K)\log\frac{k^+}{\Lambda}$ of Row~I.II (Eq.~\dref{eq:A3onerho}); under an energy cut on the soft line it gives $\log\frac{\vee}{k^+}L_-$ and $L_-^2$ terms, incompatible with Regge factorisation, unless cancelled by DR-scaleless $N_c$ terms: the remainder $\propto1/(aD)$ of the self-energy/recombination identity (Eq.~\dref{eq:dg_SEid}), the normalisation $\langle\Psi_{gg}|\Psi_{gg}\rangle\propto N_c(2L-\frac{11}{6})\int d^2p/\v p^2$ and the $\rho^0$ term of $\mf B_3$, which the paper sets to zero by convention. These were not derived here.
+\paragraph{Consequence.} A ``$-$'' (or rapidity) cut on the target side is a consistent regulator only for the complete target-side integrand written in one variable, including every term that vanishes in DR (Row~I.I, the anticommutator parts $w_2,d_2$ of Row~I.IV, the instantaneous commutators, the self-energy/normalisation remainders), with the in/out assignment of point~1. That is a re-derivation of the target side of Group~I in frequency-ordered perturbation theory, not a modification of the existing integrators; the output of such a derivation would be $\tau$ and hence $\Theta$ of Eq.~(\ref{red}). The paper's plus-scheme result is not affected by any of this: in DR all the terms listed vanish or cancel.
+
+\section{$N_c$ dependence (candidate (c))}\label{sec:nc}
+Colour projections onto LO, computed for $SU(2)$ and $SU(3)$ with the scripts of \texttt{ref3\_dilute} (patched, \texttt{nc\_patch.py}; \texttt{m2.out}): Row~I.III $P_F=-\frac{N}{4}i$, $P_{AC}=\frac N4$; Row~I.V $z_1,x_1=-\frac N2$, $d_1=N$, $z_2=x_2=d_2=0$; Row~I.IV $w_1=\frac N2i$, $x_1=d_1=-\frac N4i$, $x_2=-\frac N4$, and $w_2=\frac N4+\delta$, $d_2=-\delta$, $\delta=\frac{N^2-4}{4N}$ ($\frac{5}{12}$ for $N=3$, $0$ for $N=2$); Row~I.II (commutator part) $\propto N_c$ (LM); self-energy $+$ unresolved Row~I.V $=0$. The parts $w_2$, $d_2$ are $\frac14\mf A^\dagger(\v p)\,\mf A(\v p)\otimes\mf A(\v K)\propto\frac{1}{s\v p^2}$ times a fixed vector: scaleless at every $s$ ($c_{\rm IR}=c_{\rm UV}$), and their contribution to $C$ and to the coefficients of $V$, $L$ is identically $0$ (computed: $0$ to $10^{-18}$). Hence, exactly, Group~I/LO $=N_c\times$(function of the kinematics), and so are $X$ ($n_f=0$), the conversion term and the real emission. ${\rm DD}[D]/\ab$ does not depend on $N_c$:
+\begin{center}
+\begin{tabular}{|c|c|c|}\hline
+rectangle & ${\rm DD}[D_+]$, $SU(3)$ ($\ab=0.07599$) & ${\rm DD}[D_+]/\ab$ ($SU(2)$ and $SU(3)$)\\\hline
+$(a_1,a_2)\times(b_1,b_2)$ & $-0.0174\pm0.0018$ & $-0.229\pm0.024$\\
+$(a_1,a_3)\times(b_1,b_2)$ & $-0.0135\pm0.0051$ & $-0.178\pm0.067$\\
+$(a_2,a_3)\times(b_1,b_2)$ & $+0.0039\pm0.0049$ & $+0.051\pm0.064$\\\hline
+\end{tabular}
+\end{center}
+The non-planar ($1/N_c^2$, $d$-symbol) terms of the quark projectile cannot produce the remainder. (In a scheme with an energy cut $w_2$, $d_2$ would no longer vanish; their tails are kinematics dependent, $-0.192$ and $+0.201$ at $a_1b_1$, $SU(3)$.)
+
+\section{Status of the remainder}
+\begin{itemize}
+\item \textbf{(a) target-side conversion:} reduced to one well-defined number per point, $\Theta$ of Eq.~(\ref{red}); not excluded, not computed, because the complete SO integrand (Sec.~\ref{sec:obst}) is not available. Consistent with its character (odd under $\v q_a\leftrightarrow\v q_b$, $\approx15\%$ of the scheme term) and with the $O(1)$ $\v k$ dependence of the available part of $\tau$.
+\item \textbf{(b) Row~I.III ($\mf B_3$):} its coefficients of $L^2$, $L$, $V$ are right at six points; its constant is checked only numerically (grids, $5\times10^{-4}$). Not excluded.
+\item \textbf{(c) $N_c$ dependence:} excluded exactly (Sec.~\ref{sec:nc}).
+\item \textbf{(d) error in $C$ leaving the logarithms intact:} not excluded.
+\end{itemize}
+Most likely, in my judgement: (a), because it is the only candidate that naturally produces a term odd under $\v q_a\leftrightarrow\v q_b$ of a size set by the scheme term, and because the plus-scheme integrand is demonstrably not factorised point by point. \textbf{The single check that would decide:} the complete target-side strongly-ordered integrand $\tau(\v p_*)$ of Group~I, derived in frequency-ordered LCPT for the point quark with all DR-vanishing terms of Sec.~\ref{sec:obst} and the $\max(\v p_{\rm in}^2,\v p_{\rm out}^2)$ rule, and its moment $\Theta$ at the six points; necessary internal checks: no $1/\v p^2$ tail, $\int\tau=2\omega(\v q_b)$, total infrared coefficient $-\frac{N_c}{\pi}$ (so that $\int\tau$ has the pole of $2\omega(\v q_b)$; equal and opposite to that of the real emission at $\v p\to0$). If ${\rm DD}[\Theta]$ reproduces $-0.0174\pm0.0018$, the dilute comparison is closed; if ${\rm DD}[\Theta]=0$, (a) is excluded and Row~I.III must be re-derived independently.
+
+\paragraph{Limitations.} LM's unintegrated expressions were transcribed from the PDF and checked for internal consistency (integrated pole coefficients $-2(V+L)$, $3L$, $2V+L$ of $\psi^7$, $\psi^6$, $\psi^{4+5}$ add to $2L$, the $V$ dependence cancels, the $L^2$ coefficients $-1,2,1$ add to $2$, as in $c-c_{\rm SE}=\omega(\v K)L+\frac{\alpha_sN_c}{4\pi}(2L^2+\frac{\pi^2}{3})$, using the sign of Eq.~(G.33)/(3.97) for the last term of (3.64)); the full transverse integrals were not redone. The cancelling partners of the $N_c$ tail in (iii) were identified, not computed.
+
+\section{Drop-in text}
+For the last paragraph of Section~\dref{sec:check_dilute} (replace from ``We have not excluded:'' to ``is therefore not established, and neither is a disagreement.''):
+\begin{verbatim}
+We have not excluded: (a) a term from the exact conversion of the
+target-side plus-momentum cut-off to a cut on the light-cone energy of the
+soft gluon beyond the accuracy of poles and logarithms. With such a cut the
+real emission is the Fadin--Lipatov one identically (the soft--collinear
+region is not cut, the strongly ordered region is exactly multi-Regge), the
+conversion term becomes \frac{\alpha_sN_c}{2\pi}\log\v k^2
+\log(\v q_a^2\v q_b^2), and the double differences change only by those of
+the \log\v p^2 moment of the complete target-side integrand at fixed
+soft-gluon momentum, which vanish if that integrand depends on
+(\v p,\v q_b) only; the integrand of the virtual rows depends on \v k at
+fixed (\v p,\v l), so this is of the type of the remainder. It cannot be
+evaluated from the rows as they stand: an energy cut revives terms that
+vanish in dimensional regularisation and are absent from the rows (Row I.I,
+the anticommutator parts of Row I.IV with the target on the measured gluon
+or on the source, the commutator parts of the instantaneous diagrams, which
+cancel power terms 1/s of the commutator diagrams of \mf A^{(3)}, and the
+self-energy and normalisation remainders), so it requires the target side
+of Group I in frequency-ordered perturbation theory. (b) an error in Row
+I.III (\mf B_3), the only coefficient entering C that the tree-level
+real-emission test does not validate; (c) an error in C that leaves the
+logarithms intact. The N_c dependence is not a candidate: for a point
+quark every term of Group I, of the real emission and of the one-loop
+vertex is proportional to N_c (the d-symbol parts of Row I.IV are
+scaleless), so the remainder in units of \alpha_sN_c/\pi is the same for
+SU(2) and SU(3). The agreement of the finite part of Group I with the
+one-loop Lipatov vertex is therefore not established, and neither is a
+disagreement.
+\end{verbatim}
+For open point~(i) of Section~\dref{sec:discussion} (replace from ``Its origin has not been found.'' to the end of the item):
+\begin{verbatim}
+Its origin has not been found; it does not depend on N_c (all terms are
+proportional to N_c for a point quark). Open are: the conversion of the
+target-side plus-momentum cut-off to a cut on the light-cone energy of the
+soft gluon beyond logarithmic accuracy, which reduces to the \log\v p^2
+moment of the complete target-side integrand and requires that integrand
+in frequency-ordered perturbation theory, including the terms that vanish
+in dimensional regularisation (Row I.I, the anticommutator parts of
+Row I.IV, the commutator parts of the instantaneous diagrams and the
+self-energy and normalisation remainders), with \mf A^{(3)} before the
+\xi and transverse integrations; an independent check of Row I.III
+(\mf B_3); the reduction of the virtual correction for a general
+projectile; the dilute limit of the coordinate-space finite terms as
+printed; and the comparison of the printed colour-singlet contact terms
+with the commutator contributions required in this limit.
+\end{verbatim}
+
+\begin{thebibliography}{9}
+\bibitem{LM} M.~Lublinsky, Y.~Mulian, JHEP 05 (2017) 097, arXiv:1610.03453v2 (Eqs.~(3.58), (3.64), (3.68), (3.70), (3.73), (3.75), (3.97), (G.17), (G.24)--(G.33)).
+\bibitem{DKL} H.~Duan, A.~Kovner, M.~Lublinsky, arXiv:2412.05085 (Sec.~4.1, App.~A); arXiv:2412.05097.
+\bibitem{BSV} J.~Bartels, A.~Sabio Vera, F.~Schwennsen, JHEP 0611:051 (2006).
+\bibitem{FL} V.S.~Fadin, L.N.~Lipatov, Phys.\ Lett.\ B429 (1998) 127.
+\end{thebibliography}
+\end{document}
