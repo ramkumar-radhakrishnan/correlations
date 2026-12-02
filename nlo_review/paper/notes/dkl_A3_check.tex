@@ -1,0 +1,161 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\providecommand{\dref}[1]{\texttt{\detokenize{#1}}}
+\def\v#1{\mathbf{#1}}
+\newcommand{\mf}[1]{\mathfrak{#1}}
+\newcommand{\Lup}{\vee}
+\newcommand{\ket}[1]{|#1\rangle}\newcommand{\braket}[1]{\langle #1\rangle}
+\sloppy
+\newcommand{\ok}{\textsf{VERIFIED}}
+\newcommand{\pl}{\textsf{PLAUSIBLE}}
+\newcommand{\wrong}{\textsf{WRONG}}
+\newcommand{\op}{\textsf{OPEN}}
+\title{Cross-check of the one-gluon coefficient $\mf A^{(3)}_2$ against\\ Duan--Kovner--Lublinsky, arXiv:2412.05085, Sec.~4.1 and App.~A}
+\author{Internal note (dkl\_A3\_check)}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+% Scripts: notes/scripts/dkl_A3/ (common.py, dklint.py, d1_integrands.py, d2_pplus.py, d3_ordering.py, d4_bins.py;
+% logs *.log).  Run each with python3 -I from that directory.
+% Sources read: inputs/refs/2412.05085v1.{txt,pdf} (Sec. 4, 4.2.1, App. A; formulas read from the PDF pages 24-26, 34-36),
+% inputs/refs/1610.03453v2.{txt} (Sec. 3.1, 3.4, 3.5), jhep_final: sec2_setup.tex, sec3_omega.tex, app_states.tex,
+% app_pt.tex, app_coefficients.tex, sec7_finite.tex (Row I.II), rows/K-rm_I_II.tex, rows/Rdef.tex;
+% final_explicit/explain_I_II_3rho/c1_kernel.py.
+
+\noindent\textbf{Result in one paragraph.}
+With the dictionary of Section~\ref{sec:dict} (no free parameter), the five terms $\psi^3_i,\dots,\psi^7_i$ of DKL Eq.~(4.5) are \emph{identical}, term by term and point by point in $(k^+,p^+,\v k,\v p)$, to the integrands of the five classes of LCPT diagrams that make up the two-charge part of our $\mf A^{(3)}_2$: instantaneous rescattering, instantaneous pair emission, emission--splitting--absorption, two emissions--merging, and the commutator left by the three-$H_g$ diagram in which the virtual gluon is emitted first (sympy: difference $\equiv0$; numerics: $\le10^{-14}$ at $4000$ points, both orderings of $p^+,k^+$). Integrated over $p^+$ with the kinematic restrictions of the paper, $\psi^3+\dots+\psi^7$ reproduce Eq.~(\dref{eq:A3tworho}) (antisymmetrised kernel, $40$ random points, max.\ relative deviation $1.0\times10^{-5}$, median $1\times10^{-8}$ at $\Lambda/k^+=10^{-7}$, deviation $\propto\Lambda/k^+$), provided the instantaneous pair has the support $k^++p^+<\Lup$ (as $\mf B_2$); \emph{$\psi^7$ is part of our two-charge coefficient}, and without it the deviation is $O(1)$ (median $1.9$). The three-charge diagrams sum \emph{exactly} (operator identity, checked on an $SU(2)$ lattice to $7\times10^{-15}$) to $\mf A^{(1)}_2\mf N_2$ in our order $\rho^a(-\v k)\rho^b(\v p)\rho^b(-\v p)$ plus a remainder whose two-charge part is $\psi^7$ and whose one-charge part is the one of Lublinsky--Mulian (LM); in the order $\rho^b\rho^b\rho^a$ of LM the remainder is $\psi^7$ plus an additional two-charge term $\propto\log(\Lup/\Lambda)$, which LM do not have. Hence: our $\mf A^{(3)}_2$ (LM's two-charge part with the three charges in our order) is correct; DKL's statement that $\psi^7$ is absent ``if the $\rho^3$ term is kept in the form in which it arises diagrammatically'' is correct only if the three three-$H_g$ diagrams are each kept with their own (different) order of the charges; for the single order $\rho^b(-\v k)\rho^a(\v p)\rho^a(-\v p)$ written in their Eq.~(4.3) (which is ours) $\psi^7$ is present. At the leading-logarithmic level of DKL ($\Delta^2$, $\Delta\ln\frac{\v p^2}{\v k^2}$, $\ln^2\frac{\v p^2}{\v k^2}$), the $k^+$-integral of our coefficient over their bin agrees with their Eqs.~(4.7)+(4.8) \emph{including} $\bar\psi^7=2B^+k_i/\v k^2$, and disagrees without it ($\Delta^2$ and $\Delta\ln$ terms); $\bar\psi^7$ is of the same size as the terms kept in their Eq.~(4.11) (ratio $0.5$--$1.1$). Their antisymmetrisation argument below Eq.~(4.10) is the same mechanism as ours for Row~I.II, applied to a different (integrated, leading-log, $\psi^7$-less) kernel. No discrepancy in our $\mf A^{(3)}_2$ was found.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{>{\raggedright}p{5.6cm}>{\raggedright}p{2.6cm}p{6.4cm}}\toprule
+item & verdict & numbers / remark\\\midrule
+1. dictionary DKL $\leftrightarrow$ ours & \ok & fixed by the five $\psi^n$ simultaneously with one constant; two conventions not stated by DKL (Sec.~\ref{sec:amb}) are fixed by this match\\
+2. integrands $\psi^3..\psi^6$ (and $\psi^7$) vs our diagrams & \ok & identical (sympy); numerics $\le9.7\times10^{-15}$\\
+2'. $\int dp^+\sum_3^7\psi^n$ vs Eq.~(\dref{eq:A3tworho}) & \ok & $1.0\times10^{-5}$ max, $\propto\Lambda/k^+$; needs pair support $k^++p^+<\Lup$\\
+3a. $A^+,B^+,C^+$ of (4.8) & \ok\ (LL) & exact$-$LL has no $\Delta^2$, $\Delta L$, $L^2$ terms ($|a|\le2.5\times10^{-5}$); $C^+$ omits $\Delta\ln\frac{\v p^2}{(\v k-\v p)^2}$\\
+3b. (4.9) & \ok & second line lacks a factor $1/\v p^2$ (typo)\\
+3c. our coefficient integrated over the bin vs (4.7)+(4.8) & \ok\ (LL) & agrees with $\psi^3..\psi^7$; with $\psi^3..\psi^6$ only: $\Delta^2$ and $\Delta L$ terms differ\\
+4a. origin of $\psi^7$; our order $\mf A^{(1)}\mf N_2$ & \ok & $\psi^7$ = remainder for our order (and LM's); exact operator identity\\
+4b. DKL: ``no $\psi^7$ in diagrammatic order'' & \wrong\ as applied to (4.3) & true only without any reordering (three different orders)\\
+4c. one-charge part $F^1$ & \op & not given by DKL; the reordering leaves the one-charge part of LM unchanged (\ok)\\
+5. antisymmetrisation below (4.10) vs Row~I.II & \ok\ (same mechanism) & different kernel: ours exact at fixed $k^+$, contains $\psi^7$\\\bottomrule
+\end{tabular}
+\end{table}
+
+% ==================================================================================================
+\section{Dictionary}\label{sec:dict}
+
+\paragraph{Ours.} States $\ket{g^a_i(k)}=(2\pi)^{-3/2}a^{\dagger a}_i(k)\ket0$, $[a,a^\dagger]=(2\pi)^3\delta^{(3)}$, $\braket{g|g}=\delta^{(3)}$, measure $d^3k=dk^+d^2k$; $\ket{\Psi_0}\supset\int d^3k\,\psi^a_i(k)\ket{g^a_i(k)}$ with $\psi=(2\pi)^{-3/2}\mf A_2$ (Eq.~\dref{eq:Omegavac}); $f(\v k)=\int d^2x\,e^{i\v k\cdot\v x}f(\v x)$, $[\rho^a(\v k),\rho^b(\v p)]=if^{abc}\rho^c(\v k+\v p)$; matrix elements (\dref{eq:m1})--(\dref{eq:m5}), series (\dref{eq:pt3}); soft window $\Lambda<k^+<\Lup$. Define the colour structure and the integrand $f_n$ of a class $n$ of diagrams by
+\begin{align}
+T\equiv if^{abc}\{\rho^b(-\v p),\rho^c(\v p-\v k)\}\,,\qquad
+\big[\psi^a_i(k)\big]_{\rho\rho}=\sum_n\int d^2p\int dp^+\,f_{n,i}(k^+,\v k;p^+,\v p)\,T\,.
+\end{align}
+Eq.~(\dref{eq:A3tworho}) is then $\int dp^+\sum_nf_n=g^3\,[\ \cdots]/(32\pi^{9/2}\v p^2\v k^2\sqrt{k^+})$ with the square bracket of Eq.~(\dref{eq:A3tworho}).
+
+\paragraph{DKL.} Eq.~(4.3): $\frac1{\sqrt{2k^+}}\braket{\v k,b,i|\Psi_{NLO}}\supset\int_p iF^2_if^{abc}\{\rho^c(p-k),\rho^a(-p)\}_+$, $F^2_i=\frac{1}{2(2\pi)^{3/2}}\frac{g^3}{(2\pi)^3}\sum_{n=3}^7\psi^n_i$, footnote: $\ket{k,i}=a^{i\dagger}(k^+,\v k)(2\pi)^{-3/2}\ket0$ (same as ours); $\rho$ is $p^+$-independent. Renaming the colour labels (external $b\to a$), $if^{abc}\{\rho^c(p-k),\rho^a(-p)\}\to-T$. Hence DKL state, in our labels,
+\begin{align}\label{dict}
+\big[\psi^a_i(k)\big]_{\rho\rho}^{\rm DKL}=-\sqrt{2k^+}\int_pF^2_i\,T\,.
+\end{align}
+\paragraph{Result.} With $\int_p\equiv\int d^2p\int dp^+$ (flat measures, no $2\pi$) the five classes of diagrams of Section~\ref{sec:int} satisfy
+\begin{align}\label{dictres}
+f_n=-\frac{g^3\sqrt{k^+}}{32\pi^{9/2}}\,\psi^n\qquad(n=3,\dots,7)\,,
+\end{align}
+which is exactly Eq.~\eqref{dict}: $\sqrt{2k^+}\,g^3/[2(2\pi)^{9/2}]=g^3\sqrt{k^+}/(32\pi^{9/2})$. Equivalently
+\begin{align}\label{A3dkl}
+\big[\mf A^{(3)a}_{2i}(k)\big]_{\rho\rho}=-\frac{g^3\sqrt{2k^+}}{16\pi^3}\int d^2p\int dp^+\sum_{n=3}^{7}\psi^n_i(k,p)\;if^{abc}\{\rho^b(-\v p),\rho^c(\v p-\v k)\}\,,
+\end{align}
+with the supports of Section~\ref{sec:pplus}. Further entries: (i) momenta: DKL's $k$ is the outgoing gluon ($=$ our $k$); DKL's $p$ is, diagram by diagram, the emitted gluon that is rescattered ($\psi^3$), minus the momentum of the absorbed gluon ($\psi^4$), the parent of the splitting ($\psi^5$, $p^+>k^+$), the first emitted gluon ($\psi^6$, $p^+<k^+$), the virtual gluon ($\psi^7$); in every case the charges are $\rho(-\v p)$, $\rho(\v p-\v k)$ as in our $T$. (ii) $\frac1{\sqrt{2k^+}}$: our coefficient is $\propto1/\sqrt{k^+}$ times a function of $k^+$ through logarithms only, so $\int dp^+\sum\psi^n=-[\ \cdots]/(k^+\v p^2\v k^2)$; DKL's flat $\int dk^+$ in Eq.~(4.6) corresponds to $\int dk^+/k^+$ of our square bracket. (iii) Longitudinal ranges: DKL's bin $\Lambda_+e^{-\Delta}<k^+,p^+<\Lambda_+$ is our window with $\Lambda=\Lambda_+e^{-\Delta}$, $\Lup=\Lambda_+$ ($\Delta=\delta Y$), but for $k^+$ integrated over the window instead of fixed. (iv) No factors of $i$ or signs beyond those in Eq.~\eqref{dict}. The measure $\int_{p^+,k^+}=\int dp^+dk^+$ is confirmed independently by $B^+$: at $\v p^2=\v k^2$, $\int\!\!\int dp^+dk^+/[p^+(k^++p^+)]=\frac12\Delta^2+O(\Delta^0)$, as in Eq.~(4.8).
+
+% ==================================================================================================
+\section{Integrands at fixed longitudinal momenta}\label{sec:int}
+From Eq.~(\dref{eq:pt3}) the order-$g^3$ two-charge terms of the one-gluon component come from (pt3 sign and denominators $E_n=$ energy of the intermediate state; $e^i(p)\equiv gp^i/(4\pi^{3/2}(p^+)^{3/2})$, $E_p=\v p^2/2p^+$):
+\begin{align*}
+f_3&=-\tfrac12\frac{(p^++k^+)\,e^i(p)}{2(2\pi)^3\sqrt{p^+k^+}(p^+-k^+)^2E_kE_p}
+&&\text{(\dref{eq:m5})(\dref{eq:m1}): rescattering, LM }\psi_g^3,\\
+f_4&=+\tfrac12\frac{(k^+-p^+)\,e^i(p)}{2(2\pi)^3\sqrt{p^+k^+}(p^++k^+)^2E_k(E_k+E_p)}
+&&\text{(\dref{eq:m2})$^\dagger$(\dref{eq:m4}): pair, LM }\psi_g^4,\\
+f_5&=-\tfrac12\frac{g\,\Gamma_{mji}(P,P-k,k)\,e^j(P-k)e^m(P)}{8\pi^{3/2}\sqrt{P^+(P^+-k^+)k^+}E_k\,E_{gg}(k,P-k)\,E_P}
+&&\text{(\dref{eq:m2})$^\dagger$(\dref{eq:m3})(\dref{eq:m1}): split, }P^+>k^+,\\
+f_6&=-\tfrac12\frac{g\,\Gamma_{ijm}(k,k-p,p)\,e^j(k-p)e^m(p)}{8\pi^{3/2}\sqrt{k^+(k^+-p^+)p^+}E_k\,E_{gg}(p,k-p)\,E_p}
+&&\text{(\dref{eq:m3})$^\dagger$(\dref{eq:m2})(\dref{eq:m1}): merge, }p^+<k^+,\\
+f_7&=-\tfrac12\,D_b\,e^i(k)\,\v e(p)\!\cdot\!\v e(p)\,,\qquad D_b=\frac1{E_k(E_k+E_p)E_p}
+&&\text{commutator remainder, Sec.~\ref{sec:order}},
+\end{align*}
+with $\Gamma$ the bracket of Eq.~(\dref{eq:m3}); the factor $\frac12$ in $f_{3..6}$ is the anticommutator half of Eq.~(\dref{eq:decomp}) (the colour factors reduce to $\pm\frac12T$ or $\pm\frac1{2i}T$, worked out in \texttt{common.py}). Result (\texttt{d1\_integrands.log}): $f_n+\frac{g^3\sqrt{k^+}}{32\pi^{9/2}}\psi^n_{\rm DKL}$ simplifies to $0$ for $n=3,\dots,7$ (sympy, both components, no antisymmetrisation and no integration); numerically, $4000$ random points per entry ($k^+=e^{2N(0,1)}$, $p^+/k^+=e^{\pm U(0.001,5)}$, log-normal $|\v k|,|\v p|$): max.\ relative deviations $7.2\times10^{-16}$ ($\psi^3$, $p^+<k^+$), $7.6\times10^{-16}$ ($\psi^3$, $>$), $9.0\times10^{-16}$, $9.9\times10^{-16}$ ($\psi^4$), $9.7\times10^{-15}$ ($\psi^5$), $5.1\times10^{-15}$ ($\psi^6$), $1.1\times10^{-15}$, $1.2\times10^{-15}$ ($\psi^7$). DKL's ``little bit of algebra'' therefore does not use the antisymmetry of $T$: their (4.5) are the diagrams themselves.
+
+DKL's appendix identities were also checked: (A.3) $=\psi^5+\psi^{3u}$ ($8.7\times10^{-14}$), (A.4) $=\psi^6+\psi^{3d}$ ($3.4\times10^{-14}$), (A.9) $=$ (A.4) ($5.5\times10^{-15}$); (A.5) is $-\psi^5$ and $-\psi^{3u}$ at $(p^++k^+,\v k-\v p)$ ($1.4\times10^{-14}$; with $+$ the deviation is $2$), i.e.\ the sign $F^2\to-F^2$ stated by DKL is correct. (A.6)--(A.8), (A.10) and the step to (4.7) use the shift $p^+\to p^++k^+$ and $\v p\to\v k-\v p$ inside the bin integral and drop the last term of (A.10); they are identities only at leading-log level and were checked in that form (Section~\ref{sec:bins}).
+
+% ==================================================================================================
+\section{Longitudinal integral at fixed $k^+$: Eq.~(\dref{eq:A3tworho})}\label{sec:pplus}
+Supports (kinematic restrictions of Section~\dref{sec:lcpt}): $f_3$: $\Lambda<p^+<\Lup$, $|p^+-k^+|>\Lambda$; $f_5$: $k^++\Lambda<P^+<\Lup$; $f_6$: $\Lambda<p^+<k^+-\Lambda$; $f_7$: $\Lambda<p^+<\Lup$; $f_4$: $\Lambda<p^+<\Lup-k^+$ (support of the instantaneous term of $\mf B_2$, Eq.~\dref{eq:B2mom}). The double poles of $f_3$ at $p^+=k^+$ were integrated together with $f_5$ ($p^+>k^+$) and $f_6$ ($p^+<k^+$). Result (\texttt{d2\_pplus.log}, $40$ random points, $\Lambda/k^+=10^{-7}$, $\Lup/k^+=10^{U(0.2,3)}$, kernels antisymmetrised under $\v p\to\v k-\v p$, Section~\ref{sec:anti}):
+\begin{center}\small\begin{tabular}{lcc}\toprule
+& max rel.\ dev. & median\\\midrule
+$\sum_{3}^{7}$, pair support $p^+<\Lup-k^+$ & $9.9\times10^{-6}$ & $1.1\times10^{-8}$\\
+$\sum_{3}^{7}$, pair support $p^+<\Lup$ & $1.8\times10^{-1}$ & $9.2\times10^{-6}$\\
+$\sum_{3}^{6}$ ($\psi^7$ dropped) & $1.0\times10^{2}$ & $1.9$\\
+$\sum_{3}^{7}$, not antisymmetrised & $1.3$ & $0.96$\\\bottomrule
+\end{tabular}\end{center}
+At one point the deviation is $4.2\times10^{-5},3.2\times10^{-6},2.6\times10^{-7},2.2\times10^{-8},1.5\times10^{-9}$ for $\Lambda/k^+=10^{-3},\dots,10^{-7}$: it is the $O(\Lambda/k^+)$ dropped in ``$\Lambda\to0$ wherever possible''. Conclusions: (a) Eq.~(\dref{eq:A3tworho}) $=\int dp^+(\psi^3+\dots+\psi^7)$ in the sense of Eq.~\eqref{A3dkl}; in particular its terms $-2k^i\log\frac\Lup\Lambda-2k^i\log\frac{k^+\v p^2}{\Lup\v k^2+k^+\v p^2}$ are $\int dp^+\psi^7$. (b) The pair term has the support $k^++p^+<\Lup$; with $p^+<\Lup$ the coefficient changes by terms suppressed by powers of $k^+/\Lup$ (they vanish for $\Lup\to\infty$, not for finite $\Lup$). This support is stated in the paper for $\mf B_2$, not for $\mf A^{(3)}_2$. (c) Eq.~(\dref{eq:A3tworho}) is fixed only up to terms symmetric under $\v p\to\v k-\v p$ (the non-antisymmetrised comparison fails at the $O(1)$ level, as expected: the bracket was obtained with $\v p\to\v k-\v p$ substitutions).
+
+% ==================================================================================================
+\section{The three-charge term, its order, and $\psi^7$}\label{sec:order}
+With $X=\rho^a(-\v k)$, $Y_p=\rho^b(\v p)\rho^b(-\v p)$ and the common weight $w=e^i(k)\,\v e(p)\cdot\v e(p)$, the three-$H_g$ terms of Eq.~(\dref{eq:pt3}) are
+\begin{align}
+&\text{(a) emit $k$, emit $p$, absorb $p$:}\ -D_a\,Y_pX,\qquad
+\text{(b) emit $p$, emit $k$, absorb $p$:}\ -D_b\,\rho^b(\v p)X\rho^b(-\v p),\notag\\
+&\text{(N) normalisation:}\ +D_N\,XY_p,
+\end{align}
+$D_a=\frac1{E_k^2(E_k+E_p)}$, $D_N=\frac1{E_k^2E_p}+\frac1{2E_kE_p^2}$, with $V_{n0}$ to the left of the norm factor in (N) (Appendix~\dref{app:pt}). Three different orders occur. Exact statements (\texttt{d3\_ordering.log}; sympy, and an $SU(2)$ lattice with $\rho^a(x)=\sigma^a/2$ on $4$ sites, random weights with the properties below, $20$ trials, all deviations $\le7\times10^{-15}$):
+\begin{enumerate}
+\item $S\equiv D_N-D_a-D_b=1/(2E_kE_p^2)$, and $w(D_a+D_b)$ does not depend on $\v p$; since $\int d^2p\,c\,[X,Y_p]=[X,\int_x\rho^b\rho^b(x)]=0$ for $p$-independent $c$, the term (a) can be written in either order.
+\item \emph{Our order:} $\ \text{(a)+(b)+(N)}=X\,\sum_pS\,Y_p+R$, $\ R=-\sum_pD_b\,\rho^b(\v p)[X,\rho^b(-\v p)]$. The first term is $\mf A^{(1)}_2\mf N_2$ of Eq.~(\dref{eq:A3threerho}) exactly (sympy; the $1/\Lambda$ terms are in $w(D_a+D_b)$ and drop). $R=-\frac12\sum_pD_b\,T+\frac{N_c}2\sum_pD_b\,\rho^a(-\v k)$: its two-charge part is $f_7$, i.e.\ DKL's $\psi^7$; its one-charge part is LM's.
+\item \emph{LM's order:} $\ \text{(a)+(b)+(N)}=\sum_pS\,Y_pX+\sum_pS\,[X,Y_p]+R$. $R$ is the remainder that LM keep (their Eq.~(3.73)); $\sum_pS[X,Y_p]=\sum_pS\,if^{abc}\{\rho^c(\v p-\v k),\rho^b(-\v p)\}$ is purely two-charge, with $\int dp^+S\propto\log(\Lup/\Lambda)/\v p^2$; LM do not have it, because their normalisation term (their Eq.~(3.1)) has the norm factor on the left. In DKL normalisation it is $\psi^S=-2k_i/(\v k^2p^+k^+\v p^2)$, $\bar\psi^S=-2\Delta^2k_i/(\v p^2\v k^2)$ on the bin; $S/D_b=(k^+\v p^2+p^+\v k^2)/(2k^+\v p^2)$, so $\psi^S\neq-\psi^7$ in the $+$ scheme.
+\end{enumerate}
+Consequences. (i) Our $\mf A^{(3)}_2$ ($=$ LM's one- and two-charge parts, three charges in the order $X\,Y$) equals the diagrammatic sum; LM's printed result is correct except for the order in their Eq.~(3.102), as stated in the paper below Eq.~(\dref{eq:A3threerho}). (ii) $\psi^7$ arises from reordering diagram (b) only; it is present in the two-charge coefficient for \emph{both} single orders, $XY$ and $YX$ (in the latter together with $\psi^S$). The only representation without $\psi^7$ is the one in which (a), (b), (N) are kept with their three different orders, which is not of the form $F^3\rho\rho\rho$ of DKL Eq.~(4.3). DKL's Eq.~(4.3) writes the order $\rho^b(-k)\rho^a(p)\rho^a(-p)$, i.e.\ ours; with that order their $F^2$ must contain $\psi^7$. Their Section~4.2.1 obtains the order $XY$ without a two-charge remainder in their BO formalism and states that commuting to LM's order produces $\psi^7$; in the LCPT calculation of LM the commutator of the full three-charge term is $\psi^S$, not $\psi^7$ (at the bin level $\bar\psi^S=-2\Delta^2k_i/\v p^2\v k^2$ vs.\ $\bar\psi^7=2B^+k_i/\v k^2$, which differ in sign and in the $\Delta\ln$ terms). Whether the BO wave function differs from the LCPT one by such terms is a question about DKL's scheme and is not decided here (\op).
+
+% ==================================================================================================
+\section{Integrated forms}\label{sec:bins}
+\paragraph{$A^+,B^+,C^+$, Eq.~(4.8).} Exact bin integrals (analytic inner integral, \texttt{dklint.py}) minus the printed forms, times $\v p^2$, fitted to $a\Delta^2+b\Delta+c$ (\texttt{d4\_bins.log}): for $\Delta>L\equiv\ln\frac{\v p^2}{\v k^2}$ ($L=2..10$, $\Delta\in[L+6,L+20]$): $|a|\le2.5\times10^{-5}$; $b$ ($A^+$: $0.31\to-0.001$, $B^+$: $-0.001$) does not grow with $L$; $c$ ($-1.4..-1.9$) does not grow like $L^2$. For $\Delta<L$ ($\Delta\le L-4$) the deviation is exponentially small in $L-\Delta$ ($|a|=2.3\times10^{-3}$ at $L=8$, $1.2\times10^{-3}$ at $L=10$). So (4.8) is correct at the stated (LL) accuracy. $C^+$ is exact for $(\v k-\v p)^2=\v p^2$; otherwise exact$-$printed $=\Delta\ln\frac{\v p^2}{(\v k-\v p)^2}/\v p^2+O(1)$, a logarithm that DKL do not count as large.
+\paragraph{Eq.~(4.9).} From the LL forms (sympy): $B-A-C=0$ (both regimes), $B+A-C=L(2\Delta-L)/\v p^2$ ($\Delta>L$), $\Delta^2/\v p^2$ ($\Delta<L$), $2B-A$ as printed. The printed second line lacks the overall $1/\v p^2$ (typo). The step (4.7)$\to$(4.10) follows from these.
+\paragraph{Our coefficient on DKL's bin.} What is compared: $I_{\rm ours}(\Delta)=-\int_\Lambda^\Lup\frac{dk^+}{k^+}\,[\ \cdots]/(\v p^2\v k^2)$, the square bracket of Eq.~(\dref{eq:A3tworho}) with $\Lambda=e^{-\Delta}$, $\Lup=1$, antisymmetrised in $\v p\to\v k-\v p$; by Eq.~\eqref{dictres} this is $\sum_{3}^{7}\bar\psi^n$ with our supports (they differ from DKL's square only at $O(\Delta^0)$), and the $\Lambda\to0$ form of the bracket changes it only at $O(\Delta^0)$. It is compared with DKL (4.7) evaluated with the LL forms (4.8), with and without $\bar\psi^7=2B^+k_i/\v k^2$; fit of the difference to $a\Delta^2+b\Delta+c$ on $\Delta\in[L+6,L+20]$, $\v k=(1,0)$, $\v p=e^{L/2}(\cos1,\sin1)$, entries $\times|\v p|^3$:
+\begin{center}\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{cc|ccc|ccc|cc}\toprule
+$L_1$ & $L_2$ & \multicolumn{3}{c|}{with $\psi^7$, comp.\ 1} & \multicolumn{3}{c|}{with $\psi^7$, comp.\ 2} & \multicolumn{2}{c}{without $\psi^7$, comp.\ 1}\\
+& & $a$ & $b$ & $c$ & $a$ & $b$ & $c$ & $a$ & $b$\\\midrule
+2 & 1.70 & $-1\times10^{-5}$ & $-0.075$ & $-0.36$ & $3\times10^{-5}$ & $-0.001$ & $-3.19$ & $-0.483$ & $-0.89$\\
+6 & 5.95 & $-1\times10^{-5}$ & $-0.001$ & $-0.87$ & $2\times10^{-5}$ & $-0.001$ & $-2.89$ & $-0.543$ & $-5.40$\\
+10 & 9.99 & $-1\times10^{-5}$ & $+0.001$ & $-0.90$ & $2\times10^{-5}$ & $-0.001$ & $-2.77$ & $-0.541$ & $-9.73$\\
+12 & 12.00 & $-1\times10^{-5}$ & $+0.001$ & $-0.90$ & $2\times10^{-5}$ & $-0.001$ & $-2.76$ & $-0.541$ & $-11.89$\\\bottomrule
+\end{tabular}\end{center}
+($L_{1,2}=\ln\v p^2/\v k^2,\ \ln(\v k-\v p)^2/\v k^2$; component 2 is $\perp\v k$, where $\bar\psi^7\propto k_i$ vanishes.) With $\psi^7$: no $\Delta^2$, no $\Delta L$, no $L^2$ difference: agreement at LL. Without $\psi^7$: the $\Delta^2$ coefficient differs by $-0.541$ ($=$ that of $\bar\psi^7$) and the $\Delta$ coefficient grows like $-1.08\,L$. Size of $\bar\psi^7$ relative to the terms kept in (4.11), antisymmetrised, $\Delta=L+10$: $1.02$--$1.08$, $0.53$--$0.61$, $0.47$--$0.51$ at angles $0.3,1,2$ between $\v p$ and $\v k$, $L=4..16$: not negligible.
+
+% ==================================================================================================
+\section{Antisymmetrisation: DKL below (4.10) vs.\ Row I.II}\label{sec:anti}
+The colour structure obeys $T(\v k-\v p)=-T(\v p)$ (swap the dummy labels $b\leftrightarrow c$, $f^{acb}=-f^{abc}$), so $\int d^2p\,K(\v p)T=\int d^2p\,\frac12[K(\v p)-K(\v k-\v p)]T$ for any kernel. DKL use this on the last term of (4.10), whose factor $\frac{\v p\cdot(\v k-\v p)}{\v p^2(\v k-\v p)^2}$ is symmetric: $\ln\frac{\v p^2}{\v k^2}\to\frac12\ln\frac{\v p^2}{(\v p-\v k)^2}$ is exact, and the subsequent ``$\simeq$'' in (4.11) drops the resulting term $\frac{\Delta}{\v p^2}\ln\frac{\v p^2}{(\v p-\v k)^2}\frac{\v p\cdot(\v k-\v p)}{(\v k-\v p)^2}\frac{k_i}{\v k^2}$ (no large logarithm for $\v p^2\gg\v k^2$; it is not zero). Our Row~I.II kernel $\frac12[R^i(\v q,\v p)/\v p^2-R^i(\v q,\v q-\v p)/(\v q-\v p)^2]$ uses the same identity, with $\v x\leftrightarrow\v y$ $\Leftrightarrow$ $\v p\to\v q-\v p$ (\dref{sec7_finite.tex}): \textbf{same mechanism}. \textbf{Not the same kernel}: ours is the exact, fixed-$k^+$ two-charge coefficient ($[\ \cdots]=R_\Lup-\log\frac{k^+}\Lambda J$, $R=\lim_{\Lup\to\infty}R_\Lup$, \texttt{c1\_kernel.py} K4), antisymmetrised as a whole and without approximation; it contains $\psi^7$ through $-2q^i\log(\v p^2/\v q^2)$ in $R^i$. DKL's is the $k^+$-integrated LL form without $\psi^7$, antisymmetrised in one term. At LL the two agree once $\bar\psi^7$ is added to DKL (Section~\ref{sec:bins}).
+
+% ==================================================================================================
+\section{Ambiguities}\label{sec:amb}
+\begin{enumerate}
+\item DKL do not define $\int_p$ in (4.3) nor the Fourier convention of $\rho(p)$ in Sec.~4.1 (``as in [1]''). Only the product (measure)$\times$(prefactor of (4.4)) is fixed, by the exact match of all five $\psi^n$ with one constant (Eq.~\eqref{dictres}); with $\int_p=\int dp^+d^2p$ the prefactor of (4.4) is correct as printed. The sign of $\v p$ in $\rho$ is fixed by the match of $\psi^4$ and $\psi^5$, which are not symmetric under $\v p\to-\v p$.
+\item DKL's $\psi^n$ are integrands of $\int dp^+$ for $\psi^3,\psi^6,\psi^7$ with $p$ the natural momentum, but for $\psi^4$ the label is minus the absorbed momentum (Section~\ref{sec:dict}); this is not stated by DKL and was fixed by the match.
+\item DKL's bin has no restriction $|p^+-k^+|>\Lambda$, $k^++p^+<\Lup$, $P^+<\Lup$; their (4.7) needs a principal value at $p^+=k^+$ (not stated). These differences are $O(\Delta^0)$ and do not affect the LL comparison; they do affect non-log terms, which were not compared.
+\item Eq.~(4.3) writes $F^3\rho^b(-k)\rho^a(p)\rho^a(-p)$ while the text says $\psi^7$ is dropped because the $\rho^3$ term is kept ``in the exact form it directly arises''; the two are incompatible in LCPT (Section~\ref{sec:order}). We read (4.3) literally (our order) and conclude that $\psi^7$ belongs to $F^2$.
+\item DKL's (4.7) and the appendix steps (A.5)--(A.10) are LL statements (region shifts, dropped term of (A.10)); they were checked only at LL.
+\end{enumerate}
+
+% ==================================================================================================
+\section{Proposed additions to the paper}
+\begin{enumerate}
+\item In Section~\dref{sec:vacin}, after ``\dots whereas the order that follows from Eq.~(\dref{eq:pt3}) is that of Eq.~(\dref{eq:A3threerho}).'':\\
+\emph{``The three diagrams with three charges have the orders $\rho\rho\rho^a$, $\rho\rho^a\rho$ (the virtual gluon is emitted first) and, in the normalisation term, $\rho^a\rho\rho$. Written in the single order of Eq.~(\ref{eq:A3threerho}), they give $\mf A^{(1)}_2\mf N_2$ exactly, the terms with $1/\Lambda$ cancelling between them in either order, because their weight does not depend on $\v p$, plus the commutator from the second diagram, which is contained in Eqs.~(\ref{eq:A3onerho}) and~(\ref{eq:A3tworho}); it is the term $\psi^7$ of Eq.~(4.5) of~\cite{Duan:2024bo}. In the order of~\cite{Lublinsky:2016meo} the same commutator appears, together with an additional two-charge term proportional to $\log(\vee/\Lambda)$, which is absent in~\cite{Lublinsky:2016meo}. The two-charge part of $\mf A^{(3)}_2$ in the form of Eq.~(4.4) of~\cite{Duan:2024bo} is $-\frac{g^3\sqrt{2k^+}}{16\pi^3}\int d^2p\,dp^+\sum_{n=3}^7\psi^n_i\,if^{abc}\{\rho^b(-\v p),\rho^c(\v p-\v k)\}$; their $\psi^3,\dots,\psi^6$ are the integrands of the diagrams with the instantaneous interaction, the instantaneous emission of a pair, and the three-gluon vertex.''}
+\item In Appendix~\dref{app:coefficients}, after Eq.~(\dref{eq:A3tworho}):\\
+\emph{``The instantaneous emission of the gluon pair has the support $k^++p^+<\vee$, as in Eq.~(\ref{eq:B2mom}); the support $p^+<\vee$ would change Eq.~(\ref{eq:A3tworho}) by terms that vanish for $\vee\to\infty$. Only the part of the square bracket that is odd under $\v p\to\v k-\v p$ contributes.''}
+\item In Section~\dref{sec:fin_together}, paragraph ``Row I.II: the momentum-space kernel'', after the sentence ending ``is $\v p\to\v q-\v p$'':\\
+\emph{``The same antisymmetry is used in~\cite{Duan:2024bo} (below Eq.~(4.10)) for the leading-logarithmic, $k^+$-integrated form of the coefficient.''}
+\end{enumerate}
+Bibliography entry (key to be replaced by the INSPIRE key, which was not checked): \begin{flushleft}\small\texttt{@article\{Duan:2024bo, author=\{Duan, Haowu and Kovner, Alex and Lublinsky, Michael\}, title=\{\{Born-Oppenheimer Renormalization group for High Energy Scattering: the Setup and the Wave Function\}\}, eprint=\{2412.05085\}, archivePrefix=\{arXiv\}, primaryClass=\{hep-ph\}, year=\{2024\}\}}.\end{flushleft}
+
+We do \emph{not} propose to state in the paper that DKL's omission of $\psi^7$ is an error of theirs; the neutral formulation in item~1 (``it is the term $\psi^7$ of~\cite{Duan:2024bo}'', ``contained in Eq.~(\ref{eq:A3tworho})'') suffices, and the question whether DKL's BO wave function differs from LCPT by an ordering term is open (Section~\ref{sec:order}).
+
+\paragraph{Reproduction.} \texttt{cd notes/scripts/dkl\_A3; python3 -I d1\_integrands.py; python3 -I d2\_pplus.py; python3 -I d3\_ordering.py; python3 -I d4\_bins.py} (logs \texttt{*.log}; d2 and d4 take a few minutes each).
+\end{document}
