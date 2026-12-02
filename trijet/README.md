@@ -41,7 +41,7 @@ Two documents:
    every change in red (removed terms struck through), and an appendix giving each change's equation
    number and page.
 
-7. **[`paper/main.pdf`](paper/main.pdf)** (44 pp, JHEP format; source [`paper/main.tex`](paper/main.tex) and
+7. **[`paper/main.pdf`](paper/main.pdf)** (77 pp, JHEP format; source [`paper/main.tex`](paper/main.tex) and
    [`paper/sections/`](paper/sections/)) — the complete write-up of the massive trijet calculation of
    `DIS_NLO.pdf` as a paper: massive LCPT vertices and energy denominators, the `q qbar g` outgoing state for
    both emitters, the trijet cross-section with all helicity sums and the colour structure (finite `N_c`,
