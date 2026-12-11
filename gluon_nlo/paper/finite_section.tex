@@ -1,14 +1,208 @@
 \begingroup\allowdisplaybreaks
 \section{Finite terms}\label{sec:finite}
-After the BFKL, JIMWLK, DGLAP and running coupling terms have been separated, the remaining terms of order
-$g^{4}$ are finite. In this section we collect them. In the finite terms $d_{\perp}=2-\epsilon$ multiplies finite
-integrals, and we set $\epsilon\to0$, $d_{\perp}=2$. We first remove the lower cut-off, $\Lambda\to0$, and keep $\vee$
-finite. This shows how the finite terms depend on the upper cut-off. We then take $\vee\to\infty$.
+After the BFKL and JIMWLK terms of Sections~\ref{sec:BFKL} and~\ref{sec:JIMWLK} and the DGLAP and running coupling
+terms of Section~\ref{sec:dglap_rc} have been taken out, the remaining terms of order $g^{4}$ are finite. In this section we define
+these terms, describe the methods used to obtain them, and list them row by row. We first remove the lower cut-off,
+$\Lambda\to0$, and keep $\vee$ finite. This shows how the finite terms depend on the upper cut-off. We then take
+$\vee\to\infty$. At the end we average over the projectile and write the result in colour-singlet form.
 
-We use the phase $e^{-i\v k\cdot(\v w-\v w')}$ of Sec.~\ref{subsec:xsecgroups}. The terms of Groups I and III are
-written with their complex conjugate, and Group II is real. A logarithm whose argument can be negative is the
-logarithm of its absolute value. Group I, Row I, Group II, Rows II and III, and Group III, Row IV have no finite
-terms.
+\subsection{Definition of the finite terms}\label{subsec:findef}
+Each row of Section~\ref{subsec:xsecgroups} is computed with the cut-offs $\Lambda<p^{+}<\vee$ on the longitudinal
+momentum of the soft gluons. Its finite part is
+\begin{align}\label{eq:findef}
+\frac{d^{3}N^{\rm row}_{\rm fin}}{d^{3}k}=\lim_{\Lambda\to0}\bigg[\frac{d^{3}N^{\rm row}}{d^{3}k}
+-\log\frac{\vee}{k^{+}}\,\frac{d^{3}N^{\rm row}_{\rm BFKL}}{d^{3}k}-\log\frac{k^{+}}{\Lambda}\,\frac{d^{3}N^{\rm row}_{\rm JIMWLK}}{d^{3}k}\bigg]\,,
+\end{align}
+where $d^{3}N^{\rm row}_{\rm BFKL}/d^{3}k$ and $d^{3}N^{\rm row}_{\rm JIMWLK}/d^{3}k$ are the contributions of the row to
+Eqs.~\eqref{eq:BFKLrho} and~\eqref{eq:JIMWLKrho}. In Row II.IV the DGLAP and running coupling terms of
+Section~\ref{sec:dglap_rc} are also subtracted. Terms of order $\Lambda/k^{+}$ are dropped. Terms of order $k^{+}/\vee$ are
+kept in Section~\ref{subsec:finite_lambda} and dropped in Section~\ref{subsec:finite_vee}.
+
+The finite terms are finite integrals, so we set $d_{\perp}=2-\epsilon\to2$ in them. The two poles of the virtual
+corrections, which are proportional to $\frac{11}{3}$, cancel between Rows I.II and I.V
+(Section~\ref{subsec:subtraction}), and the collinear pole of Row II.IV is absorbed in the DGLAP term
+(Section~\ref{sec:dglap_rc}).
+
+Rows I.I, II.II, II.III and III.IV contain four charges only and contribute to the BFKL and JIMWLK terms only. The finite
+parts of Rows I.IV and III.I cancel exactly (Section~\ref{subsec:finmethods}). Finite terms are left in Rows I.II, I.III,
+I.V, II.I, II.IV, III.II, III.III, III.V and III.VI.
+
+\subsection{Conventions}\label{subsec:finconv}
+\paragraph{Phase and complex conjugate.} We use the phase $e^{-i\v k\cdot(\v w-\v w')}$ of
+Section~\ref{subsec:xsecgroups}, with the unprimed points in the amplitude and the primed points in the conjugate
+amplitude. In the rows in which the observed gluon is part of a two-gluon state the phase has an additional recoil
+factor, for example $e^{-i\v k\cdot(\v x-\v z)\,p^{+}/k^{+}}$ in Row I.V. A change of convention, $\v k\to-\v k$, leaves
+the part of a term that is even in $\v k$ unchanged and flips the sign of its odd part. The convention must therefore be
+the same in all rows. The terms of Groups I and III are written with their complex conjugate, and Group II is real.
+
+\paragraph{Charges and logarithms.} The charges $\rho$ are operators and stand in the order in which they are written.
+They obey Eq.~\eqref{eq:commutation}. A logarithm whose argument can be negative is the logarithm of its absolute value.
+
+\paragraph{Longitudinal variables.} In Groups I and III, $p^{+}$ is the longitudinal momentum of the gluon that is
+integrated over. In Group I this gluon is part of the observed one and $0<p^{+}<k^{+}$. In Group III it is emitted in
+addition and $0<p^{+}<\vee-k^{+}$. We also use the fraction
+\begin{align}\label{eq:finxi}
+\xi=\frac{p^{+}}{k^{+}}\,,\qquad 0<\xi<1\ \ \mbox{(Group I)}\,,\qquad 0<\xi<\frac{\vee}{k^{+}}-1\ \ \mbox{(Group III)}\,.
+\end{align}
+In Row II.IV, as in Section~\ref{sec:dglap_rc}, $\xi$ is the fraction of the parent momentum carried by the observed gluon,
+and $k^{+}/\vee<\xi<1$.
+
+\paragraph{Plus prescriptions.} The plus prescriptions act on the whole $p^{+}$-dependent function $f$ of the term in
+which they stand, including the recoil phase and the energy denominators,
+\begin{align}\label{eq:finplus}
+&\int_{0}^{k^{+}}dp^{+}\,\Big[\frac{k^{+}}{p^{+}}\Big]_{+}f(p^{+})=\int_{0}^{k^{+}}dp^{+}\,\frac{k^{+}}{p^{+}}\,\big[f(p^{+})-f(0)\big]\,,\notag\\
+&\int_{0}^{k^{+}}dp^{+}\,\Big[\frac{k^{+}}{k^{+}-p^{+}}\Big]_{+}f(p^{+})=\int_{0}^{k^{+}}dp^{+}\,\frac{k^{+}}{k^{+}-p^{+}}\,\big[f(p^{+})-f(k^{+})\big]\,,\notag\\
+&\int_{0}^{\vee-k^{+}}dp^{+}\,\Big[\frac{k^{+}}{p^{+}(p^{+}+k^{+})}\Big]_{+}f(p^{+})
+=\int_{0}^{\vee-k^{+}}dp^{+}\,\frac{k^{+}}{p^{+}(p^{+}+k^{+})}\,\big[f(p^{+})-f(0)\big]\,.
+\end{align}
+The subtracted terms, integrated from $\Lambda$, give $\log(k^{+}/\Lambda)\,f(0)$, which is part of the JIMWLK term (see Eqs.~\eqref{eq:finM2} and~\eqref{eq:finsoft}).
+
+\subsection{Methods}\label{subsec:finmethods}
+\paragraph{Longitudinal integrals.} The $p^{+}$ integrals of the rows are elementary. The energy denominators are linear
+in $p^{+}$, and the following integrals occur. With $a,b>0$ and $\varepsilon\equiv k^{+}/\vee$,
+\begin{align}
+\int_{0}^{\vee-k^{+}}dp^{+}\,\frac{a}{p^{+}a+k^{+}b}&=\log\frac{\vee}{k^{+}}+\log\frac{(1-\varepsilon)\,a+\varepsilon\,b}{b}\,,\label{eq:finM1}\\
+\int_{\Lambda}^{\vee-k^{+}}dp^{+}\,\frac{k^{+}}{p^{+}(p^{+}+k^{+})}&=\log\frac{k^{+}}{\Lambda}+\log(1-\varepsilon)+O\Big(\frac{\Lambda}{k^{+}}\Big)\,,\label{eq:finM2}\\
+\int_{0}^{\vee-k^{+}}dp^{+}\,\frac{1}{p^{+}+k^{+}}&=\log\frac{\vee}{k^{+}}\,,\label{eq:finM3}\\
+\int_{0}^{\vee-k^{+}}dp^{+}\,\frac{k^{+}}{(p^{+}+k^{+})^{2}}&=1-\varepsilon\,.\label{eq:finM3b}
+\end{align}
+In each case the coefficient of $\log(\vee/k^{+})$ or $\log(k^{+}/\Lambda)$ is the contribution of the row to the BFKL or
+JIMWLK term, and the rest is finite. Eq.~\eqref{eq:finM1}, with $a=(\v x-\v z)^{2}$ and $b=(\v x-\v w)^{2}$, gives the
+logarithms of Rows I.IV, II.I, III.I and III.II. Eq.~\eqref{eq:finM2} gives the terms with $\log(1-k^{+}/\vee)$ in
+Group III, and Eqs.~\eqref{eq:finM3} and~\eqref{eq:finM3b} the terms with $1-k^{+}/\vee$ in Rows II.I and II.IV.
+
+\paragraph{Vanishing energy denominators.} In Row I.III the energy denominator $p^{+}a-k^{+}b$ vanishes inside the region
+of integration. It is defined as a principal value, as in stationary perturbation theory. The result has two
+logarithms, which are the two parts of one principal-value integral split at $p^{+}=k^{+}$,
+\begin{align}\label{eq:finM4}
+{\rm P}\!\!\int_{0}^{k^{+}}dp^{+}\,\frac{a}{p^{+}a-k^{+}b}=\log\frac{|a-b|}{b}\,,\qquad
+\int_{k^{+}}^{\vee}dp^{+}\,\frac{a}{p^{+}a-k^{+}b}=\log\frac{\vee}{k^{+}}+\log\frac{|a-\varepsilon\,b|}{|a-b|}\,,
+\end{align}
+with $a=(\v x-\v z)^{2}$ and $b=(\v x-\v w)^{2}$. Each logarithm alone is singular at $a=b$, and the kernels that
+multiply them contain $1/(a-b)$ and $1/(a-b)^{2}$. In the sum the logarithm of $|a-b|$ cancels. The remaining logarithm,
+$\log\big(|a-\varepsilon b|/b\big)$, multiplies a kernel in which the factors $1/(a-b)$ cancel algebraically. This gives
+the compact form of Row I.III below.
+
+\paragraph{The function $\mathcal A_{0}$.} Row I.III also contains
+\begin{align}\label{eq:finA0}
+\mathcal A_{0}&=\int_{0}^{1}\frac{dt}{\big[(\v x-\v w)-t\,(\v x-\v z)\big]^{2}}\notag\\
+&=\frac{1}{\sqrt{(\v x-\v w)^{2}\,(\v x-\v z)^{2}-\big[(\v x-\v w)\cdot(\v x-\v z)\big]^{2}}}\;
+\arccos\frac{(\v x-\v w)\cdot(\v z-\v w)}{\sqrt{(\v x-\v w)^{2}\,(\v z-\v w)^{2}}}\,.
+\end{align}
+The point $\v x-t(\v x-\v z)$ runs along the segment from $\v x$ to $\v z$, so $\mathcal A_{0}$ is the integral of the
+inverse squared distance of $\v w$ from this segment. The arccos is the angle at $\v w$ of the triangle $\v x\v w\v z$,
+and the square root is twice its area. $\mathcal A_{0}$ is finite except at $\v w=\v x$ and $\v w=\v z$.
+
+\paragraph{Recoil phases and soft remainders.} In Rows I.III and I.V the observed gluon in the amplitude, and in Rows
+III.III, III.V and III.VI the observed gluon in the conjugate amplitude, is part of a two-gluon state: a hard gluon at
+$\v w$ (resp.\ $\v w'$) and a gluon with momentum $p^{+}=\xi k^{+}$ at $\v z$. The observed gluon sits at the
+momentum-weighted centre, which gives the recoil phase $e^{-i\xi\,\v k\cdot(\v z-\v w)}$ (resp.\
+$e^{-i\xi\,\v k\cdot(\v z-\v w')}$). For a term $\int d\xi\,g(\xi)/\xi$ of Group I,
+\begin{align}\label{eq:finsoft}
+\int_{\Lambda/k^{+}}^{1}\frac{d\xi}{\xi}\,e^{-i\xi s}\,g(\xi)=\log\frac{k^{+}}{\Lambda}\,g(0)
++\int_{0}^{1}d\xi\,\Big[\frac{1}{\xi}\Big]_{+}e^{-i\xi s}\,g(\xi)+O\Big(\frac{\Lambda}{k^{+}}\Big)\,,
+\end{align}
+where $s$ is the argument of the recoil phase, $s=\v k\cdot(\v z-\v w)$ in Row I.III and $s=\v k\cdot(\v x-\v z)$ in Row
+I.V.
+The first term is the contribution to the JIMWLK term. The second term contains the soft remainder
+$g(0)\,\mathcal E(s)$, with
+\begin{align}\label{eq:finE}
+\mathcal E(s)\equiv\int_{0}^{1}d\xi\,\Big[\frac{1}{\xi}\Big]_{+}e^{-i\xi s}=\int_{0}^{1}\frac{d\xi}{\xi}\big(e^{-i\xi s}-1\big)
+={\rm Ci}(|s|)-\gamma_{E}-\log|s|-i\,{\rm Si}(s)\,.
+\end{align}
+In Group III the same split with $[1/(\xi(1+\xi))]_{+}$ gives
+\begin{align}\label{eq:finPsi}
+\Psi(s)\equiv\int_{0}^{\infty}d\xi\,\Big[\frac{1}{\xi(1+\xi)}\Big]_{+}e^{-i\xi s}
+=-\gamma_{E}-\log|s|-\frac{i\pi}{2}\,{\rm sgn}(s)-e^{is}\,E_{1}(is)\,.
+\end{align}
+For $|s|\to\infty$ both functions tend to $-\gamma_{E}-\log|s|-\frac{i\pi}{2}{\rm sgn}(s)$. The recoil cuts the soft
+integral off at $\xi\simeq1/|\v k\cdot(\v z-\v w)|$: the soft gluon has a rapidity below that of the observed gluon.
+
+\paragraph{Transverse algebra.} The transverse kernels are products of $(\v u-\v v)^{i}/(\v u-\v v)^{2}$. After the
+contraction of the transverse indices we combine terms with the same colour factor. In Group II, Row I this leaves
+denominators $(\v x'-\v w')^{2}(\v x-\v z)^{2}-(\v x-\v w)^{2}(\v x'-\v z)^{2}$, $(\v x-\v z)^{2}-(\v x-\v w)^{2}$ and
+$(\v x'-\v z)^{2}-(\v x'-\v w')^{2}$. These vanish on surfaces inside the region of integration. The logarithms that
+multiply them vanish on the same surfaces, and the sum of the kernels is finite there. We have checked this numerically
+near the surface $(\v x'-\v w')^{2}(\v x-\v z)^{2}=(\v x-\v w)^{2}(\v x'-\v z)^{2}$. In Row I.II the momentum-space kernel $R^{i}(\v q,\v p)/\v p^{2}$ behaves as $\log(1/r)/r^{2}$ at
+$r=|\v p|\to0$ and at $r=|\v p-\v q|\to0$, which is not integrable. The colour factor of the row is antisymmetric under
+$\v x\leftrightarrow\v y$, which under the phases $e^{i\v q\cdot(\v w-\v y)}e^{i\v p\cdot(\v y-\v x)}$ is
+$\v p\to\v q-\v p$. We may therefore replace $R^{i}(\v q,\v p)/\v p^{2}$ by
+$\frac12\big[R^{i}(\v q,\v p)/\v p^{2}-R^{i}(\v q,\v q-\v p)/(\v q-\v p)^{2}\big]$. In this combination the
+$\log(1/r)/r^{2}$ terms cancel and the kernel is integrable.
+
+\paragraph{Exact cancellation of Rows I.IV and III.I.} The term with $\mf B_{2}$ in Row I.IV, Eq.~\eqref{eq:CS1_4},
+gives after the longitudinal integral, Eq.~\eqref{eq:finM1},
+\begin{align}\label{eq:finI4}
+\frac{d^{3}N^{\rm (I)}_{(4)}}{d^{3}k}=\ &\frac{1}{(2\pi)^{3}}\,\frac{ig^{4}}{8\pi^{5}}\,\frac{1}{k^{+}}
+\int_{\v x,\v y,\v z,\v w,\v x',\v w'}e^{-i\v k\cdot(\v w-\v w')}\,\frac{(\v x'-\v w')^{i}\,(\v y-\v z)^{j}}{(\v x'-\v w')^{2}\,(\v y-\v z)^{2}}\notag\\
+&\bigg\{\log\frac{\big(1-\frac{k^{+}}{\vee}\big)(\v x-\v z)^{2}+\frac{k^{+}}{\vee}\,(\v x-\v w)^{2}}{(\v x-\v w)^{2}}
+\Big[\frac{\delta^{ij}}{2\,(\v z-\v w)^{2}}+\frac{(\v x-\v z)^{j}\,(\v z-\v w)^{i}}{(\v z-\v w)^{2}\,(\v x-\v z)^{2}}\notag\\
+&\qquad-\frac{(\v x-\v w)^{i}\,(\v z-\v w)^{j}}{(\v z-\v w)^{2}\,(\v x-\v w)^{2}}-\frac{(\v x-\v z)^{j}\,(\v x-\v w)^{i}}{(\v x-\v z)^{2}\,(\v x-\v w)^{2}}\Big]\notag\\
+&\qquad+\log\Big(1-\frac{k^{+}}{\vee}\Big)\Big[\frac{(\v x-\v w)^{i}\,(\v z-\v w)^{j}}{(\v z-\v w)^{2}\,(\v x-\v w)^{2}}
++\frac{(\v x-\v z)^{j}\,(\v x-\v w)^{i}}{2\,(\v x-\v z)^{2}\,(\v x-\v w)^{2}}\Big]\bigg\}\notag\\
+&\big[U^{ab'}(\v x')-U^{ab'}(\v w')\big]\rho^{b'}(\v x')
+\Big[f^{cdc'}\,U^{ac}(\v w)\,U^{bd}(\v z)\,U^{be}(\v y)\,\rho^{e}(\v y)\,\rho^{c'}(\v x)\notag\\
+&\qquad-f^{abc}\,U^{be}(\v y)\,U^{cd}(\v x)\,\rho^{e}(\v y)\,\rho^{d}(\v x)\Big]+{\rm c.c.}
+\end{align}
+Row III.I, Eq.~\eqref{eq:CS3_12}, gives the same transverse kernel with the coefficient $-ig^{4}/(8\pi^{5})$ instead of
+$+ig^{4}/(8\pi^{5})$, and the colour operator
+\begin{align}\label{eq:finIVIcol}
+&\Big[U^{ab'}(\v x')\,U^{c'd'}(\v y)\,U^{c'b}(\v z)\,\rho^{b'}(\v x')\,\rho^{d'}(\v y)-U^{d'b}(\v z)\,U^{d'e'}(\v y)\,U^{ac'}(\v w')\,\rho^{c'}(\v x')\,\rho^{e'}(\v y)\Big]\notag\\
+&\qquad\times\Big[f^{cbd}\,U^{ac}(\v w)\,\rho^{d}(\v x)-f^{acd}\,U^{cb}(\v z)\,U^{de}(\v x)\,\rho^{e}(\v x)\Big]\notag\\
+&=\big[U^{ab'}(\v x')-U^{ab'}(\v w')\big]\rho^{b'}(\v x')
+\Big[f^{cbd}\,U^{ac}(\v w)\,U^{c'b}(\v z)\,U^{c'e}(\v y)\,\rho^{e}(\v y)\,\rho^{d}(\v x)\notag\\
+&\qquad-f^{acd}\,U^{ce}(\v y)\,U^{dg}(\v x)\,\rho^{e}(\v y)\,\rho^{g}(\v x)\Big]\,,
+\end{align}
+where we used $U^{c'b}(\v z)\,U^{cb}(\v z)=\delta^{c'c}$ in the second term. After a relabelling of the colour indices
+this is the colour operator of Eq.~\eqref{eq:finI4}, with the charges in the same order. The finite parts of Rows I.IV
+and III.I therefore cancel exactly, for any projectile and any target, and also for $\vee\to\infty$. We do not list
+them below.
+
+\paragraph{The limit $\vee\to\infty$.} We use
+\begin{align}\label{eq:finlimits}
+\frac{k^{+}}{\vee}\to0\,,\qquad \log\Big(1-\frac{k^{+}}{\vee}\Big)\to0\,,\qquad
+\log\Big(1-\frac{k^{+}}{\vee}\Big)\log\frac{\vee}{k^{+}}\simeq-\frac{k^{+}}{\vee}\log\frac{\vee}{k^{+}}\to0\,,
+\end{align}
+and the upper limit $\vee-k^{+}$ of the $p^{+}$ integrals of Group III goes to infinity. The terms of Group III that
+depend on $p^{+}$ only through the phase do not decrease at large $p^{+}$. Their $p^{+}$ integral is defined as a
+distribution,
+\begin{align}\label{eq:finpplus}
+\int_{0}^{\infty}dp^{+}\,e^{-i\v k\cdot(\v z-\v y')\frac{p^{+}}{k^{+}}}=\pi k^{+}\,\delta\big(\v k\cdot(\v z-\v y')\big)
+-i\,{\rm P}\frac{k^{+}}{\v k\cdot(\v z-\v y')}\,,
+\end{align}
+with ${\rm P}$ the principal value. The two terms of the bracket that multiplies $\delta_{im}\delta_{jk'}/k^{+}$, one with
+the Wilson lines at $\v y'$ and one with the Wilson lines at $\v z$, are kept under one $\v y'$ integral, which is done
+before the $p^{+}$ integral. In Row II.IV the lower limit $\xi=k^{+}/\vee$ of the first term is taken to zero. At
+small $\xi$ the phase $e^{-i\v k\cdot(\v z-\v z')/\xi}$ oscillates rapidly, and the $\xi$ integral converges once the
+integral over $\v z-\v z'$ is done.
+
+\paragraph{Large-distance behaviour.} Several finite terms fall only like $\log|\v z|/\v z^{2}$ at large transverse
+distance $|\v z|$ of the integrated gluon. These tails come from the soft remainders $g(0)\mathcal E(s)$ and $g(0)\Psi(s)$
+and are not integrable alone. They cancel in pairs of a virtual term of Group I and a real term of Group III. At large
+$|\v z|$ the two members of a pair have the same kernel and the same ordered colour operator, with opposite signs, up to
+the replacement of $\mathcal E\big(\v k\cdot(\v z-\v w)\big)$ by $\Psi\big(\v k\cdot(\v z-\v w')\big)$. The pairs are
+\begin{itemize}
+\item[A:] the term of Row I.III with $\big[U(\v w)-U(\v y)\big]$, with Row III.V;
+\item[B:] the cubic terms of Row I.V with $[k^{+}/p^{+}]_{+}$ and $[k^{+}/q^{+}]_{+}$, with the cubic term of Row III.III
+with $[k^{+}/(p^{+}(p^{+}+k^{+}))]_{+}$;
+\item[C:] the quadratic terms of Row I.V with plus prescriptions, with the quadratic term of Row III.III with
+$[k^{+}/(p^{+}(p^{+}+k^{+}))]_{+}$;
+\item[D:] the part $\mathcal E\big(\v k\cdot(\v z-\v w)\big)$ of the term of Row I.III with
+$\log\big[(\v z-\v w)^{2}/(\v x-\v w)^{2}\big]$ and $\big[U(\v z)-U(\v y)\big]$, with Row III.VI.
+\end{itemize}
+In each pair the Group III member is written with $\v y'\to\v w'$ (and $\v x\leftrightarrow\v y$ in pair D). Since
+$\mathcal E(s)-\Psi(s')\to\log|s'/s|$ for large $s$ and $s'$ of the same sign, and $s'/s\to1$ as $|\v z|\to\infty$, the sum
+of the two members falls like $|\v z|^{-3}$. This holds for any $U(\v z)$, so no condition on the target at large
+distance is needed. The members of a pair are integrated together over $\v z$. We have checked the four cancellations
+numerically, for $U(\v z)=1$ and for random $SU(3)$ Wilson lines. Pair C also fixes the sign of the second term of
+Eq.~\eqref{eq:finI5b}, the one with the integral over $q^{+}$: with the opposite sign the tails of pair C would add
+instead of cancel.
+
+At fixed $\v w$, the remainder $\frac12\log[(\v z-\v w)^{2}/(\v x-\v w)^{2}]+\mathcal E(\v k\cdot(\v z-\v w))$ of the term
+of pair D has a $1/\v z^{2}$ tail. It cancels against the tail of the other terms of Row I.III once the $\v w$ integral
+(the Fourier transform at the measured momentum) is done first. Finally, the quadratic part of Row I.V is singular at the
+collinear point $\v z\to\v x$. It is finite together with the last term of Eq.~\eqref{eq:finI5c}, with the angular
+integral around $\v z=\v x$ done first.
 
 \subsection{Finite terms for $\Lambda\to0$}\label{subsec:finite_lambda}
 For $\Lambda\to0$ the finite terms depend on $\vee$ through $k^{+}/\vee$, through $\log(1-k^{+}/\vee)$ and through the
@@ -26,7 +220,8 @@ The second is cubic in $\rho$ and is written in momentum space,
 \begin{align}\label{eq:finI2b}
 \frac{d^{3}N^{\rm (I)}_{(2b)}}{d^{3}k}=\ &-\frac{1}{(2\pi)^{3}}\,\frac{g^{4}}{64\pi^{6}}\,\frac{1}{k^{+}}
 \int_{\v x,\v y,\v w,\v x',\v w'}e^{-i\v k\cdot(\v w-\v w')}\int d^{2}p\,d^{2}q\;e^{i\v q\cdot(\v w-\v y)}\,e^{i\v p\cdot(\v y-\v x)}\notag\\
-&\frac{(\v x'-\v w')^{i}}{(\v x'-\v w')^{2}\,\v p^{2}\,\v q^{2}}\,R^{i}(\v q,\v p)\,\big[U^{ab'}(\v x')-U^{ab'}(\v w')\big]\rho^{b'}(\v x')\notag\\
+&\frac{(\v x'-\v w')^{i}}{(\v x'-\v w')^{2}\,\v q^{2}}\,\frac{1}{2}\bigg[\frac{R^{i}(\v q,\v p)}{\v p^{2}}-\frac{R^{i}(\v q,\v q-\v p)}{(\v q-\v p)^{2}}\bigg]
+\big[U^{ab'}(\v x')-U^{ab'}(\v w')\big]\rho^{b'}(\v x')\notag\\
 &\Big[f^{hbc}\,U^{ah}(\v w)\big\{\rho^{b}(\v x),\rho^{c}(\v y)\big\}-f^{abc}\,U^{bd}(\v x)\,U^{ce}(\v y)\big\{\rho^{d}(\v x),\rho^{e}(\v y)\big\}\Big]+{\rm c.c.}\,,
 \end{align}
 with
@@ -36,6 +231,9 @@ R^{i}(\v q,\v p)=\ &-2q^{i}\log\frac{\v p^{2}}{\v q^{2}+\frac{k^{+}}{\vee}\,\v p
 \log\Big[\frac{\v q^{2}}{(\v q-\v p)^{2}}+\frac{k^{+}}{\vee}\Big(1-\frac{\v q^{2}}{(\v q-\v p)^{2}}\Big)\Big]\notag\\
 &-\frac{\v p^{2}q^{i}+\v q^{2}p^{i}}{(\v q-\v p)^{2}}\,\log\Big(1-\frac{k^{+}}{\vee}\Big)\,.
 \end{align}
+The colour operator of Eq.~\eqref{eq:finI2b} is antisymmetric under $\v x\leftrightarrow\v y$, which takes
+$\v p\to\v q-\v p$. We have therefore written the kernel in the antisymmetric form of Section~\ref{subsec:finmethods}, in
+which it is integrable at $\v p\to0$ and at $\v p\to\v q$.
 
 \paragraph{Group I, Row III.} The term with $\mf B_{3}$, Eq.~\eqref{eq:CS1_3}, is cubic in $\rho$. It contains logarithms
 of $(\v x-\v z)^{2}-(\v x-\v w)^{2}$ and denominators $(\v x-\v z)^{2}-(\v x-\v w)^{2}$ in single terms. We combine
@@ -55,31 +253,17 @@ the logarithms, and the denominators then cancel. The result is
 &+\log\frac{(\v z-\v w)^{2}}{(\v x-\v w)^{2}}\Big[\frac{(\v x'-\v w')\cdot(\v x-\v w)\;(\v y-\v z)\cdot(\v z-\v w)}{(\v x-\v w)^{2}}\notag\\
 &\qquad-\frac{(\v x'-\v w')\cdot(\v z-\v w)\;(\v y-\v z)\cdot(\v x-\v z)}{(\v x-\v z)^{2}}\Big]\bigg\}\notag\\
 &\big[U^{ab'}(\v x')-U^{ab'}(\v w')\big]\rho^{b'}(\v x')\,U^{de}(\v x)\big[U^{bc}(\v z)-U^{bc}(\v y)\big]\rho^{e}(\v x)\,\rho^{c}(\v y)\notag\\
-&-\frac{1}{(2\pi)^{3}}\,\frac{ig^{4}f^{abd}}{16\pi^{5}}\,\frac{1}{k^{+}}
-\int_{\v x,\v y,\v z,\v w,\v x',\v w'}e^{-i\v k\cdot(\v w-\v w')}\,\log\frac{(\v z-\v w)^{2}}{(\v x-\v w)^{2}}\notag\\
+&-\frac{1}{(2\pi)^{3}}\,\frac{ig^{4}f^{abd}}{8\pi^{5}}\,\frac{1}{k^{+}}
+\int_{\v x,\v y,\v z,\v w,\v x',\v w'}e^{-i\v k\cdot(\v w-\v w')}\,\mathcal E\big(\v k\cdot(\v z-\v w)\big)\notag\\
 &\frac{(\v x'-\v w')\cdot(\v y-\v w)\;(\v x-\v z)\cdot(\v w-\v z)}{(\v x'-\v w')^{2}\,(\v y-\v w)^{2}\,(\v x-\v z)^{2}\,(\v w-\v z)^{2}}\notag\\
 &\big[U^{ab'}(\v x')-U^{ab'}(\v w')\big]\rho^{b'}(\v x')\,U^{de}(\v x)\big[U^{bc}(\v w)-U^{bc}(\v y)\big]\rho^{e}(\v x)\,\rho^{c}(\v y)+{\rm c.c.}\,,
 \end{align}
-where
-\begin{align}\label{eq:finA0}
-\mathcal A_{0}=\frac{1}{\sqrt{(\v x-\v w)^{2}\,(\v x-\v z)^{2}-\big[(\v x-\v w)\cdot(\v x-\v z)\big]^{2}}}\;
-\arccos\frac{(\v x-\v w)\cdot(\v z-\v w)}{\sqrt{(\v x-\v w)^{2}\,(\v z-\v w)^{2}}}\,.
-\end{align}
-The arccos is the angle at $\v w$ of the triangle $\v x\v w\v z$, and the square root is twice its area.
-
-\paragraph{Group I, Row IV.} The term with $\mf B_{2}$, Eq.~\eqref{eq:CS1_4}, gives
-\begin{align}\label{eq:finI4}
-\frac{d^{3}N^{\rm (I)}_{(4)}}{d^{3}k}=\ &\frac{1}{(2\pi)^{3}}\,\frac{ig^{4}}{8\pi^{5}}\,\frac{1}{k^{+}}
-\int_{\v x,\v y,\v z,\v w,\v x',\v w'}e^{-i\v k\cdot(\v w-\v w')}\,\frac{(\v x'-\v w')^{i}\,(\v y-\v z)^{j}}{(\v x'-\v w')^{2}\,(\v y-\v z)^{2}}\notag\\
-&\bigg\{\log\frac{\big(1-\frac{k^{+}}{\vee}\big)(\v x-\v z)^{2}+\frac{k^{+}}{\vee}\,(\v x-\v w)^{2}}{(\v x-\v w)^{2}}
-\Big[\frac{\delta^{ij}}{2\,(\v z-\v w)^{2}}+\frac{(\v x-\v z)^{j}\,(\v z-\v w)^{i}}{(\v z-\v w)^{2}\,(\v x-\v z)^{2}}\notag\\
-&\qquad-\frac{(\v x-\v w)^{i}\,(\v z-\v w)^{j}}{(\v z-\v w)^{2}\,(\v x-\v w)^{2}}-\frac{(\v x-\v z)^{j}\,(\v x-\v w)^{i}}{(\v x-\v z)^{2}\,(\v x-\v w)^{2}}\Big]\notag\\
-&\qquad+\log\Big(1-\frac{k^{+}}{\vee}\Big)\Big[\frac{(\v x-\v w)^{i}\,(\v z-\v w)^{j}}{(\v z-\v w)^{2}\,(\v x-\v w)^{2}}
-+\frac{(\v x-\v z)^{j}\,(\v x-\v w)^{i}}{2\,(\v x-\v z)^{2}\,(\v x-\v w)^{2}}\Big]\bigg\}\notag\\
-&\big[U^{ab'}(\v x')-U^{ab'}(\v w')\big]\rho^{b'}(\v x')
-\Big[f^{cdc'}\,U^{ac}(\v w)\,U^{bd}(\v z)\,U^{be}(\v y)\,\rho^{e}(\v y)\,\rho^{c'}(\v x)\notag\\
-&\qquad-f^{abc}\,U^{be}(\v y)\,U^{cd}(\v x)\,\rho^{e}(\v y)\,\rho^{d}(\v x)\Big]+{\rm c.c.}
-\end{align}
+with $\mathcal A_{0}$ of Eq.~\eqref{eq:finA0}. The first two terms in the curly bracket come from the principal-value
+integral, Eq.~\eqref{eq:finM4}. The last term with $\big[U(\v w)-U(\v y)\big]$ is the soft remainder of the recoil
+phase, Eq.~\eqref{eq:finsoft}, with $\mathcal E$ of Eq.~\eqref{eq:finE}. Its large-distance tail cancels against Row
+III.V (pair A). The term with $\log[(\v z-\v w)^{2}/(\v x-\v w)^{2}]$ and $\big[U(\v z)-U(\v y)\big]$ is written as
+$\big(\frac12\log\frac{(\v z-\v w)^{2}}{(\v x-\v w)^{2}}+\mathcal E\big)-\mathcal E$ in the integrals; the part with
+$\mathcal E$ cancels against Row III.VI (pair D).
 
 \paragraph{Group I, Row V.} The splitting term, Eq.~\eqref{eq:CS1_5}, does not depend on $\vee$. Its first part is cubic
 in $\rho$,
@@ -113,7 +297,7 @@ subtraction term has been moved to Row II,
 &\quad-\frac{(\v y-\v x)^{m}\,(\v x-\v z)^{i}}{(\v x-\v z)^{2}}+\frac{(\v y-\v x)^{m}\,(\v y-\v z)^{i}}{2\,(\v y-\v z)^{2}}\notag\\
 &\qquad-\frac{(\v y-\v z)^{m}\,(\v x-\v z)^{i}}{(\v x-\v z)^{2}}-\frac{(\v y-\v x)^{i}\,(\v y-\v z)^{m}}{2\,(\v y-\v x)^{2}}\bigg\}\notag\\
 &\big[U^{ab'}(\v x')-U^{ab'}(\v w')\big]\Big[N_{c}\,U^{af}(\v x)-f^{adc}f^{fbe}\,U^{db}(\v x)\,U^{ce}(\v z)\Big]\rho^{b'}(\v x')\,\rho^{f}(\v y)\notag\\
-&+\frac{1}{(2\pi)^{3}}\,\frac{g^{4}}{8\pi^{4}}\,\frac{1}{k^{+}}\int_{k^{+}}^{0}\frac{dq^{+}}{2\pi}
+&-\frac{1}{(2\pi)^{3}}\,\frac{g^{4}}{8\pi^{4}}\,\frac{1}{k^{+}}\int_{0}^{k^{+}}\frac{dq^{+}}{2\pi}
 \int_{\v x,\v y,\v z,\v x',\v w'}e^{-i\v k\cdot(\v x-\v w')}\,e^{-i\v k\cdot(\v z-\v x)\frac{q^{+}}{k^{+}}}\notag\\
 &\frac{1}{(k^{+}-q^{+})(\v y-\v x)^{2}+q^{+}(\v y-\v z)^{2}}\,\frac{(\v x'-\v w')^{i}\,(\v z-\v x)^{m}}{(\v x'-\v w')^{2}\,(\v z-\v x)^{2}}\notag\\
 &\Big(\Big[\frac{k^{+}}{q^{+}}\Big]_{+}-1\Big)\Big[\frac{(\v y-\v x)^{i}\,(\v x-\v z)^{m}}{(\v x-\v z)^{2}}-\frac{(\v y-\v x)^{i}\,(\v y-\v z)^{m}}{2\,(\v y-\v z)^{2}}\Big]\notag\\
@@ -137,7 +321,9 @@ The last part has the colour structure of the leading order cross section,
 \frac{(\v x'-\v w')\cdot(\v y-\v x)}{(\v x'-\v w')^{2}\,(\v y-\v x)^{2}}\,\frac{(\v y-\v z)\cdot(\v y-\v x)}{(\v y-\v z)^{2}\,(\v x-\v z)^{2}}\bigg\}\notag\\
 &\big[U^{ab'}(\v x')-U^{ab'}(\v w')\big]\big[U^{af}(\v y)-U^{af}(\v x)\big]\rho^{b'}(\v x')\,\rho^{f}(\v y)+{\rm c.c.}
 \end{align}
-The last term in the curly bracket cancels the singularity of the first bracket at $\v z\to\v x$.
+The last term in the curly bracket cancels the singularity of the first bracket at $\v z\to\v x$, once the angular
+integral around $\v z=\v x$ is done first. Its $p^{+}$ integral gives $\int_{0}^{1}d\xi\,[\xi(1-\xi)-2]=-\frac{11}{6}$.
+The second term of Eq.~\eqref{eq:finI5b} has the sign fixed by pair C of Section~\ref{subsec:finmethods}.
 
 \paragraph{Group II, Row I.} The square of ${\cal A}_{(1)}$, Eq.~\eqref{eq:CS2_1}, has three parts. The first two are
 cubic in $\rho$,
@@ -251,23 +437,21 @@ of the $\xi\to0$ end point, Eq.~\eqref{eq:GIIRIVbfkl},
 &\big[U^{ce'}(\v z)-U^{ce'}(\v x')\big]\big[U^{ce}(\v z)-U^{ce}(\v x)\big]\rho^{e'}(\v x')\,\rho^{e}(\v x)\,.
 \end{align}
 
-\paragraph{Group III, Rows I and II.} The interference of ${\cal A}_{(1)}$ with ${\cal A}_{(2)}$ and ${\cal A}_{(3)}$,
-Eqs.~\eqref{eq:CS3_12} and~\eqref{eq:CS3_13}, has the kernel of Group II, Row I,
-\begin{align}\label{eq:finIII12}
-\frac{d^{3}N^{\rm (III)}_{(12)}}{d^{3}k}=\ &-\frac{1}{(2\pi)^{3}}\,\frac{ig^{4}}{8\pi^{5}}\,\frac{1}{k^{+}}
+\paragraph{Group III, Row II.} The interference of ${\cal A}_{(1)}$ with ${\cal A}_{(3)}$, Eq.~\eqref{eq:CS3_13}, has the
+longitudinal integral of Eq.~\eqref{eq:finM1} and the kernel of Row I.IV,
+\begin{align}\label{eq:finIII13}
+\frac{d^{3}N^{\rm (III)}_{(13)}}{d^{3}k}=\ &-\frac{1}{(2\pi)^{3}}\,\frac{ig^{4}}{8\pi^{5}}\,\frac{1}{k^{+}}
 \int_{\v x,\v y,\v z,\v w,\v x',\v w'}e^{-i\v k\cdot(\v w-\v w')}\,\frac{(\v x'-\v w')^{i}\,(\v y-\v z)^{j}}{(\v x'-\v w')^{2}\,(\v y-\v z)^{2}}\notag\\
 &\bigg\{\log\frac{\big(1-\frac{k^{+}}{\vee}\big)(\v x-\v z)^{2}+\frac{k^{+}}{\vee}\,(\v x-\v w)^{2}}{(\v x-\v w)^{2}}
 \Big[\frac{\delta^{ij}}{2\,(\v z-\v w)^{2}}+\frac{(\v x-\v z)^{j}\,(\v z-\v w)^{i}}{(\v z-\v w)^{2}\,(\v x-\v z)^{2}}\notag\\
 &\qquad-\frac{(\v x-\v z)^{j}\,(\v x-\v w)^{i}}{(\v x-\v w)^{2}\,(\v x-\v z)^{2}}-\frac{(\v x-\v w)^{i}\,(\v z-\v w)^{j}}{(\v z-\v w)^{2}\,(\v x-\v w)^{2}}\Big]\notag\\
 &\qquad+\log\Big(1-\frac{k^{+}}{\vee}\Big)\Big[\frac{(\v x-\v w)^{i}\,(\v z-\v w)^{j}}{(\v z-\v w)^{2}\,(\v x-\v w)^{2}}
 +\frac{(\v x-\v z)^{j}\,(\v x-\v w)^{i}}{2\,(\v x-\v z)^{2}\,(\v x-\v w)^{2}}\Big]\bigg\}\notag\\
-&\Big[U^{ab'}(\v x')\,U^{c'd'}(\v y)\,U^{c'b}(\v z)\,\rho^{b'}(\v x')\,\rho^{d'}(\v y)-U^{d'b}(\v z)\,U^{d'e'}(\v y)\,U^{ac'}(\v w')\,\rho^{c'}(\v x')\,\rho^{e'}(\v y)\Big]\notag\\
+&\Big[U^{c'd'}(\v y)\,U^{ab'}(\v x')\,U^{c'b}(\v z)\,\rho^{d'}(\v y)\,\rho^{b'}(\v x')-U^{ab'}(\v x')\,\rho^{b}(\v y)\,\rho^{b'}(\v x')\Big]\notag\\
 &\Big[f^{cbd}\,U^{ac}(\v w)\,\rho^{d}(\v x)-f^{acd}\,U^{cb}(\v z)\,U^{de}(\v x)\,\rho^{e}(\v x)\Big]+{\rm c.c.}\,,
 \end{align}
-and $d^{3}N^{\rm (III)}_{(13)}/d^{3}k$ is Eq.~\eqref{eq:finIII12} with the first colour bracket replaced by
-\begin{align}\label{eq:finIII13}
-\Big[U^{c'd'}(\v y)\,U^{ab'}(\v x')\,U^{c'b}(\v z)\,\rho^{d'}(\v y)\,\rho^{b'}(\v x')-U^{ab'}(\v x')\,\rho^{b}(\v y)\,\rho^{b'}(\v x')\Big]\,.
-\end{align}
+The colour operator differs from that of Row III.I, Eq.~\eqref{eq:finIVIcol}, by the order of the charges at $\v x'$
+and $\v y$ and by the second term of the first bracket, and the row does not cancel.
 
 \paragraph{Group III, Row III.} The interference of ${\cal A}_{(1)}$ with the splitting, Eq.~\eqref{eq:CS3_14}, has two
 parts. The first part is cubic in $\rho$,
@@ -358,10 +542,10 @@ and
 \end{align}
 
 \subsection{Finite terms for $\vee\to\infty$}\label{subsec:finite_vee}
-We now take $\vee\to\infty$. Then $k^{+}/\vee\to0$ and $\log(1-k^{+}/\vee)\to0$. The product
-$\log(1-k^{+}/\vee)\log(\vee/k^{+})$ behaves as $(k^{+}/\vee)\log(\vee/k^{+})$ and also vanishes. The upper limit of the
-$p^{+}$ integrals in Group III goes to infinity and the lower limit of the $\xi$ integral in Group II, Row IV goes to
-zero. Group I, Row V, Eqs.~\eqref{eq:finI5a}--\eqref{eq:finI5c}, does not depend on $\vee$ and is unchanged.
+We now take $\vee\to\infty$ with the rules of Eq.~\eqref{eq:finlimits}. The upper limit of the $p^{+}$ integrals in
+Group III goes to infinity and the lower limit of the $\xi$ integral in Row II.IV goes to zero. Row I.V,
+Eqs.~\eqref{eq:finI5a}--\eqref{eq:finI5c}, does not depend on $\vee$ and is unchanged. The rows that remain finite as
+$\vee\to\infty$ are listed below.
 
 \paragraph{Group I, Row II.}
 \begin{align}\label{eq:finI2aV}
@@ -389,22 +573,10 @@ R^{i}(\v q,\v p)=-2q^{i}\log\frac{\v p^{2}}{\v q^{2}}
 &+\log\frac{(\v z-\v w)^{2}}{(\v x-\v w)^{2}}\Big[\frac{(\v x'-\v w')\cdot(\v x-\v w)\;(\v y-\v z)\cdot(\v z-\v w)}{(\v x-\v w)^{2}}\notag\\
 &\qquad-\frac{(\v x'-\v w')\cdot(\v z-\v w)\;(\v y-\v z)\cdot(\v x-\v z)}{(\v x-\v z)^{2}}\Big]\bigg\}\notag\\
 &\big[U^{ab'}(\v x')-U^{ab'}(\v w')\big]\rho^{b'}(\v x')\,U^{de}(\v x)\big[U^{bc}(\v z)-U^{bc}(\v y)\big]\rho^{e}(\v x)\,\rho^{c}(\v y)\notag\\
-&-\frac{1}{(2\pi)^{3}}\,\frac{ig^{4}f^{abd}}{16\pi^{5}}\,\frac{1}{k^{+}}
-\int_{\v x,\v y,\v z,\v w,\v x',\v w'}e^{-i\v k\cdot(\v w-\v w')}\,\log\frac{(\v z-\v w)^{2}}{(\v x-\v w)^{2}}\notag\\
+&-\frac{1}{(2\pi)^{3}}\,\frac{ig^{4}f^{abd}}{8\pi^{5}}\,\frac{1}{k^{+}}
+\int_{\v x,\v y,\v z,\v w,\v x',\v w'}e^{-i\v k\cdot(\v w-\v w')}\,\mathcal E\big(\v k\cdot(\v z-\v w)\big)\notag\\
 &\frac{(\v x'-\v w')\cdot(\v y-\v w)\;(\v x-\v z)\cdot(\v w-\v z)}{(\v x'-\v w')^{2}\,(\v y-\v w)^{2}\,(\v x-\v z)^{2}\,(\v w-\v z)^{2}}\notag\\
 &\big[U^{ab'}(\v x')-U^{ab'}(\v w')\big]\rho^{b'}(\v x')\,U^{de}(\v x)\big[U^{bc}(\v w)-U^{bc}(\v y)\big]\rho^{e}(\v x)\,\rho^{c}(\v y)+{\rm c.c.}
-\end{align}
-
-\paragraph{Group I, Row IV.}
-\begin{align}\label{eq:finI4V}
-\frac{d^{3}N^{\rm (I)}_{(4)}}{d^{3}k}=\ &\frac{1}{(2\pi)^{3}}\,\frac{ig^{4}}{8\pi^{5}}\,\frac{1}{k^{+}}
-\int_{\v x,\v y,\v z,\v w,\v x',\v w'}e^{-i\v k\cdot(\v w-\v w')}\,\frac{(\v x'-\v w')^{i}\,(\v y-\v z)^{j}}{(\v x'-\v w')^{2}\,(\v y-\v z)^{2}}\,
-\log\frac{(\v x-\v z)^{2}}{(\v x-\v w)^{2}}\notag\\
-&\Big[\frac{\delta^{ij}}{2\,(\v z-\v w)^{2}}+\frac{(\v x-\v z)^{j}\,(\v z-\v w)^{i}}{(\v z-\v w)^{2}\,(\v x-\v z)^{2}}
--\frac{(\v x-\v w)^{i}\,(\v z-\v w)^{j}}{(\v z-\v w)^{2}\,(\v x-\v w)^{2}}-\frac{(\v x-\v z)^{j}\,(\v x-\v w)^{i}}{(\v x-\v z)^{2}\,(\v x-\v w)^{2}}\Big]\notag\\
-&\big[U^{ab'}(\v x')-U^{ab'}(\v w')\big]\rho^{b'}(\v x')
-\Big[f^{cdc'}\,U^{ac}(\v w)\,U^{bd}(\v z)\,U^{be}(\v y)\,\rho^{e}(\v y)\,\rho^{c'}(\v x)\notag\\
-&\qquad-f^{abc}\,U^{be}(\v y)\,U^{cd}(\v x)\,\rho^{e}(\v y)\,\rho^{d}(\v x)\Big]+{\rm c.c.}
 \end{align}
 
 \paragraph{Group II, Row I.}
@@ -496,18 +668,16 @@ the kernels
 &\big[U^{ce'}(\v z)-U^{ce'}(\v x')\big]\big[U^{ce}(\v z)-U^{ce}(\v x)\big]\rho^{e'}(\v x')\,\rho^{e}(\v x)\,.
 \end{align}
 
-\paragraph{Group III, Rows I and II.}
-\begin{align}\label{eq:finIII12V}
-\frac{d^{3}N^{\rm (III)}_{(12)}}{d^{3}k}=\ &-\frac{1}{(2\pi)^{3}}\,\frac{ig^{4}}{8\pi^{5}}\,\frac{1}{k^{+}}
+\paragraph{Group III, Row II.}
+\begin{align}\label{eq:finIII13V}
+\frac{d^{3}N^{\rm (III)}_{(13)}}{d^{3}k}=\ &-\frac{1}{(2\pi)^{3}}\,\frac{ig^{4}}{8\pi^{5}}\,\frac{1}{k^{+}}
 \int_{\v x,\v y,\v z,\v w,\v x',\v w'}e^{-i\v k\cdot(\v w-\v w')}\,\frac{(\v x'-\v w')^{i}\,(\v y-\v z)^{j}}{(\v x'-\v w')^{2}\,(\v y-\v z)^{2}}\,
 \log\frac{(\v x-\v z)^{2}}{(\v x-\v w)^{2}}\notag\\
 &\Big[\frac{\delta^{ij}}{2\,(\v z-\v w)^{2}}+\frac{(\v x-\v z)^{j}\,(\v z-\v w)^{i}}{(\v z-\v w)^{2}\,(\v x-\v z)^{2}}
 -\frac{(\v x-\v z)^{j}\,(\v x-\v w)^{i}}{(\v x-\v w)^{2}\,(\v x-\v z)^{2}}-\frac{(\v x-\v w)^{i}\,(\v z-\v w)^{j}}{(\v z-\v w)^{2}\,(\v x-\v w)^{2}}\Big]\notag\\
-&\Big[U^{ab'}(\v x')\,U^{c'd'}(\v y)\,U^{c'b}(\v z)\,\rho^{b'}(\v x')\,\rho^{d'}(\v y)-U^{d'b}(\v z)\,U^{d'e'}(\v y)\,U^{ac'}(\v w')\,\rho^{c'}(\v x')\,\rho^{e'}(\v y)\Big]\notag\\
+&\Big[U^{c'd'}(\v y)\,U^{ab'}(\v x')\,U^{c'b}(\v z)\,\rho^{d'}(\v y)\,\rho^{b'}(\v x')-U^{ab'}(\v x')\,\rho^{b}(\v y)\,\rho^{b'}(\v x')\Big]\notag\\
 &\Big[f^{cbd}\,U^{ac}(\v w)\,\rho^{d}(\v x)-f^{acd}\,U^{cb}(\v z)\,U^{de}(\v x)\,\rho^{e}(\v x)\Big]+{\rm c.c.}\,,
 \end{align}
-and $d^{3}N^{\rm (III)}_{(13)}/d^{3}k$ is Eq.~\eqref{eq:finIII12V} with the first colour bracket replaced by
-Eq.~\eqref{eq:finIII13}.
 
 \paragraph{Group III, Row III.}
 \begin{align}\label{eq:finIII14aV}
@@ -572,11 +742,101 @@ f^{c'd'a}\,U^{d'b}(\v z)\big[U^{c'e'}(\v z)-U^{c'e'}(\v x')\big]\rho^{e'}(\v x')
 &\qquad\quad-\frac{(\v x'-\v z)^{k'}}{(\v x'-\v z)^{2}}\,U^{d'b}(\v z)\big[U^{c'e'}(\v z)-U^{c'e'}(\v x')\big]\Big]\bigg\}\notag\\
 &\rho^{e'}(\v x')\,U^{ad}(\v y)\,\rho^{d}(\v y)\big[U^{cb}(\v z)\,U^{ce}(\v x)\,\rho^{e}(\v x)-\rho^{b}(\v x)\big]+{\rm c.c.}
 \end{align}
-In Rows III, V and VI the terms proportional to $\delta_{im}\delta_{jk'}/k^{+}$ do not decrease at large $p^{+}$. Their
-$p^{+}$ integral converges as a distribution,
-\begin{align}\label{eq:finpplus}
-\int_{0}^{\infty}dp^{+}\,e^{-i\v k\cdot(\v z-\v y')\frac{p^{+}}{k^{+}}}=\pi k^{+}\,\delta\big(\v k\cdot(\v z-\v y')\big)
--i\,{\rm P}\frac{k^{+}}{\v k\cdot(\v z-\v y')}\,,
+In Rows III, V and VI the terms proportional to $\delta_{im}\delta_{jk'}/k^{+}$ are integrated over $p^{+}$ with
+Eq.~\eqref{eq:finpplus}, after the integral over $\v y'$.
+
+\subsection{Average over the projectile}\label{subsec:finaverage}
+The finite terms above are operators in the charges of the projectile. The cross section is their average over the
+projectile wave function. We describe here how the average is taken.
+
+\paragraph{Ordered charges.} The cubic rows contain the products $\rho\rho\rho$, $\rho\{\rho,\rho\}$ and
+$\{\rho,\rho\}\rho$ in a fixed order. The order follows from the order of the operators in the amplitude and in the
+conjugate amplitude, and is not a choice. With Eq.~\eqref{eq:commutation} an ordered product of three charges is the
+totally symmetrised product plus commutator terms. For a $c$-number colour tensor $C^{abc}$, which contains the Wilson
+lines,
+\begin{align}\label{eq:finsym1}
+C^{abc}\rho^{a}(\v u_{1})\,\rho^{b}(\v u_{2})\,\rho^{c}(\v u_{3})=\ &C^{abc}\big\{\rho^{a}(\v u_{1})\,\rho^{b}(\v u_{2})\,\rho^{c}(\v u_{3})\big\}_{\rm sym}\notag\\
+&+\frac{i}{2}\,C^{abc}\Big[f^{abr}\,\delta^{(2)}(\v u_{1}-\v u_{2})\big\{\rho^{r}(\v u_{1})\,\rho^{c}(\v u_{3})\big\}_{\rm sym}\notag\\
+&\qquad+f^{bcr}\,\delta^{(2)}(\v u_{2}-\v u_{3})\big\{\rho^{a}(\v u_{1})\,\rho^{r}(\v u_{2})\big\}_{\rm sym}\notag\\
+&\qquad+f^{acr}\,\delta^{(2)}(\v u_{1}-\v u_{3})\big\{\rho^{r}(\v u_{1})\,\rho^{b}(\v u_{2})\big\}_{\rm sym}\Big]\notag\\
+&-\frac{1}{6}\,C^{abc}\big[f^{abr}f^{rcs}-f^{bcr}f^{ras}\big]\notag\\
+&\qquad\times\delta^{(2)}(\v u_{1}-\v u_{2})\,\delta^{(2)}(\v u_{1}-\v u_{3})\,\rho^{s}(\v u_{1})\,,
 \end{align}
-where ${\rm P}$ is the principal value.
+\begin{align}\label{eq:finsym2}
+C^{abc}\rho^{a}(\v u_{1})\big\{\rho^{b}(\v u_{2}),\rho^{c}(\v u_{3})\big\}=\ &2\,C^{abc}\big\{\rho^{a}(\v u_{1})\,\rho^{b}(\v u_{2})\,\rho^{c}(\v u_{3})\big\}_{\rm sym}\notag\\
+&+i\,C^{abc}\Big[f^{abr}\,\delta^{(2)}(\v u_{1}-\v u_{2})\big\{\rho^{r}(\v u_{1})\,\rho^{c}(\v u_{3})\big\}_{\rm sym}\notag\\
+&\qquad+f^{acr}\,\delta^{(2)}(\v u_{1}-\v u_{3})\big\{\rho^{r}(\v u_{1})\,\rho^{b}(\v u_{2})\big\}_{\rm sym}\Big]\notag\\
+&-\frac{1}{6}\,C^{abc}\big[f^{abr}f^{rcs}+f^{acr}f^{rbs}\big]\notag\\
+&\qquad\times\delta^{(2)}(\v u_{1}-\v u_{2})\,\delta^{(2)}(\v u_{1}-\v u_{3})\,\rho^{s}(\v u_{1})\,,
+\end{align}
+\begin{align}\label{eq:finsym3}
+C^{abc}\big\{\rho^{a}(\v u_{1}),\rho^{b}(\v u_{2})\big\}\rho^{c}(\v u_{3})=\ &2\,C^{abc}\big\{\rho^{a}(\v u_{1})\,\rho^{b}(\v u_{2})\,\rho^{c}(\v u_{3})\big\}_{\rm sym}\notag\\
+&+i\,C^{abc}\Big[f^{bcr}\,\delta^{(2)}(\v u_{2}-\v u_{3})\big\{\rho^{a}(\v u_{1})\,\rho^{r}(\v u_{2})\big\}_{\rm sym}\notag\\
+&\qquad+f^{acr}\,\delta^{(2)}(\v u_{1}-\v u_{3})\big\{\rho^{r}(\v u_{1})\,\rho^{b}(\v u_{2})\big\}_{\rm sym}\Big]\notag\\
+&+\frac{1}{6}\,C^{abc}\big[f^{bcr}f^{ras}+f^{acr}f^{rbs}\big]\notag\\
+&\qquad\times\delta^{(2)}(\v u_{1}-\v u_{2})\,\delta^{(2)}(\v u_{1}-\v u_{3})\,\rho^{s}(\v u_{1})\,.
+\end{align}
+We have checked these identities with explicit matrices for the charges. The terms with two charges are contact terms:
+the $\delta$-functions put two charges, and the Wilson lines that go with them, at the same point. They are of the same
+order in $\rho$ as the quadratic terms of the rows. The terms with one charge vanish after the average below.
+
+\paragraph{Average.} We assume that the projectile is invariant under global colour rotations. Then
+$\langle\rho^{a}\rangle=0$ and
+\begin{align}\label{eq:finn}
+\big\langle\big\{\rho^{a}(\v u)\,\rho^{b}(\v v)\big\}_{\rm sym}\big\rangle=\frac{\delta^{ab}}{N_{c}^{2}-1}\,n(\v u,\v v)\,,\qquad
+n(\v u,\v v)=\big\langle\rho^{f}(\v u)\,\rho^{f}(\v v)\big\rangle\,,
+\end{align}
+with $n(\v u,\v v)=n(\v v,\v u)$ real. Colour invariance allows $d^{abc}$ and $f^{abc}$ in the symmetrised three-point
+function. We assume that only the $d^{abc}$ part is present,
+\begin{align}\label{eq:finsigma}
+\big\langle\big\{\rho^{a}(\v u_{1})\,\rho^{b}(\v u_{2})\,\rho^{c}(\v u_{3})\big\}_{\rm sym}\big\rangle
+&=\frac{N_{c}\,d^{abc}}{(N_{c}^{2}-4)(N_{c}^{2}-1)}\,\sigma(\v u_{1},\v u_{2},\v u_{3})\,,\notag\\
+\sigma(\v u_{1},\v u_{2},\v u_{3})&=d^{efg}\big\langle\big\{\rho^{e}(\v u_{1})\,\rho^{f}(\v u_{2})\,\rho^{g}(\v u_{3})\big\}_{\rm sym}\big\rangle\,.
+\end{align}
+The normalisation follows from $d^{abc}d^{abc}=(N_{c}^{2}-4)(N_{c}^{2}-1)/N_{c}$. The function $\sigma$ is real and
+totally symmetric. It is odd under charge conjugation of the projectile, and vanishes for $SU(2)$. A quadratic term gives
+$\langle C^{ab}\rho^{a}(\v u)\rho^{b}(\v v)\rangle=C^{aa}\,n(\v u,\v v)/(N_{c}^{2}-1)$. For the cubic terms
+Eqs.~\eqref{eq:finsym1}--\eqref{eq:finsym3} give
+\begin{align}\label{eq:finavg3}
+\big\langle C^{abc}\rho^{a}(\v u_{1})\,\rho^{b}(\v u_{2})\,\rho^{c}(\v u_{3})\big\rangle=\ &\frac{N_{c}\,C^{abc}d^{abc}}{(N_{c}^{2}-4)(N_{c}^{2}-1)}\,\sigma(\v u_{1},\v u_{2},\v u_{3})\notag\\
+&+\frac{i}{2\,(N_{c}^{2}-1)}\Big[\Phi_{12}\,\delta^{(2)}(\v u_{1}-\v u_{2})\,n(\v u_{1},\v u_{3})\notag\\
+&\qquad+\Phi_{23}\,\delta^{(2)}(\v u_{2}-\v u_{3})\,n(\v u_{1},\v u_{2})\notag\\
+&\qquad-\Phi_{13}\,\delta^{(2)}(\v u_{1}-\v u_{3})\,n(\v u_{1},\v u_{2})\Big]\,,\notag\\
+\big\langle C^{abc}\rho^{a}(\v u_{1})\big\{\rho^{b}(\v u_{2}),\rho^{c}(\v u_{3})\big\}\big\rangle=\ &\frac{2N_{c}\,C^{abc}d^{abc}}{(N_{c}^{2}-4)(N_{c}^{2}-1)}\,\sigma(\v u_{1},\v u_{2},\v u_{3})\notag\\
+&+\frac{i}{N_{c}^{2}-1}\Big[\Phi_{12}\,\delta^{(2)}(\v u_{1}-\v u_{2})\,n(\v u_{1},\v u_{3})\notag\\
+&\qquad-\Phi_{13}\,\delta^{(2)}(\v u_{1}-\v u_{3})\,n(\v u_{1},\v u_{2})\Big]\,,\notag\\
+\big\langle C^{abc}\big\{\rho^{a}(\v u_{1}),\rho^{b}(\v u_{2})\big\}\rho^{c}(\v u_{3})\big\rangle=\ &\frac{2N_{c}\,C^{abc}d^{abc}}{(N_{c}^{2}-4)(N_{c}^{2}-1)}\,\sigma(\v u_{1},\v u_{2},\v u_{3})\notag\\
+&+\frac{i}{N_{c}^{2}-1}\Big[\Phi_{23}\,\delta^{(2)}(\v u_{2}-\v u_{3})\,n(\v u_{1},\v u_{2})\notag\\
+&\qquad-\Phi_{13}\,\delta^{(2)}(\v u_{1}-\v u_{3})\,n(\v u_{1},\v u_{2})\Big]\,,
+\end{align}
+where $\Phi_{ij}=C^{abc}f^{abc}$ with the Wilson lines at $\v u_{i}=\v u_{j}$. Each cubic row therefore gives two terms:
+the symmetrised term, proportional to $\sigma$, and the contact terms, proportional to $n$.
+
+\paragraph{Parity in $\v k$.} The kernels depend on $\v k$ through the phases, including the recoil phases and the
+distribution~\eqref{eq:finpplus}, and these become their complex conjugates under $\v k\to-\v k$. The quadratic rows
+have real coefficients and the cubic rows an explicit factor $i$. Hence a quadratic term $A(\v k)\langle O\rangle$ has
+$A(-\v k)=A(\v k)^{*}$, and a cubic term has $A(-\v k)=-A(\v k)^{*}$. With $\langle O\rangle=S+iC$, $S$ the
+symmetrised and $C$ the contact part, a cubic term plus its complex conjugate is
+$S\big[A(\v k)-A(-\v k)\big]+iC\big[A(\v k)+A(-\v k)\big]$. The symmetrised part of the cubic terms is therefore odd in
+$\v k$, while the contact terms and the quadratic terms are even. The part of the finite terms that is odd in $\v k$ is
+exactly the part proportional to $\sigma$.
+
+\paragraph{Colour traces.} The contractions $C^{abc}d^{abc}$ and $C^{abc}f^{abc}$ are written as traces in the adjoint
+representation, with $(T^{e})^{bc}=-if^{ebc}$, $(D^{e})^{bc}=d^{ebc}$ and ${\rm Tr}\,T^{a}T^{b}=N_{c}\delta^{ab}$. For
+matrices $B$, $C$ and a real orthogonal matrix $O$,
+\begin{align}\label{eq:fintrace}
+f^{ijk}d^{lmn}\,O^{il}\,B^{jm}\,C^{kn}&&=i\,{\rm Tr}\big\{T^{h}O^{T}C\,D^{h}B^{T}O\big\}\,,\notag\\
+f^{ijk}f^{lmn}\,O^{il}\,B^{jm}\,C^{kn}&={\rm Tr}\big\{T^{e}O^{T}C\,T^{e}B^{T}O\big\}\,.
+\end{align}
+In the cubic rows $B$ and $C$ are differences of Wilson lines and $O$ is a Wilson line. For example, the colour tensor
+of the first term of Row I.III, $C^{b'ec}=f^{abd}\big[U^{ab'}(\v x')-U^{ab'}(\v w')\big]U^{de}(\v x)\big[U^{bc}(\v z)-U^{bc}(\v y)\big]$,
+gives
+\begin{align}\label{eq:finI3trace}
+C^{b'ec}d^{b'ec}=i\,{\rm Tr}\Big\{T^{h}\,U^{T}(\v x)\big[U(\v z)-U(\v y)\big]D^{h}\big[U^{T}(\v x')-U^{T}(\v w')\big]U(\v x)\Big\}\,,
+\end{align}
+and we have checked this with random $SU(3)$ Wilson lines. The traces with $D^{h}$ are imaginary, so that $i$ times such a
+trace is real. It changes sign when the fundamental Wilson lines are replaced by their complex conjugates, and is the
+odderon structure of the target. The traces with $T^{e}$ are even under this replacement. The odd part of the finite
+terms in $\v k$ is therefore the product of the odd three-point function $\sigma$ of the projectile and an odderon
+structure of the target.
 \endgroup
