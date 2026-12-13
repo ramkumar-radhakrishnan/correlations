@@ -225,7 +225,7 @@ cB = r"""&\times\Big[U^{ab'}(\v x')-U^{ab'}(\v w')\Big]\Big[U^{af}(\v y)-U^{af}(
 assert rest.startswith(r"+{\rm c.c.}")
 kA = strip_tail(lhs_avg(kA, r"\frac{d^{3}N^{\rm I.V}_{2}}{d^{3}k} &", r"\Big\langle\frac{d^{3}N^{\rm I.V}_{2}}{d^{3}k}\Big\rangle &")) + r"\notag\\" + NL
 kB = strip_tail(kB.lstrip().lstrip(r"\notag\\").lstrip()) + r"\notag\\" + NL
-W(r"\paragraph{Group I, term V.} With $\xi=p^{+}/k^{+}$," + NL + r"\begin{align}\label{eq:avg2I5}" + NL
+W(r"\paragraph{Group I, term V.}" + NL + r"\begin{align}\label{eq:avg2I5}" + NL
   + kA + colour_block(QU['qI5a']) + r"\notag\\" + NL + kB + colour_block(QU['qI5b']) + r"+{\rm c.c.}" + NL + r"\end{align}" + NL)
 
 # II.I quadratic: five kernels, one colour factor
