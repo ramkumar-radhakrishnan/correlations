@@ -2,10 +2,9 @@ You are reviewing a revised physics paper before it is resubmitted to JHEP. Act 
 
 ## Files attached
 
-1. `draft_revised.tex`: LaTeX source of the revised paper, "Single inclusive gluon production at central rapidity at next-to-leading order in the Colour Glass Condensate".
-2. `draft_revised_marked.pdf`: the same paper with the revisions coloured. Blue is a correction. Red is new physics text added in response to the referee.
-3. `Referee_report.pdf`: the referee report that the revision answers (issues 1 to 11).
-4. `NLOonegluon.pdf` (optional): earlier notes. Their Appendix D.2 discusses the principal-value prescription.
+1. `draft_revised.pdf` and, if available, `draft_revised.tex`: the revised paper, "Single inclusive gluon production at central rapidity at next-to-leading order in the Colour Glass Condensate". The revisions are not marked; the passages to check are listed below by location.
+2. `Referee_report.pdf`: the referee report that the revision answers (issues 1 to 11).
+3. `NLOonegluon.pdf` (optional): earlier notes. Their Appendix D.2 discusses the principal-value prescription.
 
 ## Physics setup
 
@@ -29,9 +28,9 @@ For each issue 1 to 11 in the referee report, decide whether the revision answer
 
 Quote the relevant revised text or equation number.
 
-### Task 2: check every red passage
+### Task 2: check the new physics text
 
-Re-derive or test each red passage, independently where you can. In particular:
+These passages were added in response to the referee. Re-derive or test each one, independently where you can:
 
 1. **Principal value at p = k (Sec. 3.2.2, Eqs. 3.40–3.41).** In perturbation theory around a one-gluon state, does the projector argument, a finite-volume (DLCQ) sum with the single state p = k removed, really give the principal value in the continuum? Is Eq. (3.41) correct?
 2. **Principal value on the energy shell** (the paragraph after the Fourier transform of the first diagram of Fig. 3; denominators 1/(ξk² − p²)).
@@ -55,7 +54,7 @@ Re-derive or test each red passage, independently where you can. In particular:
    - Is the comparison with Horowitz–Kovchegov (arXiv:1009.0545) fair?
 6. **Group I, term V, Eq. (7.14).** The paper says the first term alone diverges logarithmically as z → x, and that the second term, with N_c[U(y) − U(x)], cancels this. Check this analytically, or by evaluating the angular average of the kernel at small |z − x|.
 
-### Task 3: check the blue corrections
+### Task 3: check the corrections
 
 - The sign of the H_ggg vertex in Eqs. (2.18) and (B.8) (transverse-boost invariance).
 - Eq. (3.53) with (x − z)² in place of the undefined X².
