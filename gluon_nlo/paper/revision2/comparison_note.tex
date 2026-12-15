@@ -1,0 +1,273 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\renewcommand{\v}[1]{\mathbf{#1}}
+\newcommand{\Tr}{{\rm Tr}}
+\allowdisplaybreaks
+\emergencystretch=3em
+\title{Single inclusive gluon production at NLO:\\ comparison with known results}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent This note compares the results of the draft with the literature. For each comparison we state the limit
+in which it is made, carry it out, and say whether the two agree exactly, agree in structure only, or cannot be
+compared at this stage. Equation numbers of the form (D:\dots) refer to the equation labels of the draft. The numerical checks
+are in \texttt{gluon\_nlo/checks/literature}.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}p{3.6cm}p{4.6cm}p{3.4cm}p{3.2cm}@{}}
+\toprule
+Our result & Reference & Limit & Outcome\\
+\midrule
+LO cross section & Kovchegov--Mueller~\cite{Kovchegov:1998bi} & quark projectile & exact, with normalisation\\
+LO cross section & Kovchegov--Tuchin~\cite{Kovchegov:2001sc} & dipole projectile & exact, with normalisation\\
+LO cross section & Gunion--Bertsch, GLR~\cite{Gunion:1981qs,Gribov:1983ivg} & dilute target & exact (Lipatov vertex)\\
+$H_{\rm BFKL}$ & Mueller's dipole BFKL~\cite{Mueller:1994jq} & dipole projectile & exact, finite $N_c$\\
+Rapidity logarithms & Kovchegov--Tuchin~\cite{Kovchegov:2001sc}, Kovner--Lublinsky~\cite{Kovner:2006wr} & first order in $\alpha_sY$ & exact (target side via the Balitsky hierarchy)\\
+Collinear pole, DGLAP & Altarelli--Parisi~\cite{Altarelli:1977zs}; gluon channel of~\cite{Chirilli:2011km,Chirilli:2012jd} & --- & exact\\
+$\beta_0$ terms & Horowitz--Kovchegov~\cite{Horowitz:2010yg}, Kovchegov--Weigert~\cite{Kovchegov:2006vj}, Balitsky~\cite{Balitsky:2006wa} & production vertex & agree in structure\\
+Three-charge terms & McLerran--Skokov, Kovner--Lublinsky--Skokov, Li--Skokov~\cite{McLerran:2016snu,Kovner:2016jfp,Li:2021yiv} & colour and $C$ structure & agree in structure\\
+Finite two-charge terms & one-loop Lipatov vertex~\cite{Fadin:1993wh,Fadin:2000yp,DelDuca:1998cx} & dilute target & not done\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Leading order}
+The leading order cross section, Eq.~(D:xsecLO), is
+\begin{align}
+\frac{d^{3}N_{\rm LO}}{d^{3}k}=\ & \frac{\alpha_{s}}{4\pi^{4}(N_{c}^{2}-1)\,k^{+}}\int_{\v x,\v w,\v x',\v w'}e^{-i\v k\cdot(\v w-\v w')}\, \frac{(\v x-\v w)\cdot(\v x'-\v w')}{(\v x-\v w)^{2}\,(\v x'-\v w')^{2}}\notag\\
+& \times\big\langle\rho^{c}(\v x')\,\rho^{c}(\v x)\big\rangle\, \Tr\Big\{\big[U^{\dagger}(\v w')-U^{\dagger}(\v x')\big]\big[U(\v w)-U(\v x)\big]\Big\}\,.\label{lo}
+\end{align}
+Since $d^{3}k=dk^{+}d^{2}k$ and $dy=dk^{+}/k^{+}$, the multiplicity per unit rapidity is $dN/dy\,d^{2}k=k^{+}\,d^{3}N/d^{3}k$. We write the
+adjoint dipole as $S_{A}(\v u,\v v)=\Tr[U^{\dagger}(\v u)U(\v v)]/(N_{c}^{2}-1)$, so that
+\begin{align}
+\frac{\Tr\{[U^{\dagger}(\v w')-U^{\dagger}(\v x')][U(\v w)-U(\v x)]\}}{N_{c}^{2}-1}=S_{A}(\v w',\v w)-S_{A}(\v w',\v x)-S_{A}(\v x',\v w)+S_{A}(\v x',\v x)\,.\label{fourdip}
+\end{align}
+
+\subsection{Quark projectile: Kovchegov--Mueller}
+For a quark at $\v b$, $\rho^{a}(\v x)=t^{a}\delta^{(2)}(\v x-\v b)$ and the colour average gives
+$\langle\rho^{c}(\v x')\rho^{c}(\v x)\rangle=C_{F}\,\delta^{(2)}(\v x-\v b)\,\delta^{(2)}(\v x'-\v b)$. Eqs.~\eqref{lo} and~\eqref{fourdip} give
+\begin{align}
+\frac{dN}{dy\,d^{2}k}=\frac{\alpha_{s}C_{F}}{4\pi^{4}}\int_{\v w,\v w'}e^{-i\v k\cdot(\v w-\v w')}\,
+\frac{(\v w-\v b)\cdot(\v w'-\v b)}{(\v w-\v b)^{2}(\v w'-\v b)^{2}}\Big[1-S_{A}(\v w',\v b)-S_{A}(\v b,\v w)+S_{A}(\v w',\v w)\Big]\,.\label{lo_quark}
+\end{align}
+Kovchegov and Mueller, Eqs.~(56)--(58) of Ref.~\cite{Kovchegov:1998bi}, give the same cross section for a quark scattering
+on a nucleus, in the Glauber model for $S_{A}$, as the sum of three pieces with the common factor
+$\frac{1}{\pi}\cdot\frac{1}{4\pi^{2}}\cdot\frac{\alpha_{s}C_{F}}{\pi}=\frac{\alpha_{s}C_{F}}{4\pi^{4}}$ and the brackets $1$, $-[S_{A}(\v x_{1})+S_{A}(\v x_{2})]$
+and $S_{A}(\v x_{1}-\v x_{2})$, where $\v x_{1},\v x_{2}$ are the positions of the gluon relative to the quark. This is
+Eq.~\eqref{lo_quark} integrated over $\v b$. The opposite sign of the phase in~\cite{Kovchegov:1998bi} is the reflection
+$\v x_{i}\to-\v x_{i}$, under which the integrand is otherwise invariant. The agreement includes the normalisation.
+
+\subsection{Dipole projectile: Kovchegov--Tuchin}
+For a colour singlet $q\bar q$ dipole with the quark at $\v x_{0}$ and the antiquark at $\v x_{1}$,
+\begin{align}
+\big\langle\rho^{c}(\v x')\,\rho^{c}(\v x)\big\rangle=C_{F}\sum_{i,j=0,1}(-1)^{i+j}\,\delta^{(2)}(\v x-\v x_{i})\,\delta^{(2)}(\v x'-\v x_{j})\,,\label{rhodip}
+\end{align}
+since $\langle Q_{0}^{2}\rangle=\langle Q_{1}^{2}\rangle=C_{F}$ and $\langle Q_{0}\cdot Q_{1}\rangle=-C_{F}$ in the singlet
+(checked numerically in \texttt{colour\_checks.py}). Inserting this into Eq.~\eqref{lo},
+\begin{align}
+\frac{dN}{dy\,d^{2}k}=\ &\frac{\alpha_{s}C_{F}}{4\pi^{4}}\sum_{i,j=0,1}(-1)^{i+j}\int_{\v w,\v w'}e^{-i\v k\cdot(\v w-\v w')}\,
+\frac{(\v w-\v x_{i})\cdot(\v w'-\v x_{j})}{(\v w-\v x_{i})^{2}(\v w'-\v x_{j})^{2}}\notag\\
+&\times\Big[S_{A}(\v x_{j},\v x_{i})-S_{A}(\v w',\v x_{i})-S_{A}(\v x_{j},\v w)+S_{A}(\v w',\v w)\Big]\,.\label{lo_dip}
+\end{align}
+This is Eq.~(12) of Kovchegov and Tuchin~\cite{Kovchegov:2001sc} with $\v z_{1}=\v w$ and $\v z_{2}=\v w'$, prefactor
+$\frac{\alpha_{s}C_{F}}{\pi^{2}(2\pi)^{2}}=\frac{\alpha_{s}C_{F}}{4\pi^{4}}$ and their Glauber exponentials in place of $S_{A}$.
+Our expression holds for any target, and it is also the leading order formula of Dumitru--McLerran~\cite{Dumitru:2001ux},
+Blaizot--Gelis--Venugopalan~\cite{Blaizot:2004wu} and Kovner--Lublinsky~\cite{Kovner:2006wr}.
+
+\subsection{Dilute target: $k_{T}$ factorisation}
+For a dilute target we write $U(\v x)=\exp[ig\,\alpha^{e}(\v x)T^{e}]$ and keep the term of second order in $\alpha$. With
+$\Tr(T^{e}T^{f})=N_{c}\delta^{ef}$,
+\begin{align}
+\Tr\{[U^{\dagger}(\v w')-U^{\dagger}(\v x')][U(\v w)-U(\v x)]\}\simeq g^{2}N_{c}\,[\alpha^{e}(\v w')-\alpha^{e}(\v x')]\,[\alpha^{e}(\v w)-\alpha^{e}(\v x)]\,.
+\end{align}
+We take translation invariant correlators,
+\begin{align}
+\big\langle\rho^{c}(\v x')\rho^{c}(\v x)\big\rangle=\int\!\frac{d^{2}p}{(2\pi)^{2}}\,e^{i\v p\cdot(\v x'-\v x)}\mu_{P}(\v p)\,,\qquad
+\big\langle\alpha^{e}(\v u)\alpha^{f}(\v v)\big\rangle=\delta^{ef}\!\int\!\frac{d^{2}q}{(2\pi)^{2}}\,e^{i\v q\cdot(\v u-\v v)}\frac{\mu_{T}(\v q)}{\v q^{4}}\,,
+\end{align}
+where $\alpha=\rho_{T}/\v q^{2}$ in momentum space. With $\int d^{2}u\,e^{i\v l\cdot\v u}\,\v u/\v u^{2}=2\pi i\,\v l/\v l^{2}$,
+\begin{align}
+\int_{\v w}e^{-i\v k\cdot\v w}\,\frac{\v x-\v w}{(\v x-\v w)^{2}}\big(e^{-i\v q\cdot\v w}-e^{-i\v q\cdot\v x}\big)
+=2\pi i\,e^{-i(\v k+\v q)\cdot\v x}\Big[\frac{\v k+\v q}{(\v k+\v q)^{2}}-\frac{\v k}{\v k^{2}}\Big]\,,
+\end{align}
+and the conjugate integral gives the complex conjugate. The square of the bracket is the Lipatov vertex,
+\begin{align}
+\Big[\frac{\v k+\v q}{(\v k+\v q)^{2}}-\frac{\v k}{\v k^{2}}\Big]^{2}=\frac{\v q^{2}}{\v k^{2}(\v k+\v q)^{2}}\,.
+\end{align}
+The $\v x$ and $\v x'$ integrals set $\v p=-(\v k+\v q)$ and produce the transverse area. Per unit area, with
+$\v q\to-\v q$ and $\mu_{P}(-\v p)=\mu_{P}(\v p)$,
+\begin{align}
+\frac{dN}{dy\,d^{2}k\,d^{2}b}=\frac{\alpha_{s}^{2}N_{c}}{\pi^{3}}\,\frac{1}{\v k^{2}}\int d^{2}q\,
+\frac{\mu_{P}(\v k-\v q)\,\mu_{T}(\v q)}{\v q^{2}\,(\v k-\v q)^{2}}\,.\label{kt}
+\end{align}
+This is the $k_{T}$ factorised form of Gribov, Levin and Ryskin~\cite{Gribov:1983ivg} with the Lipatov
+vertex~\cite{Lipatov:1976zz}, Eq.~(40) of~\cite{Kovchegov:2001sc}. For a point quark $\mu_{P}=C_{F}$ and
+Eq.~\eqref{kt} is the Gunion--Bertsch spectrum~\cite{Gunion:1981qs}, $\v q^{2}/[\v k^{2}(\v k-\v q)^{2}]$ weighted with the
+two gluon exchange cross section $\mu_{T}/\v q^{4}$; the same result follows from Eq.~\eqref{lo_quark} with
+$1-S_{A}$ expanded to second order. The normalisation of unintegrated gluon distributions differs between papers, so we
+check the constant through the position space formulas of Secs.~1.1 and~1.2, which are unambiguous.
+
+\section{Rapidity logarithms}
+\subsection{BFKL Hamiltonian on a dipole projectile}
+The draft writes the projectile part of the logarithms with $H_{\rm BFKL}$ acting on $\langle\rho^{f}(\v x)\rho^{f}(\v y)\rangle$,
+Eq.~(D:HBFKL). We act with it on the dipole correlator~\eqref{rhodip}. We write
+$D_{\v a\v b}(\v x,\v y)=[\delta_{\v a}(\v x)-\delta_{\v b}(\v x)][\delta_{\v a}(\v y)-\delta_{\v b}(\v y)]$, so that Eq.~\eqref{rhodip} is
+$C_{F}D_{\v x_{0}\v x_{1}}$, and $M(\v z)=\v x_{01}^{2}/[(\v x_{0}-\v z)^{2}(\v x_{1}-\v z)^{2}]=K_{D}(\v x_{0},\v x_{1},\v z)$. Smearing
+with a test function $\phi(\v x,\v y)$, the four terms of Eq.~(D:HBFKL) give
+\begin{align}
+K_{D}\ \text{term}:\ & -C_{F}\,[\phi(\v x_{0},\v x_{1})+\phi(\v x_{1},\v x_{0})]\,M(\v z)\,,\notag\\
+\delta^{(2)}(\v x-\v y)\ \text{term}:\ & -2C_{F}\,\phi(\v z,\v z)\,[K(\v x_{0},\v x_{0},\v z)-2K(\v x_{0},\v x_{1},\v z)+K(\v x_{1},\v x_{1},\v z)]\notag\\
+& =-2C_{F}\,\phi(\v z,\v z)\,M(\v z)\,,\notag\\
+\text{last two terms}:\ & C_{F}\,[\phi(\v z,\v x_{0})+\phi(\v z,\v x_{1})+\phi(\v x_{0},\v z)+\phi(\v x_{1},\v z)]\,M(\v z)\,,
+\end{align}
+under $\frac{\alpha_{s}N_{c}}{2\pi^{2}}\int_{\v z}$. Hence
+\begin{align}
+\frac{d}{dY}\big\langle\rho^{f}\rho^{f}\big\rangle=-H_{\rm BFKL}\big\langle\rho^{f}\rho^{f}\big\rangle
+=\frac{\alpha_{s}N_{c}}{2\pi^{2}}\int_{\v z}M(\v z)\,C_{F}\Big[D_{\v x_{0}\v z}+D_{\v z\v x_{1}}-D_{\v x_{0}\v x_{1}}\Big]\,.\label{dipbfkl}
+\end{align}
+This is Mueller's dipole form of BFKL evolution~\cite{Mueller:1994jq}: the parent dipole is replaced by the two
+dipoles $(\v x_{0},\v z)$ and $(\v z,\v x_{1})$ with the probability $\frac{\alpha_{s}N_{c}}{2\pi^{2}}M\,dY$, and the virtual term
+removes the parent. The divergences at $\v z\to\v x_{0},\v x_{1}$ cancel in the bracket. The result holds at finite $N_{c}$
+for one step of the evolution. We checked it independently: the emission probability from a singlet dipole is
+$\frac{\alpha_{s}C_{F}}{\pi^{2}}M$, and the charge correlator of the $q\bar qg$ singlet is
+$\frac{N_{c}}{2}[D_{\v x_{0}\v z}+D_{\v z\v x_{1}}]-\frac{1}{2N_{c}}D_{\v x_{0}\v x_{1}}$ (all six colour products checked numerically). The
+difference of the two states times the probability is Eq.~\eqref{dipbfkl}, because $C_{F}+\frac{1}{2N_{c}}=\frac{N_{c}}{2}$. The
+pointwise agreement of the integrands is checked in \texttt{bfkl\_dipole\_check.py} (relative difference $8\times10^{-12}$).
+
+\subsection{The leading logarithms: Kovchegov--Tuchin and Kovner--Lublinsky}
+The draft finds, Eq.~(D:NLOlogs),
+\begin{align}
+\frac{d^{3}N_{\rm NLO}}{d^{3}k}\bigg|_{\rm LL}=-\Big[\ln\frac{\vee}{k^{+}}\,H_{\rm BFKL}+\ln\frac{k^{+}}{\Lambda}\,H_{\rm JIMWLK}\Big]\frac{d^{3}N_{\rm LO}}{d^{3}k}\,.
+\end{align}
+Kovchegov and Tuchin~\cite{Kovchegov:2001sc} include the evolution in Eq.~\eqref{lo_dip} by two substitutions: the
+projectile dipole is replaced by the dipole density $n(Y-y)$, which obeys the BFKL equation, and the adjoint dipole
+amplitudes $N_{G}=1-S_{A}$ are evolved over $y$ with the nonlinear equation for the gluon dipole, which at large $N_{c}$
+follows from BK~\cite{Balitsky:1995ub,Kovchegov:1999yj} with $S_{A}=S_{F}^{2}$. To first order in $\alpha_{s}Y$ this is our result with
+$Y-y\leftrightarrow\ln(\vee/k^{+})$ and $y\leftrightarrow\ln(k^{+}/\Lambda)$:
+\begin{itemize}
+\item On the projectile side Eq.~\eqref{dipbfkl} is the first step of the BFKL evolution of $n$.
+\item On the target side $H_{\rm JIMWLK}$~\cite{Jalilian-Marian:1997jhx,Iancu:2000hn,Iancu:2001ad,Ferreiro:2001qy,Weigert:2000gi} acting on
+$\Tr[U^{\dagger}(\v u)U(\v v)]$ is the first equation of the Balitsky hierarchy~\cite{Balitsky:1995ub} for the adjoint
+dipole, which closes into the equation used in~\cite{Kovchegov:2001sc} at large $N_{c}$.
+\end{itemize}
+Our result is valid at finite $N_{c}$ and for any dilute projectile. The factorised form, Eq.~(D:LLfactorised), with
+the measured gluon separating the two evolutions, is the form proposed by Kovner and Lublinsky~\cite{Kovner:2006wr},
+expanded to first order and with the projectile evolution reduced to BFKL in the dilute limit.
+
+\section{Collinear divergence and DGLAP}
+The draft absorbs the collinear pole into the fragmentation function, Eq.~(D:FFren),
+$D^{(0)}=D(\mu)+\frac{\alpha_{s}}{2\pi}\frac{2}{\epsilon_{\rm IR}}\,\mathcal P_{gg}\otimes D$, with
+$\mathcal P_{gg}(\xi)=2N_{c}[\xi(1-\xi)+\xi/(1-\xi)_{+}+(1-\xi)/\xi]+\frac{\beta_{0}}{2}\delta(1-\xi)$ and
+$\beta_{0}=\frac{11}{3}N_{c}$. This is the leading order $\overline{\rm MS}$ gluon splitting function~\cite{Altarelli:1977zs,Gribov:1972ri},
+with $2/\epsilon$ in $d_{\perp}=2-\epsilon$ in place of $1/\epsilon$ in $d=4-2\epsilon$. The scale dependence,
+Eq.~(D:DGLAPmu), is the DGLAP evolution $\partial D/\partial\ln\mu^{2}=\frac{\alpha_{s}}{2\pi}\mathcal P_{gg}\otimes D$. The same
+splitting function, with the same normalisation, removes the final state collinear divergence in the gluon channel of
+the NLO forward production in the hybrid formalism~\cite{Chirilli:2011km,Chirilli:2012jd}. The only difference is the plus
+prescription on $(1-\xi)/\xi$ at $\xi\to0$: the pole there is part of the BFKL term in the draft, while in the forward
+calculations the corresponding soft region is part of the rapidity divergence.
+
+\section{Running coupling}
+\subsection{The coefficient of the ultraviolet pole}
+The ultraviolet poles leave $\frac{11}{12}N_{c}\,\frac{g^{2}}{4\pi^{2}}\frac{2}{\epsilon}=\frac{g^{2}\beta_{0}}{16\pi^{2}}\frac{2}{\epsilon}$ times the
+leading order term, Eq.~(D:polebalance). The counterterm, Eq.~(D:gren), is the standard one-loop $\overline{\rm MS}$
+renormalisation of $g^{2}$ with $\beta_{0}=\frac{11}{3}N_{c}$ for $N_{f}=0$.
+
+\subsection{Which coupling runs: Horowitz--Kovchegov}
+In the draft the $\beta_{0}$ terms are split between the DGLAP term, Eq.~(D:DGLAP), which carries
+$\frac{\beta_{0}}{2}\delta(1-\xi)$, and the running coupling term, Eq.~(D:RC). With
+$L=2\gamma_{E}+\ln[(\v z'-\v z)^{2}\mu^{2}/4]$ the two are, at $\xi=1$,
+\begin{align}
+-\frac{\alpha_{s}}{2\pi}\,\frac{\beta_{0}}{2}\,L\ \times\ {\rm LO}\qquad\text{and}\qquad +\frac{\alpha_{s}\beta_{0}}{4\pi}\,L\ \times\ {\rm LO}\,,
+\end{align}
+and they cancel. Taken together, the cross section therefore contains $\alpha_{s}(\mu)$ and $D(\zeta,\mu)$ at the same
+scale, and its $\mu$ dependence cancels between the running of $\alpha_{s}$ and the $\frac{\beta_{0}}{2}\delta(1-\xi)$ term of the
+DGLAP evolution. The coupling at the vertex where the measured gluon is produced runs with the factorisation scale of
+the fragmentation function.
+
+Horowitz and Kovchegov~\cite{Horowitz:2010yg} computed the running coupling corrections to lowest order gluon production
+with the BLM prescription: quark bubbles, completed to the full one-loop $\beta$ function. Their Eq.~(3.31) contains seven couplings,
+\begin{align}
+\frac{d\sigma}{d^{2}k\,dy}\propto\alpha_{s}(\Lambda_{\rm coll}^{2}e^{-5/3})\,
+\frac{\alpha_{s}^{2}(\v q^{2}e^{-5/3})\,\alpha_{s}^{2}((\v k-\v q)^{2}e^{-5/3})}{\alpha_{s}(Q^{2}e^{-5/3})\,\alpha_{s}(Q^{*2}e^{-5/3})}\,,
+\end{align}
+where $\Lambda_{\rm coll}$ is the collinear resolution of the measured gluon and plays the role of the factorisation scale
+of the fragmentation function~\cite{Horowitz:2010yg}. The coupling of the production vertex runs with $\Lambda_{\rm coll}$,
+as in our result with $\mu=\Lambda_{\rm coll}$. The other couplings belong to the gluons exchanged with the projectile
+($\v q$) and with the target ($\v k-\v q$). In our formalism these are part of $\rho$ and of $U$, which are external to the
+calculation and receive no correction at this order; their running enters through the models of the projectile and
+of the target, for example through the coupling in the saturation scale of the MV model (Sec.~4 of~\cite{Horowitz:2010yg}). In the limit $\v q\to0$, $\ln Q^{2}=\ln\v k^{2}+\frac{1}{2}$ (Eq.~(3.33)
+of~\cite{Horowitz:2010yg}), so that the $\v k^{2}$ dependent couplings cancel up to a constant: no logarithm of $\v k^{2}$
+multiplies $\beta_{0}$ beyond the fragmentation scale. This agrees with our result. The constants differ: $e^{-5/3}$ is the
+$\overline{\rm MS}$ constant of the quark bubble, while our $\beta_{0}$ comes from the gluon loop with $N_{f}=0$. A comparison
+of the constants requires the quark loop in our calculation.
+
+\subsection{Position space scale: Kovchegov--Weigert and Balitsky}
+For the BK kernel, Kovchegov and Weigert~\cite{Kovchegov:2006vj} and Balitsky~\cite{Balitsky:2006wa} find that the
+emission vertex runs with the momentum of the emitted gluon. Eqs.~(31)--(34) of~\cite{Kovchegov:2006vj} give this in
+position space as $\alpha_{s}(4e^{-5/3-2\gamma_{E}}/r^{2})$, with $r$ the distance between the emitter and the gluon. The
+same Fourier pair, without $e^{-5/3}$, gives the scale of our running coupling term,
+$Q^{2}=4e^{-2\gamma_{E}}/(\v z'-\v z)^{2}\leftrightarrow\v k^{2}$, Eq.~(D:alphasrun). Here the gluon is measured, so its
+momentum is $\v k$ and the conjugate variable is the separation $\v z'-\v z$ of its positions in the amplitude and in
+the conjugate amplitude.
+
+\subsection{A remark on the constant $\frac{67}{9}-\frac{\pi^{2}}{3}$}
+The finite self energy term, Eq.~(D:fin2I2), carries the constant $-\frac{67}{9}+\frac{\pi^{2}}{3}$ that also appears in
+the NLO BK and JIMWLK kernels~\cite{Balitsky:2007feb,Kovner:2013ona,Balitsky:2013fea,Lublinsky:2016meo}. Relative to the
+leading order term it is $\frac{\alpha_{s}N_{c}}{2\pi}(\frac{67}{9}-\frac{\pi^{2}}{3})$, twice the coefficient
+$\frac{\alpha_{s}N_{c}}{4\pi}(\frac{67}{9}-\frac{\pi^{2}}{3})$ of the NLO BK kernel. This is not a test: in the BK kernel the emitted
+gluon is integrated over together with its splitting, while here the measured gluon is resolved by a fragmentation
+function in the $\overline{\rm MS}$ scheme, and other finite terms (the finite part of the collinear term) contribute
+constants of the same kind. We note it as a quantity to be checked when the finite terms are evaluated in the dilute
+limit.
+
+\section{Terms with three charges}
+Li and Skokov~\cite{Li:2021yiv} write the single gluon amplitude as $M_{(1)}+M_{(3)}+\dots$ with $M_{(1)}\sim g\rho_{P}$ and
+$M_{(3)}\sim g^{3}\rho_{P}^{2}$, the amplitude of~\cite{Balitsky:2004rr,Chirilli:2015tea}. The interference
+$M_{(1)}^{*}M_{(3)}+{\rm c.c.}\sim g^{4}\rho_{P}^{3}$ is the term cubic in $\rho_{P}$, $n^{(4)}(\v k)$, studied in~\cite{McLerran:2016snu,Li:2021yiv}; Li and
+Skokov call the next order, $g^{6}\rho_{P}^{4}$, the first saturation correction, because $n^{(4)}$ vanishes for a Gaussian projectile. Our terms with three charges are of the same
+order, $g^{4}\rho^{3}$. They contain this classical interference together with terms with two gluons in the final
+state, which are not classical. We compare the structure.
+\begin{enumerate}
+\item \textit{Projectile.} After the colour singlet average our three-charge terms depend on the projectile only through
+$d^{efg}\langle\{\rho^{e}\rho^{f}\rho^{g}\}_{\rm sym}\rangle$, Eq.~(D:finsigma). This vanishes for a Gaussian (MV) projectile.
+McLerran and Skokov~\cite{McLerran:2016snu} and Li and Skokov~\cite{Li:2021yiv} make the same observation for the terms cubic
+in $\rho_{P}$, and note that a $C$-odd three-charge correlator, as in the proton model of~\cite{Dumitru:2020fdh}, keeps them.
+\item \textit{Target.} The target enters through $O=f^{hmn}d^{hst}[U^{\dagger}(\v x)U(\v y)]^{ns}[U^{\dagger}(\v x')U(\v x)]^{tm}$
+and its permutations. We checked numerically with random SU(3) Wilson lines that $O$ changes sign under charge
+conjugation, $V\to V^{*}$ in the fundamental representation (three random configurations, exact sign flip), and that for
+a weak field $\alpha\to\lambda\alpha$ it vanishes as $\lambda^{3}$, with the coefficient given by the cubic term of the
+expansion ($O/\lambda^{3}\to-12.20$ against $-12.22$ from the expansion). A $C$-odd colour singlet exchange of three
+gluons is the $d$-coupled one, i.e.\ the odderon~\cite{Jeon:2005cf}. The three-charge terms therefore vanish for any
+$C$-even target ensemble, such as MV, and are carried by the odderon. This is conclusion 2 of McLerran and
+Skokov~\cite{McLerran:2016snu}, ``essentially defined by odderon exchanges''. Kovner, Lublinsky and
+Skokov~\cite{Kovner:2016jfp} find the same for the odderon part of double inclusive production (their footnote~8).
+\item \textit{Parity in $\v k$.} After the average our three-charge terms are odd in $\v k$. McLerran and Skokov extract
+the part of $M_{(1)}^{*}M_{(3)}$ odd in $\v k$, and Li and Skokov also give the even part, configuration by configuration.
+Whether the even part survives after averaging with a $C$-odd projectile and an odderon target is a further check. It
+requires isolating the classical part of our three-charge terms, which we have not done.
+\end{enumerate}
+
+\section{Comparisons not done}
+\begin{itemize}
+\item \textit{One-loop Lipatov vertex.} In the dilute target limit the finite two-charge terms should reproduce the
+one-loop correction to the Lipatov vertex~\cite{Fadin:1993wh,Fadin:1994fj,DelDuca:1998cx,Fadin:2000yp,Fadin:2023roz}. This
+requires expanding all finite terms to second order in the target field and converting between our longitudinal
+cut-offs $\Lambda,\vee$ and dimensional regularisation of the soft region used for the vertex. It is a separate
+calculation.
+\item \textit{NLO forward production.} The NLO calculations in the hybrid
+formalism~\cite{Chirilli:2011km,Chirilli:2012jd,Stasto:2013cha,Kang:2014lha,Altinoluk:2014eka,Ducloue:2016shw,Iancu:2016vyg,Liu:2019iml,Shi:2021hwx,Mantysaari:2023vfh,Altinoluk:2023hfz}
+have a measured parton with a finite fraction of the projectile momentum, collinear parton distributions and no
+projectile evolution. Their finite terms cannot be compared with ours. Their logarithmic structure can: the rapidity
+divergence gives BK or JIMWLK evolution of the target dipoles, and the collinear divergences give DGLAP, as here. Our
+split of $\ln(\vee/\Lambda)$ at the longitudinal momentum $k^{+}$ of the measured gluon fixes the rapidity interval of
+each evolution, as advocated by Altinoluk et al.~\cite{Altinoluk:2014eka}. Whether this avoids the negative cross
+sections found in~\cite{Stasto:2013cha} can only be decided numerically.
+\end{itemize}
+
+\bibliographystyle{JHEP}
+\bibliography{ref}
+\end{document}
