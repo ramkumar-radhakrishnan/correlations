@@ -1,0 +1,723 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\bs}{\boldsymbol\sigma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eik}{\mathcal E}
+\renewcommand{\Re}{\operatorname{Re}}
+
+\title{Square roots of the eikonal equation:\\
+matrix factorizations, Weyl and Dirac spinors, and geometric optics}
+\author{[Author names and affiliations --- to be filled in by the authors]}
+\date{Draft, \today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Dirac obtained his equation by taking a square root of the Klein--Gordon \emph{operator}.
+We study instead the square root of the eikonal (relativistic Hamilton--Jacobi) equation
+$c^{-2}(\partial_t S)^2-|\nabla S|^2=m^2c^2$, which is a quadratic \emph{number} at every
+spacetime point and therefore admits a square root in the arithmetic sense. We make this
+precise using matrix factorizations of quadratic forms. (i) A scalar
+factorization into two linear branches exists only when the form has rank $\le 2$; among
+relativistic dispersion relations this happens only for massless fields in $1+1$
+dimensions, where the two branches are mutually exclusive on every connected domain on which
+$\nabla S\neq 0$.
+(ii) In every other case the root is matrix-valued, and a
+\emph{scalar} $S$ can never satisfy it non-trivially. A multicomponent field is therefore
+forced. The minimal sizes are $2\times2$ for the massless case in $3+1$ dimensions (the Weyl equation) and
+$4\times4$ for the massive case (the Dirac equation); a determinant argument shows directly that
+two components cannot accommodate a mass in $3+1$ dimensions. (iii) The gradient of any
+eikonal solution is literally the square $\lambda\lambda^\dagger$ of a two-component spinor,
+whose current points along the light ray. (iv) Conversely, the geometric-optics limit of the
+resulting linear equations returns the eikonal at leading order and an intensity transport law
+along rays at next order. We identify the first-order systems proposed in earlier notes on this
+programme with the standard massless Dirac equation (explicit unitary map) and its two Weyl
+components (explicit change of variables), correct several errors in those notes, and compare
+the outcome with the Klein--Gordon, Weyl, Dirac, Majorana and Maxwell equations. The eikonal
+alone does not fix the spin (Maxwell's equations share its characteristics); spin $\tfrac12$
+is singled out by minimality of the factorization. All algebraic statements are machine-checked.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction}
+%======================================================================
+
+The Klein--Gordon equation $(\Box+m^2c^2/\hbar^2)\psi=0$ is second order. Dirac
+\cite{Dirac1928} looked for a first-order operator $D$ with $D^2=\Box+m^2c^2/\hbar^2$ and found that
+its coefficients must be anticommuting matrices. The usual textbook objection to
+this procedure is that one cannot naively take the square root of a differential operator.
+
+The eikonal equation of geometric optics,
+\begin{equation}\label{eq:eik}
+\eik[S]\equiv |\nabla S|^2-\frac{1}{c^2}\Big(\frac{\partial S}{\partial t}\Big)^2=0 ,
+\end{equation}
+and its massive counterpart, the relativistic Hamilton--Jacobi equation
+\begin{equation}\label{eq:HJ}
+\frac{1}{c^2}\Big(\frac{\partial S}{\partial t}\Big)^2-|\nabla S|^2=m^2c^2 ,
+\end{equation}
+are of a different type. They are first order but of \emph{second degree}: at every point they
+are quadratic equations in the four numbers $(\partial_tS,\partial_xS,\partial_yS,\partial_zS)$.
+Square roots of numbers, unlike square roots of operators, are defined by elementary
+arithmetic. This observation motivated the programme in
+Refs.~\cite{NotesI,NotesII,NotesIII}: take the arithmetic square root of
+\eqref{eq:eik}, and examine whether the resulting first-degree, first-order equation is the
+Weyl or the Dirac equation.
+
+The aim of this paper is to carry out that programme with standard mathematics and to state
+precisely what can and what cannot be concluded. The two routes are related at
+a deep level. The principal symbol of $\Box$ is the quadratic form of
+\eqref{eq:eik} \cite{CourantHilbert}, so any square root of the operator is
+automatically a square root of the eikonal form, and conversely. This is the reason the
+eikonal route ``looks like'' Dirac's: it \emph{is} the same algebra, met at the level of
+symbols rather than operators. The algebraic object that makes ``the square root of a quadratic
+form'' precise is a \emph{matrix factorization} \cite{Eisenbud1980,BEH1987,Knorrer1987}.
+
+\paragraph{Summary of results.}
+\begin{enumerate}
+\item The eikonal is nonlinear. Its solutions include $S=F(\mathbf k\cdot\mathbf r-c|\mathbf k|t)$ for
+\emph{any} $F$ and the light cone $S=ct-|\mathbf r|$. Two solutions superpose if and only if their gradients are
+parallel (Prop.~\ref{prop:superpos}). The separation of variables of Ref.~\cite{NotesIII} is
+the special case $F=\exp$.
+\item A scalar quadratic form factors into two linear branches if and only if its rank is
+$\le2$ (Thm.~\ref{thm:rank}). For relativistic dispersion relations this holds only in the
+massless $1+1$ case. There the two branches are mutually exclusive on any connected
+domain on which $\nabla S\neq0$ (Prop.~\ref{prop:exclusive}); this is the precise
+content of the ``either--or'' discussed in Refs.~\cite{NotesI,NotesIII}.
+\item In all other cases the root is matrix-valued. A scalar $S$ cannot satisfy it
+non-trivially (Prop.~\ref{prop:scalar}), so a multicomponent field is forced. The minimal
+sizes are $2^{\lfloor (k-1)/2\rfloor}$ for a form of rank $k$. This gives $2$ for
+massless $3+1$ (Weyl) and $4$ for massive $3+1$ (Dirac), and we give an elementary proof that $2$ is
+impossible in the massive case (Prop.~\ref{prop:nomass2}).
+\item The null gradient of an eikonal solution is the square of a spinor,
+$\xi_0+\bs\cdot\boldsymbol\xi=\lambda\lambda^\dagger$. This is Cartan's observation
+\cite{Cartan}. The Weyl equation \cite{Weyl1929} is the statement that $\lambda$ annihilates the conjugate
+factor, and the spinor current is $2\xi^\mu$, along the ray (Prop.~\ref{prop:spinorsq}).
+\item The $4\times4$ system of Ref.~\cite{NotesII} is unitarily equivalent to the massless
+Dirac equation, and decouples into left- and right-handed Weyl equations through
+$\phi=S_1+iS_2$, $\chi=S_1-iS_2$ (Thm.~\ref{thm:ident}). The $1+1$ construction of
+Ref.~\cite{NotesI} is exactly Eisenbud's passage from a matrix factorization to a
+Clifford root (Lemma~\ref{lem:mf-cliff}).
+\item The geometric-optics limit of the linear equations gives back the eikonal at leading
+order and a conserved current flowing along the null rays at next order, with
+$|A|^2\propto r^{-2}$ for spherical waves (Prop.~\ref{prop:GO}).
+\item In the massive case, the same construction in the notation of Ref.~\cite{NotesII} gives the Dirac
+equation, which squares to Klein--Gordon (Sec.~\ref{sec:massive}).
+\end{enumerate}
+Section~\ref{sec:compare} compares the results with the standard relativistic wave equations, and
+Sec.~\ref{sec:discussion} discusses novelty, limitations and the relation to prior work
+\cite{RubinowKeller1963,RodriguesWainer2017,PenroseRindler,ElvangHuang}.
+Appendix~\ref{app:errata} lists corrections to Refs.~\cite{NotesI,NotesII}, and
+Appendix~\ref{app:checks} describes the symbolic verification.
+
+\paragraph{Conventions.} $x^0=ct$, signature $(+,-,-,-)$, $\sigma^\mu=(\one,\bs)$,
+$\bar\sigma^\mu=(\one,-\bs)$. For a phase $S$ we write
+$\xi_0=-c^{-1}\partial_tS$ and $\boldsymbol\xi=\nabla S$. Then
+\eqref{eq:eik} reads $Q(\xi)\equiv\xi_0^2-|\boldsymbol\xi|^2=0$ and \eqref{eq:HJ} reads
+$Q(\xi)=m^2c^2$. For a plane wave $S=\mathbf k\cdot\mathbf r-\omega t$ one has $\xi=(\omega/c,\mathbf
+k)$.
+
+%======================================================================
+\section{The eikonal equation and its solutions}\label{sec:eikonal}
+%======================================================================
+
+\subsection{Separation of variables and homogeneity}
+
+Reference~\cite{NotesIII} solves \eqref{eq:eik} with the ansatz $S=X(x)Y(y)Z(z)e^{-i\omega t}$.
+Dividing by $S^2$ gives $(X'/X)^2+(Y'/Y)^2+(Z'/Z)^2=-\omega^2/c^2$. Each square must
+equal $-k_j^2$, and each gives two branches, $X'/X=\pm ik_x$, and so on. The result is eight plane waves
+$e^{i(\pm k_xx\pm k_yy\pm k_zz-\omega t)}$ with $\omega^2/c^2=k_x^2+k_y^2+k_z^2$. We have checked
+that all eight solve \eqref{eq:eik}.
+
+The multiplicative ansatz works because \eqref{eq:eik} is homogeneous of degree two:
+\begin{equation}
+\eik\big[e^{W}\big]=e^{2W}\,\eik[W],
+\end{equation}
+so $S=e^W$ solves \eqref{eq:eik} if and only if $W=\ln S$ does. The product ansatz for $S$ is the additive
+ansatz for $W$, whose complete integral is $W=\mathbf a\cdot\mathbf r+bt+$const with
+$|\mathbf a|^2=b^2/c^2$. More generally, for any differentiable $F$,
+\begin{equation}\label{eq:simplewave}
+S=F\big(\mathbf k\cdot\mathbf r-c|\mathbf k|t\big)
+\end{equation}
+is a solution, because $\nabla S=F'\mathbf k$ and $\partial_tS=-c|\mathbf k|F'$. Envelopes of the
+complete integral give non-planar solutions, for example the light cone
+\begin{equation}\label{eq:sphere}
+S=ct-|\mathbf r-\mathbf r_0| ,
+\end{equation}
+which describes a spherical wavefront.
+
+\subsection{No superposition}
+
+Reference~\cite{NotesIII} remarks that ``the linear combination of [the eight solutions] is NOT
+the solution''. The precise statement is the following.
+
+\begin{proposition}\label{prop:superpos}
+Let $S_1,S_2$ solve \eqref{eq:eik}. Then $S_1+S_2$ solves \eqref{eq:eik} if and only if
+$\langle\partial S_1,\partial S_2\rangle\equiv\nabla S_1\cdot\nabla
+S_2-c^{-2}\partial_tS_1\,\partial_tS_2=0$. For real gradients that are non-zero null vectors, this
+holds if and only if the gradients are parallel. For the complex plane waves
+$S_j=e^{i(\mathbf k_j\cdot\mathbf r-\omega_jt)}$,
+\begin{equation}
+\eik[S_1+S_2]=-2S_1S_2\Big(\mathbf k_1\cdot\mathbf k_2-\frac{\omega_1\omega_2}{c^2}\Big),
+\end{equation}
+which vanishes if and only if $\mathbf k_1\parallel\mathbf k_2$ (same direction of propagation).
+\end{proposition}
+\begin{proof}
+$\eik$ is a quadratic form in $\partial S$, so
+$\eik[S_1+S_2]=\eik[S_1]+\eik[S_2]+2\langle\partial S_1,\partial S_2\rangle$. Two non-zero null
+vectors in Minkowski space are orthogonal if and only if they are proportional. For the plane waves,
+$|\mathbf k_j|=\omega_j/c$, so $\mathbf k_1\cdot\mathbf k_2-\omega_1\omega_2/c^2=(\omega_1\omega_2/c^2)(\cos\theta_{12}-1)$.
+\end{proof}
+
+The eight plane waves of Ref.~\cite{NotesIII} therefore really are mutually exclusive as eikonal
+solutions: no two of them with different directions can be added. Section~\ref{sec:matrix}
+shows that the square root \emph{linearises} the problem. After taking it, all branches coexist as
+components or superpositions of a single linear field. This is the mathematically precise form
+of the intuition, in Ref.~\cite{NotesI}, that ``both roots hold at once''.
+
+%======================================================================
+\section{Scalar factorization: when it works and when it fails}\label{sec:scalar}
+%======================================================================
+
+\begin{theorem}\label{thm:rank}
+A quadratic form $Q$ on $\mathbb C^k$ factors as a product of two linear forms if and only if
+$\operatorname{rank}Q\le2$. Moreover, $Q-\mu^2$ with $\mu\neq0$ constant and $\operatorname{rank}Q\le 2$
+never factors into two affine-linear polynomials unless $\operatorname{rank}Q\le1$.
+\end{theorem}
+\begin{proof}
+If $Q=L_1L_2$, the symmetric matrix of $Q$ is $\tfrac12(l_1l_2^T+l_2l_1^T)$, which has rank
+$\le2$. Conversely, a form of rank $\le 2$ can be diagonalised to
+$y_1^2+y_2^2=(y_1+iy_2)(y_1-iy_2)$. For the second claim, write
+$Q-\mu^2=(L_1+a)(L_2+b)$. The quadratic part gives $Q=L_1L_2$, the linear part gives
+$bL_1+aL_2=0$, and the constant part gives $ab=-\mu^2\neq0$. If $L_1,L_2$ are independent, then $a=b=0$, a contradiction.
+\end{proof}
+
+\begin{corollary}
+The relativistic dispersion form $Q=\xi_0^2-|\boldsymbol\xi|^2-\mu^2$ factors over $\mathbb C$ into
+\emph{scalar} linear factors only in $1+1$ dimensions with $\mu=0$:
+$\xi_0^2-\xi_1^2=(\xi_0-\xi_1)(\xi_0+\xi_1)$. In particular, it does not factor for $1+1$ with mass
+(rank 3), for $2+1$ or $3+1$ without mass (rank 3 or 4), or for $3+1$ with mass (rank 5).
+\end{corollary}
+
+\subsection{The massless $1+1$ case}
+
+In $1+1$ dimensions \eqref{eq:eik} is
+$A:\ S_z^2=c^{-2}S_t^2$, which is \emph{identical} at every point to
+$B:\ (S_z+c^{-1}S_t)(S_z-c^{-1}S_t)=0$. The branches are
+\begin{equation}\label{eq:branches}
+B_+:\ -S_z+c^{-1}S_t=0\ \Rightarrow\ S=f(z+ct),\qquad
+B_-:\ S_z+c^{-1}S_t=0\ \Rightarrow\ S=g(z-ct).
+\end{equation}
+
+\begin{proposition}\label{prop:exclusive}
+Let $\Omega\subset\mathbb R^2$ be open and connected, and let $S\in C^1(\Omega)$ solve $A$ with
+$\nabla S\neq0$ on $\Omega$. Then exactly one of $B_+$ and $B_-$ holds on all of $\Omega$.
+\end{proposition}
+\begin{proof}
+The sets $Z_\pm=\{B_\pm\text{ holds}\}$ are closed in $\Omega$, and their union is
+$\Omega$. Their intersection is $\{S_z=S_t=0\}=\emptyset$. A connected space is not the disjoint union of two
+non-empty closed sets.
+\end{proof}
+
+Two remarks correct statements in Ref.~\cite{NotesI}. First, $B_+\wedge B_-$ is satisfiable:
+it forces $\nabla S=0$, that is, $S$ constant, and then $A$ holds trivially ($0=0$). The truth-table row
+$(B_+,B_-)=(T,T)\Rightarrow A=F$ is therefore incorrect, and in fact $A\equiv B$. Second, the
+``or'' is \emph{pointwise}. Different branches can occur only on different components of
+$\{\nabla S\neq0\}$, separated by regions where $S$ is locally constant. In particular,
+$f(z+ct)+g(z-ct)$ is \emph{not} a solution on $\mathbb R^2$ unless $f'$ or $g'$
+vanishes identically, since $\eik=-4f'g'$ (we verified this symbolically).
+
+\paragraph{The two-component form is a matrix factorization.}
+Reference~\cite{NotesI} collects the branches into $S_\uparrow=(S_+,S_-)^T$ and writes
+$(-\sigma_z\partial_z+c^{-1}\partial_t)S_\uparrow=0$. Its symbol $M_1(\xi)=-\sigma_z k_z+c^{-1}k_t$, together with
+the symbol $M_2(\xi)=\sigma_zk_z+c^{-1}k_t$ of the reordered system $S_\downarrow$, satisfies
+\begin{equation}\label{eq:MF11}
+M_1M_2=M_2M_1=\Big(\frac{k_t^2}{c^2}-k_z^2\Big)\one_2 ,\qquad
+\det M_1=\frac{k_t^2}{c^2}-k_z^2 .
+\end{equation}
+$M_1$ is a \emph{determinant root}, not a Clifford root: $M_1^2\neq Q\,\one$. Section~\ref{sec:matrix}
+shows that the $4\times4$ ``stratum'' construction of Ref.~\cite{NotesI} turns this
+factorization into a Clifford root, and that it is the standard construction.
+
+%======================================================================
+\section{Matrix square roots}\label{sec:matrix}
+%======================================================================
+
+\begin{definition}
+Let $Q$ be a quadratic form in $\xi\in\mathbb C^k$. A \emph{matrix factorization} of size $n$ is a
+pair of $n\times n$ matrices $M_1(\xi),M_2(\xi)$, linear in $\xi$, with
+$M_1M_2=M_2M_1=Q\,\one_n$. A \emph{Clifford root} is a single $M(\xi)=\sum_a\Gamma^a\xi_a$ with
+$M^2=Q\,\one$. Equivalently, the $\Gamma^a$ anticommute and $(\Gamma^a)^2=Q_{aa}$.
+\end{definition}
+
+For a matrix factorization, $\det M_1\det M_2=Q^n$. For a Clifford root of even size $n$,
+$\det M=\pm Q^{n/2}$. In either case, the characteristic set $\{\det=0\}$ is the light cone
+$\{Q=0\}$.
+
+\begin{lemma}\label{lem:mf-cliff}
+If $(M_1,M_2)$ is a matrix factorization of size $n$, then
+$\Gamma(\xi)=\begin{pmatrix}0&M_1\\ M_2&0\end{pmatrix}$ is a Clifford root of size $2n$.
+\end{lemma}
+\begin{proof}
+$\Gamma^2=\operatorname{diag}(M_1M_2,M_2M_1)=Q\,\one_{2n}$.
+\end{proof}
+
+\paragraph{Application to Ref.~\cite{NotesI}.} With $M_{1,2}$ from \eqref{eq:MF11}, the block
+matrix $\Gamma=\gamma_zk_z+\beta_4k_t/c$ has
+\begin{equation}
+\gamma_z=\begin{pmatrix}0&-\sigma_z\\ \sigma_z&0\end{pmatrix},\qquad
+\beta_4=\begin{pmatrix}0&\one\\ \one&0\end{pmatrix}.
+\end{equation}
+These are exactly the matrices of Ref.~\cite{NotesI}, Eq.~(37). They obey $\gamma_z^2=-\one$,
+$\beta_4^2=\one$ and $\{\gamma_z,\beta_4\}=0$, a $4$-dimensional (reducible) representation of
+$\mathrm{Cl}(1,1)$. The equation $(\gamma_z\partial_z+\beta_4c^{-1}\partial_t)\Psi=0$ is
+therefore the massless Dirac equation in $1+1$ dimensions in a chiral basis. The alternative block-diagonal choice
+(Ref.~\cite{NotesI}, Eq.~(35)) squares to $k_z^2+k_t^2/c^2+2\bar\gamma_zk_zk_t/c$, which is not a root of
+$Q$. The choice made in Ref.~\cite{NotesI} is thus not arbitrary: it is the one that produces a
+Clifford root. Reference~\cite{NotesI} frames this step as an ``intuitionistic jump''; in standard terms, it is
+Lemma~\ref{lem:mf-cliff}.
+
+\subsection{Minimal sizes}
+
+Reduced matrix factorizations of a non-degenerate quadratic form of rank $k$ correspond to
+$\mathbb Z_2$-graded modules over the complex Clifford algebra $\mathrm{Cl}_k$
+\cite{BEH1987,Knorrer1987}. The minimal size is therefore
+\begin{equation}\label{eq:minsize}
+n_{\min}(k)=2^{\lfloor (k-1)/2\rfloor}.
+\end{equation}
+Table~\ref{tab:minsize} shows what this means physically.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}llccl@{}}
+\toprule
+case & form & rank $k$ & $n_{\min}$ & minimal first-order system\\
+\midrule
+$1+1$, $m=0$ & $\xi_0^2-\xi_1^2$ & 2 & 1 & two scalar chiral branches $B_\pm$ \eqref{eq:branches}\\
+$1+1$, $m\neq0$ & $\xi_0^2-\xi_1^2-\mu^2$ & 3 & 2 & two-component Dirac in $1+1$\\
+$2+1$, $m=0$ & $\xi_0^2-\xi_1^2-\xi_2^2$ & 3 & 2 & two-component Dirac in $2+1$\\
+$3+1$, $m=0$ & $\xi_0^2-|\boldsymbol\xi|^2$ & 4 & 2 & Weyl: $(\xi_0\mp\bs\cdot\boldsymbol\xi)$\\
+$3+1$, $m\neq0$ & $\xi_0^2-|\boldsymbol\xi|^2-\mu^2$ & 5 & 4 & Dirac\\
+\bottomrule
+\end{tabular}
+\caption{Minimal matrix square roots of relativistic dispersion forms, from Eq.~\eqref{eq:minsize}.
+In each case the Clifford root of Lemma~\ref{lem:mf-cliff} has twice the size.}
+\label{tab:minsize}
+\end{table}
+
+The entries used below are verified explicitly. In $1+1$ with mass,
+$\begin{psmallmatrix}\xi_0+\xi_1&\mu\\ \mu&\xi_0-\xi_1\end{psmallmatrix}
+\begin{psmallmatrix}\xi_0-\xi_1&-\mu\\ -\mu&\xi_0+\xi_1\end{psmallmatrix}=(\xi_0^2-\xi_1^2-\mu^2)\one_2$.
+In $3+1$ without mass,
+$(\xi_0+\bs\cdot\boldsymbol\xi)(\xi_0-\bs\cdot\boldsymbol\xi)=Q\one_2$ and
+$\det(\xi_0+\bs\cdot\boldsymbol\xi)=Q$. The latter is Cartan's theorem that ``the determinant
+of the matrix associated with a vector equals minus its scalar square'' \cite{Cartan}, which
+Ref.~\cite{NotesII} quotes. In $3+1$ with mass,
+$(\gamma\cdot\xi-\mu)(\gamma\cdot\xi+\mu)=(Q-\mu^2)\one_4$ with
+$\gamma\cdot\xi=\begin{psmallmatrix}0&\xi\cdot\sigma\\ \xi\cdot\bar\sigma&0\end{psmallmatrix}$.
+
+The lower bound in the last row can be seen without Clifford-module theory:
+
+\begin{proposition}\label{prop:nomass2}
+There is no $2\times2$ matrix factorization of $\xi_0^2-|\boldsymbol\xi|^2-\mu^2$ in which the
+matrices depend linearly on $(\xi_0,\boldsymbol\xi,\mu)$.
+\end{proposition}
+\begin{proof}
+$M_1M_2=Q\one_2$ gives $\det M_1\det M_2=Q^2$. Each determinant has degree $\le2$ and $Q$ is
+irreducible (rank 5, Thm.~\ref{thm:rank}), so $\det M_1=\kappa Q$ with $\kappa\neq0$. But
+$\det M_1$ is the pull-back of the determinant on $2\times2$ matrices, a quadratic form of
+rank $4$ in the four entries. A pull-back cannot raise the rank, so its rank is $\le 4<5$.
+\end{proof}
+
+A mass therefore requires coupling two Weyl spinors, which gives Dirac's four components. The Majorana
+equation evades the bound with an \emph{antilinear} mass term (Sec.~\ref{sec:compare}).
+
+\subsection{A scalar phase cannot satisfy a matrix root}
+
+\begin{proposition}\label{prop:scalar}
+Let $\Gamma^0,\dots,\Gamma^3$ be linearly independent matrices. If a scalar function $S$
+satisfies the matrix equation $\Gamma^\mu\partial_\mu S=0$, then $\partial_\mu S=0$.
+\end{proposition}
+\begin{proof}
+Linear independence.
+\end{proof}
+
+This is why Refs.~\cite{NotesI,NotesII} found they had to ``split'' $S$ into components. The
+root has non-trivial content only when it acts on something that carries components. There are
+two distinct ways of arranging this, and they should not be confused:
+\begin{enumerate}
+\item[(a)] \emph{Algebraic:} keep $S$ scalar and introduce a spinor amplitude $u(x)$ with
+$M(\partial S)\,u=0$. A non-zero $u$ exists if and only if $\det M(\partial S)=0$, that is, if and only if $S$ solves
+the eikonal. This is the content of Secs.~\ref{sec:spinorsq} and~\ref{sec:GO}.
+\item[(b)] \emph{Differential:} replace $\partial S$ by $\partial$ acting on a multicomponent field,
+$M(\partial)\Psi=0$. This is a \emph{linear} equation. Its square is the wave
+(Klein--Gordon) operator, \emph{not} the eikonal: $M(\partial)^2=Q(\partial)$ involves second derivatives.
+\end{enumerate}
+Ref.~\cite{NotesII} goes from (a) to (b) by writing $\partial_\mu S=(\partial_\mu S_1,\partial_\mu S_2)^T$.
+That step is a postulate, not a deduction. It is the same postulate Dirac made, and it is
+justified in Sec.~\ref{sec:GO}: the eikonal is recovered from (b) as its characteristic (geometric-optics)
+equation.
+
+%======================================================================
+\section{The square root of a null gradient is a spinor}\label{sec:spinorsq}
+%======================================================================
+
+\begin{proposition}\label{prop:spinorsq}
+Let $\xi=(\xi_0,\boldsymbol\xi)$ be real, null and future-directed:
+$\xi_0=|\boldsymbol\xi|>0$, with $\boldsymbol\xi=\xi_0(\sin\theta\cos\varphi,\sin\theta\sin\varphi,\cos\theta)$.
+Set
+\begin{equation}\label{eq:lambda}
+\lambda=\sqrt{2\xi_0}\begin{pmatrix}\cos\frac\theta2\\ e^{i\varphi}\sin\frac\theta2\end{pmatrix}.
+\end{equation}
+Then
+\begin{align}
+\xi_0\one+\bs\cdot\boldsymbol\xi&=\lambda\lambda^\dagger,\label{eq:square}\\
+(\xi_0\one-\bs\cdot\boldsymbol\xi)\,\lambda&=0,\label{eq:weylmom}\\
+\lambda^\dagger\sigma^\mu\lambda&=2\xi^\mu.\label{eq:current}
+\end{align}
+$\lambda$ is unique up to a phase, $\lambda\to e^{i\alpha}\lambda$.
+\end{proposition}
+\begin{proof}
+A Hermitian $2\times2$ matrix with determinant $Q(\xi)=0$ and positive trace $2\xi_0$ has rank one and
+is positive semi-definite, so it is $\lambda\lambda^\dagger$. The explicit form is checked by
+multiplication. Then $(\xi_0-\bs\cdot\boldsymbol\xi)\lambda\lambda^\dagger=Q\one=0$ gives
+\eqref{eq:weylmom}, and $\lambda^\dagger\sigma^\mu\lambda=\operatorname{tr}(\sigma^\mu\lambda\lambda^\dagger)$
+gives \eqref{eq:current}.
+\end{proof}
+
+\paragraph{Interpretation.} If $S$ solves the eikonal, then at every point its gradient
+$\xi=(-c^{-1}\partial_tS,\nabla S)$ is a null vector. Written as a $2\times 2$ matrix, it is
+literally the \emph{square} of a two-component spinor $\lambda(x)$. This is the most direct
+meaning of ``the square root of the eikonal'', and it is the origin of the spinor-helicity
+formalism ($p_{\alpha\dot\alpha}=\lambda_\alpha\tilde\lambda_{\dot\alpha}$)
+\cite{PenroseRindler,ElvangHuang}. Equation \eqref{eq:weylmom} is the momentum-space Weyl
+equation. For a plane wave $S=\mathbf k\cdot\mathbf r-\omega t$ with $\omega=c|\mathbf k|$, the field
+$\Psi=\lambda e^{iS}$ solves
+\begin{equation}
+\frac1c\partial_t\Psi+\bs\cdot\nabla\Psi=0
+\end{equation}
+exactly. Equation \eqref{eq:current} says the spinor current points along the light ray.
+Section~\ref{sec:GO} extends this to curved wavefronts.
+
+%======================================================================
+\section{The equations of Refs.~\cite{NotesI,NotesII} identified}\label{sec:ident}
+%======================================================================
+
+Reference~\cite{NotesII} proposes
+\begin{equation}\label{eq:L}
+L\Psi\equiv\Big(A\partial_x+B\partial_y+C\partial_z+\frac{i}{c}D\partial_t\Big)\Psi=0,\qquad
+A,B,C=\begin{pmatrix}0&\sigma_k\\ \sigma_k&0\end{pmatrix},\quad D=\begin{pmatrix}\one&0\\0&-\one\end{pmatrix}.
+\end{equation}
+These are exactly Dirac's $\alpha_k$ and $\beta$ in the Dirac representation. All four square to
+$\one$ and mutually anticommute, so
+\begin{equation}
+L^2=\nabla^2-\frac{1}{c^2}\partial_t^2 ,\qquad
+\det\Big(A\xi_x+B\xi_y+C\xi_z+\tfrac{i}{c}D\xi_t\Big)=\Big(|\boldsymbol\xi|^2-\frac{\xi_t^2}{c^2}\Big)^{2}.
+\end{equation}
+
+\begin{theorem}\label{thm:ident}
+\begin{enumerate}
+\item[(i)] Multiplying \eqref{eq:L} on the left by $-i\beta$ gives
+\begin{equation}\label{eq:Ham}
+i\hbar\,\partial_t\Psi=c\,\boldsymbol\alpha'\cdot\hat{\mathbf p}\,\Psi,\qquad
+\alpha'_k=-i\beta\alpha_k=\begin{pmatrix}0&-i\sigma_k\\ i\sigma_k&0\end{pmatrix},
+\end{equation}
+where the $\alpha'_k$ are Hermitian, square to $\one$, anticommute with each other and with $\beta$.
+\item[(ii)] With $U=\operatorname{diag}(1,1,-i,-i)$, $U\alpha'_kU^\dagger=\alpha_k$ and
+$U\beta U^\dagger=\beta$. Equation \eqref{eq:L} is therefore unitarily equivalent to the standard massless Dirac
+equation $i\hbar\partial_t\psi=c\boldsymbol\alpha\cdot\hat{\mathbf p}\psi$ (with $\psi=U\Psi$). Equation \eqref{eq:L}
+is also the Dirac equation in Pauli's $x_4=ict$ metric with Hermitian $\gamma$'s
+\cite{Sakurai}. By Pauli's fundamental theorem \cite{Pauli1936}, every choice of four such
+matrices gives an equivalent equation.
+\item[(iii)] Write $\Psi=(S_1,S_2)^T$ with two-component $S_{1,2}$, as in Ref.~\cite{NotesII},
+Eqs.~(36)--(37). The combinations
+\begin{equation}
+\phi=S_1+iS_2,\qquad \chi=S_1-iS_2
+\end{equation}
+decouple the system into the two Weyl equations
+\begin{equation}
+\bar\sigma^\mu\partial_\mu\phi=\Big(\frac1c\partial_t-\bs\cdot\nabla\Big)\phi=0,\qquad
+\sigma^\mu\partial_\mu\chi=\Big(\frac1c\partial_t+\bs\cdot\nabla\Big)\chi=0 .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) and (ii) follow by direct multiplication. Note that $\alpha'_k=\sigma_2\otimes\sigma_k$ and
+$\alpha_k=\sigma_1\otimes\sigma_k$, and $\operatorname{diag}(1,-i)$ rotates $\sigma_2$ into $\sigma_1$ while fixing $\sigma_3$. (iii) In the notation of
+Ref.~\cite{NotesII}, Eqs.~(36)--(37) read $E_1\equiv\frac ic\partial_tS_1+\bs\cdot\nabla S_2=0$ and
+$E_2\equiv-\frac ic\partial_tS_2+\bs\cdot\nabla S_1=0$. One checks
+$\bar\sigma^\mu\partial_\mu\phi=-iE_1-E_2$ and $\sigma^\mu\partial_\mu\chi=-iE_1+E_2$.
+\end{proof}
+
+So the statement in Ref.~\cite{NotesII} that Eqs.~(36)--(37) are ``comparable with the Weyl
+equation'' can be sharpened. They are \emph{exactly} the two Weyl equations, mixed by a constant
+invertible change of variables. Likewise, the $1+1$ system of Ref.~\cite{NotesI}, Eqs.~(36) and (55), is
+the massless $1+1$ Dirac equation in chiral form. Its components move as $f(z+ct)$ and $g(z-ct)$, and each
+component separately also solves the eikonal. That last property is special to $1+1$.
+
+%======================================================================
+\section{From the linear equation back to the eikonal: geometric optics}\label{sec:GO}
+%======================================================================
+
+Route (b) of Sec.~\ref{sec:matrix} produced a linear equation whose square is the wave
+operator, not the eikonal. The link between the two is the high-frequency (WKB) limit
+\cite{RubinowKeller1963,BornWolf}.
+
+\begin{proposition}\label{prop:GO}
+Insert $\Psi=(a_0+\varepsilon a_1+\dots)e^{iS/\varepsilon}$ into the Weyl equation
+$\sigma^\mu\partial_\mu\Psi=0$. Here $\varepsilon$ is a small parameter: $\hbar$ if $S$ is an action,
+$\lambda/2\pi$ if $S$ is an optical path.
+\begin{enumerate}
+\item[(i)] At order $\varepsilon^{-1}$: $(\sigma^\mu\partial_\mu S)\,a_0=0$. A non-zero $a_0$ exists if and only if
+$\det(\sigma^\mu\partial_\mu S)=0$, that is, if and only if $S$ solves the eikonal \eqref{eq:eik}. Then
+$a_0=A(x)\hat\lambda(x)$ with $\hat\lambda=\lambda/|\lambda|$ from \eqref{eq:lambda}.
+\item[(ii)] At order $\varepsilon^0$, projecting with $a_0^\dagger$ removes $a_1$ and leaves
+\begin{equation}
+\partial_\mu\big(a_0^\dagger\sigma^\mu a_0\big)=0\quad\Longleftrightarrow\quad
+\frac1c\partial_t|A|^2+\nabla\cdot\Big(|A|^2\frac{\nabla S}{|\nabla S|}\Big)=0 .
+\end{equation}
+This is the intensity transport law of geometric optics. The conserved current
+$j^\mu=|A|^2(1,\hat{\mathbf n})$ flows along the null rays $\hat{\mathbf n}=\nabla S/|\nabla S|$.
+\item[(iii)] For the spherical wave $S=|\mathbf r|-ct$, the transport law gives $|A|^2\propto r^{-2}$. One also has
+$\hat\lambda^\dagger\bs\cdot\nabla(r^{-1}\hat\lambda)=0$, whereas $\hat\lambda^\dagger\bs\cdot\nabla\hat\lambda\neq0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) $\sigma^\mu\partial_\mu(ae^{iS/\varepsilon})=e^{iS/\varepsilon}\big[\frac{i}{\varepsilon}(\sigma^\mu\partial_\mu S)a+\sigma^\mu\partial_\mu a\big]$.
+The determinant statement is Prop.~\ref{prop:spinorsq}.
+(ii) The $\varepsilon^0$ equation is $\sigma^\mu\partial_\mu a_0+i(\sigma^\mu\partial_\mu S)a_1=0$. Since
+$\sigma^\mu\partial_\mu S$ is Hermitian and annihilates $a_0$, we have $a_0^\dagger(\sigma^\mu\partial_\mu S)=0$, so
+$a_0^\dagger\sigma^\mu\partial_\mu a_0=0$. Its real part is $\tfrac12\partial_\mu(a_0^\dagger\sigma^\mu a_0)$. The current
+follows from \eqref{eq:current}.
+(iii) This was checked symbolically at several points.
+\end{proof}
+
+\paragraph{Energy flow along a single ray.}
+Reference~\cite{NotesII}, Sec.~4, asks what flows along a \emph{single} light ray. Within the square-rooted
+theory the answer is precise. The conserved current $j^\mu\propto\xi^\mu$ is tangent to the
+null rays, and its density obeys the transport law along each ray tube. Planck's constant
+enters only as the expansion parameter $\varepsilon$, and through $E=\hbar\omega$ when the number
+current is converted into an energy current. Nothing beyond the eikonal and its root is needed to
+define the flow; the conversion to energy units is where $\hbar$ enters.
+
+%======================================================================
+\section{The massive case: relativistic Hamilton--Jacobi to Dirac}\label{sec:massive}
+%======================================================================
+
+The second-degree equation \eqref{eq:HJ} has rank 5, so by Table~\ref{tab:minsize} and
+Prop.~\ref{prop:nomass2} its minimal matrix root is $4\times4$. In the notation of
+Ref.~\cite{NotesII}, with $M(\xi)=A\xi_x+B\xi_y+C\xi_z+\frac{i}{c}D\xi_t$,
+\begin{equation}
+M(\partial S)^2=|\nabla S|^2-\frac{1}{c^2}(\partial_tS)^2=-m^2c^2,\qquad
+\det\big(M(\partial S)+imc\big)=\Big(|\nabla S|^2-\frac{(\partial_tS)^2}{c^2}+m^2c^2\Big)^2 .
+\end{equation}
+So $M(\partial S)u=-imc\,u$ has a non-zero solution if and only if $S$ solves the relativistic Hamilton--Jacobi equation.
+The corresponding differential equation (route (b)) is
+\begin{equation}\label{eq:massiveL}
+\Big(A\partial_x+B\partial_y+C\partial_z+\frac{i}{c}D\partial_t\Big)\Psi=\frac{mc}{\hbar}\Psi
+\quad\Longleftrightarrow\quad
+i\hbar\partial_t\Psi=\big(c\,\boldsymbol\alpha'\cdot\hat{\mathbf p}+\beta mc^2\big)\Psi .
+\end{equation}
+This is the Dirac equation; with $U$ of Thm.~\ref{thm:ident} it takes its standard form. Since
+$L^2=\nabla^2-c^{-2}\partial_t^2$, every solution satisfies the Klein--Gordon equation
+$(\nabla^2-c^{-2}\partial_t^2-m^2c^2/\hbar^2)\Psi=0$. The plane-wave version of
+\eqref{eq:massiveL} is $(i\boldsymbol\alpha\cdot\mathbf p+\beta E/c)u=mc\,u$, and squaring it gives
+$E^2=p^2c^2+m^2c^4$. In $1+1$ dimensions with mass, two components suffice
+(Table~\ref{tab:minsize}). This is the well-known two-component $1+1$ Dirac equation.
+
+%======================================================================
+\section{Comparison with the relativistic wave equations}\label{sec:compare}
+%======================================================================
+
+\begin{table}[h]
+\centering\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{2.8cm}p{3.3cm}cp{3.2cm}p{3.2cm}@{}}
+\toprule
+equation & form & comps. & symbol identity & characteristic set\\
+\midrule
+Klein--Gordon & $(\Box+\mu^2)\psi=0$ & 1 & symbol $=-(Q-\mu^2)$ (2nd order) & $Q=0$ (WKB $\Rightarrow$ eikonal/HJ)\\
+Weyl & $\sigma^\mu\partial_\mu\chi=0$ & 2 & $\det(\xi\cdot\sigma)=Q$ & $Q=0$\\
+Dirac & $(i\gamma^\mu\partial_\mu-\mu)\psi=0$ & 4 & $(\gamma\cdot\xi-\mu)(\gamma\cdot\xi+\mu)=(Q-\mu^2)\one$ & $Q=\mu^2$\\
+Majorana \cite{Majorana1937} & $i\bar\sigma^\mu\partial_\mu\chi-\mu\, i\sigma_2\chi^*=0$ & 2 (complex) & mass term antilinear; squares to KG & $Q=\mu^2$\\
+Maxwell (Riemann--Silberstein) & $i\partial_t\mathbf F=c\nabla\times\mathbf F$, $\nabla\cdot\mathbf F=0$ & 3 & $\det(\omega-c\mathbf S\cdot\mathbf k)=\omega(\omega^2-c^2k^2)$; $(\mathbf S\cdot\mathbf k)^3=k^2\,\mathbf S\cdot\mathbf k$ & $Q=0$ (and $\omega=0$, removed by $\nabla\cdot\mathbf F=0$)\\
+Ref.~\cite{NotesI}, $1+1$ & $(\gamma_z\partial_z+\beta_4c^{-1}\partial_t)\Psi=0$ & 4 (red.) & Clifford root of $\xi_0^2-\xi_1^2$ & $Q=0$\\
+Ref.~\cite{NotesII}, $3+1$ & Eq.~\eqref{eq:L} & 4 & Clifford root of $Q$ & $Q=0$; $\equiv$ massless Dirac\\
+This work, massive & Eq.~\eqref{eq:massiveL} & 4 & factorization of $Q-\mu^2$ & $Q=\mu^2$; $\equiv$ Dirac\\
+\bottomrule
+\end{tabular}
+\caption{First- and second-order relativistic wave equations, viewed as square roots of the
+dispersion form $Q(\xi)=\xi_0^2-|\boldsymbol\xi|^2$ ($\mu=mc/\hbar$). Here $\mathbf F=\mathbf E+ic\mathbf B$ and
+$(S_k)_{ij}=-i\epsilon_{kij}$ are the spin-1 matrices, with $(\mathbf S\cdot\hat{\mathbf p})\mathbf F=\nabla\times\mathbf F$.}
+\label{tab:compare}
+\end{table}
+
+Three points follow from Table~\ref{tab:compare}.
+
+\emph{Non-uniqueness.} Maxwell's equations in Riemann--Silberstein form
+\cite{BialynickiBirula1996} also have the light cone as characteristic set. Their geometric-optics
+limit is the same eikonal. The eikonal therefore does not by itself determine the
+spin of the field whose high-frequency limit it describes. What singles out spin
+$\tfrac12$ is the requirement that the root be \emph{minimal} (Table~\ref{tab:minsize}), or
+equivalently that it obey a \emph{quadratic} identity $M^2=Q\one$. The spin-1 matrices obey a
+cubic identity instead.
+
+\emph{Linearity.} The eikonal is nonlinear and its solutions do not superpose
+(Prop.~\ref{prop:superpos}). All of the square-rooted equations are linear. The ``mutually
+exclusive'' branches of the eikonal become components or superposable states of one linear
+field.
+
+\emph{Mass.} A massive field in $3+1$ needs either four complex components (Dirac) or
+an antilinear mass term on two (Majorana). This is the content of Prop.~\ref{prop:nomass2}.
+
+%======================================================================
+\section{Discussion}\label{sec:discussion}
+%======================================================================
+
+\paragraph{What has been shown.} The arithmetic square root of the eikonal equation exists, and
+it is a matrix factorization of the dispersion form. Scalar roots exist only in the massless $1+1$ case.
+Everywhere else the root forces a multicomponent field, of minimal size two (Weyl) without mass and four (Dirac)
+with mass in $3+1$ dimensions. The gradient of every eikonal solution is the square of a spinor whose
+current runs along the light ray. The linear first-order systems proposed in
+Refs.~\cite{NotesI,NotesII} are precisely the massless Dirac equation and its Weyl components,
+and their geometric-optics limit gives back the eikonal and an intensity transport law.
+
+\paragraph{What has not been shown.} The step from the eikonal (route (a)) to a linear
+differential equation for a multicomponent field (route (b)) is a choice, not a deduction
+(Prop.~\ref{prop:scalar}). Once made, the eikonal does not determine the spin
+(Sec.~\ref{sec:compare}). No quantum-mechanical input is used. Correspondingly, nothing
+quantum-mechanical (probability interpretation, spin-statistics, second quantization) is
+derived. In this sense the claim of Ref.~\cite{NotesII} that ``no elements of quantum
+mechanics are involved'' is correct, but it applies to the classical field equation only.
+
+\paragraph{Relation to prior work.} The ingredients are classical. They are Dirac's
+linearisation \cite{Dirac1928}, Cartan's spinors as square roots of null vectors \cite{Cartan},
+Penrose's two-spinor calculus and the spinor-helicity formalism \cite{PenroseRindler,ElvangHuang},
+the WKB analysis of the Dirac equation by Rubinow and Keller \cite{RubinowKeller1963}, Eisenbud's matrix factorizations and
+their Clifford-module classification \cite{Eisenbud1980,BEH1987,Knorrer1987}, and the
+equivalence between the relativistic Hamilton--Jacobi equation and a class of Dirac--Hestenes spinor
+fields \cite{RodriguesWainer2017}. The contribution of the present paper is
+to organise these under the single question ``what is the square root of the eikonal?''. It also
+answers that question by rank (Thm.~\ref{thm:rank}, Table~\ref{tab:minsize}, Prop.~\ref{prop:nomass2}),
+and identifies explicitly the equations obtained along this route.
+
+\paragraph{On the logical framing.} References~\cite{NotesI,NotesIII} frame the two roots of
+$x^2=4$ as a ``split identity'' of $x$. Standard mathematics requires no such step. The solution
+\emph{set} $\{2,-2\}$ contains both values without either being equal to the other, and $x^2-4$
+and $(x-2)(x+2)$ are the same polynomial. The analogue here is that the components of the
+multicomponent field carry the different branches simultaneously, and nothing violates the law of
+identity. The ``either--or'' is real only for a \emph{single scalar} solution on a connected
+domain (Prop.~\ref{prop:exclusive}).
+
+%======================================================================
+\appendix
+\section{Corrections to Refs.~\cite{NotesI,NotesII}}\label{app:errata}
+%======================================================================
+
+Equation numbers refer to the original notes.
+
+\paragraph{Ref.~\cite{NotesI} (``Problem of identity \dots'').}
+\begin{enumerate}
+\item p.~2, ABOX item 3: ``$x=2$ AND $x=-2\to x^2=x\cdot x=(2)(-2)$'' substitutes different values
+into two occurrences of one variable. This is not a valid inference. $x^2-4\equiv(x-2)(x+2)$ identically, so
+$A\equiv B$.
+\item Truth tables (pp.~3, 5): $B_+$ and $B_-$ are treated as independent propositional variables.
+For one number $x$ they are not: $B_+\wedge B_-$ is unsatisfiable for $x^2=4$. For the PDE it is
+satisfiable only by constant $S$, and then $A$ is \emph{true}, so row 4 ($A=F$) is wrong. Eq.~(14) should read
+$A\equiv B$.
+\item Eq.~(55), row 4: ``$1/\partial t$'' should be $\frac1c\partial_t$.
+\item Sec.~3: with $A=\begin{psmallmatrix}0&\sigma_1\\-\sigma_1&0\end{psmallmatrix}$ (and likewise $B,C$),
+$A^2=B^2=C^2=-\one$, not $+\one$ as stated. With the factor $i/c$ on $D$, the square is
+$-(|\nabla S|^2+c^{-2}(\partial_tS)^2)$, which is not the eikonal. Fix: drop the $i$ and use
+$A\partial_x+B\partial_y+C\partial_z+c^{-1}D\partial_t$, which squares to
+$c^{-2}(\partial_tS)^2-|\nabla S|^2$. These are then the standard $\gamma^k,\gamma^0$. Alternatively keep the
+$i$ and use the Hermitian $\alpha_k$ of Ref.~\cite{NotesII}.
+\item Eq.~(59): the squares should be outside the bracket,
+$[A\partial_xS+\dots]^2$, not $[A(\partial_xS)^2+\dots]^2$. The label of (61) overlaps the
+equation. Eq.~(63) ($S_+^\dagger$) duplicates (62).
+\item Eq.~(65): a $4$-component equation gives \emph{two} $2$-spinor equations, the upper and lower
+blocks. Adding them into one equation loses information.
+\end{enumerate}
+
+\paragraph{Ref.~\cite{NotesII} (``On the square root of eikonal equation'').}
+\begin{enumerate}
+\item Eq.~(1), the wave equation, is called ``the first eikonal equation''. In standard
+usage the eikonal is \eqref{eq:eik} only, and it follows from the wave equation in the WKB limit.
+\item Eq.~(33): $\det M=(|\nabla S|^2-c^{-2}(\partial_tS)^2)^2$. The determinant is the
+\emph{square} of the quadratic form, not its first power. The zero set is unchanged.
+\item Eq.~(31) with scalar $S$ forces $\partial_\mu S=0$ (Prop.~\ref{prop:scalar}). The introduction
+of components in Eq.~(35) should be stated as a postulate.
+\item Sec.~2: the eikonal is described as a ``pressure field''. This mixes acoustics with optics; $S$ is the phase (optical path).
+\item Sec.~4: ``a single null geodesic is actually a Poynting vector'' and the definition of a
+probe as ``rods and cones of the eye'' should be replaced by Prop.~\ref{prop:GO}.
+\item The components (39)--(42) are \emph{correct} (verified).
+\end{enumerate}
+
+\section{Verification}\label{app:checks}
+Every algebraic statement above is checked by the script \texttt{checks/verify.py} (SymPy;
+68 checks, all passing). The checks cover the claims about Refs.~\cite{NotesI,NotesII,NotesIII},
+including the listed errors; Thm.~\ref{thm:rank}; the factorizations of
+Table~\ref{tab:minsize}; Props.~\ref{prop:superpos}, \ref{prop:nomass2},
+\ref{prop:spinorsq} and~\ref{prop:GO}; Thm.~\ref{thm:ident}, including the unitary $U$ and the
+Weyl decoupling; the massive equation and its Klein--Gordon square; and the Maxwell row of
+Table~\ref{tab:compare}. Trigonometric identities in Props.~\ref{prop:spinorsq}
+and~\ref{prop:GO} are checked numerically at random points.
+
+\begin{thebibliography}{99}
+\bibitem{NotesI} A.~Majhi and R.~Radhakrishnan, \emph{Problem of identity and the ``complete
+primitive'' of a second degree partial differential equation}, unpublished notes.
+\bibitem{NotesII} R.~Radhakrishnan (supervisor A.~Majhi), \emph{On the square root of eikonal
+equation}, unpublished report.
+\bibitem{NotesIII} Handwritten notes, \emph{Solving the 2nd eikonal equation (2nd degree) by the
+method of separation of variables}, pp.~9--10.
+\bibitem{Dirac1928} P.~A.~M.~Dirac, The quantum theory of the electron, Proc.\ R.\ Soc.\ Lond.\ A
+\textbf{117}, 610 (1928).
+\bibitem{Weyl1929} H.~Weyl, Elektron und Gravitation.\ I, Z.\ Phys.\ \textbf{56}, 330 (1929).
+\bibitem{Cartan} \'E.~Cartan, \emph{The Theory of Spinors} (Hermann, Paris, 1966; Dover, 1981).
+\bibitem{PenroseRindler} R.~Penrose and W.~Rindler, \emph{Spinors and Space-Time}, Vol.~1
+(Cambridge University Press, 1984).
+\bibitem{ElvangHuang} H.~Elvang and Y.-t.~Huang, \emph{Scattering Amplitudes in Gauge Theory and
+Gravity} (Cambridge University Press, 2015).
+\bibitem{RubinowKeller1963} S.~I.~Rubinow and J.~B.~Keller, Asymptotic solution of the Dirac
+equation, Phys.\ Rev.\ \textbf{131}, 2789 (1963).
+\bibitem{RodriguesWainer2017} W.~A.~Rodrigues Jr.\ and S.~A.~Wainer, The relativistic
+Hamilton--Jacobi equation for a massive, charged and spinning particle, its equivalent Dirac
+equation and the de Broglie--Bohm theory, Adv.\ Appl.\ Clifford Algebras \textbf{27}, 1779 (2017),
+arXiv:1610.03310.
+\bibitem{Eisenbud1980} D.~Eisenbud, Homological algebra on a complete intersection, with an
+application to group representations, Trans.\ Amer.\ Math.\ Soc.\ \textbf{260}, 35 (1980).
+\bibitem{BEH1987} R.-O.~Buchweitz, D.~Eisenbud and J.~Herzog, Cohen--Macaulay modules on quadrics,
+in \emph{Singularities, Representation of Algebras, and Vector Bundles}, Lecture Notes in Math.\
+\textbf{1273} (Springer, 1987), p.~58.
+\bibitem{Knorrer1987} H.~Kn\"orrer, Cohen--Macaulay modules on hypersurface singularities I,
+Invent.\ Math.\ \textbf{88}, 153 (1987).
+\bibitem{Pauli1936} W.~Pauli, Contributions math\'ematiques \`a la th\'eorie des matrices de
+Dirac, Ann.\ Inst.\ Henri Poincar\'e \textbf{6}, 109 (1936).
+\bibitem{Sakurai} J.~J.~Sakurai, \emph{Advanced Quantum Mechanics} (Addison-Wesley, 1967).
+\bibitem{CourantHilbert} R.~Courant and D.~Hilbert, \emph{Methods of Mathematical Physics},
+Vol.~II (Interscience, 1962).
+\bibitem{BornWolf} M.~Born and E.~Wolf, \emph{Principles of Optics}, 7th ed.\ (Cambridge
+University Press, 1999).
+\bibitem{BialynickiBirula1996} I.~Bia{\l}ynicki-Birula, Photon wave function, Prog.\ Opt.\
+\textbf{36}, 245 (1996).
+\bibitem{Majorana1937} E.~Majorana, Teoria simmetrica dell'elettrone e del positrone, Nuovo
+Cimento \textbf{14}, 171 (1937).
+\end{thebibliography}
+
+\end{document}

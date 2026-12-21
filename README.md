@@ -43,3 +43,12 @@ constraint that prevents over-subtracting it.
   every soft limit, and the full algebraic assembly.
 
 Sources in `trijet/pdf/`; index in [`trijet/README.md`](trijet/README.md).
+
+## `eikonal_sqrt/` — square root of the eikonal equation (Weyl/Dirac)
+
+Review and completion of the notes on taking the arithmetic square root of the second-degree
+eikonal equation. **[`eikonal_sqrt/REVIEW.md`](eikonal_sqrt/REVIEW.md)** gives the assessment (errors, novelty,
+venues). **[`eikonal_sqrt/paper/sqrt_eikonal.pdf`](eikonal_sqrt/paper/sqrt_eikonal.pdf)** (12 pp.) is the draft
+manuscript: matrix factorizations, the Weyl and Dirac equations as minimal roots, the spinor square of a null
+gradient, geometric optics, the massive case, and a comparison with KG/Weyl/Dirac/Majorana/Maxwell.
+`eikonal_sqrt/checks/verify.py` runs 68 SymPy checks (needs `sympy`).
