@@ -19,7 +19,7 @@ Every equation-level claim below is checked in [`checks/verify.py`](checks/verif
 | Is the core idea mathematically sound? | **Yes, once it is stated correctly.** The "arithmetic" square root of the eikonal is a *matrix factorization* of the dispersion form, and its minimal forms are exactly the Weyl (2×2) and Dirac (4×4) structures. |
 | Is the claim *new*? | **No, not as "deriving the Dirac/Weyl equation".** The ingredients are classical: Dirac 1928, Cartan's spinors as square roots of null vectors, Penrose two-spinors and spinor-helicity, Rubinow & Keller 1963 (WKB of Dirac), Eisenbud's matrix factorizations, and Rodrigues & Wainer 2017 (HJ ⇔ Dirac–Hestenes). None of these are cited in [I]/[II]. |
 | Can the documents as written be published? | **No.** [I]'s logical framework contains errors a referee will catch on page 2, and [I]/[II] contain algebra errors (§3 below). [II]'s Section 4 (energy flow) is not connected to the mathematics. |
-| Can you get a paper out of it? | **Yes: a careful expository/foundational paper**, framed as "what *is* the square root of the eikonal?", with rank and minimality results and the explicit identification of your equations. I have written that paper: [`paper/sqrt_eikonal.pdf`](paper/sqrt_eikonal.pdf). |
+| Can you get a paper out of it? | **Yes: a careful expository/foundational paper**, framed as "what *is* the square root of the eikonal?", with rank and minimality results and the explicit identification of your equations. I have written that paper: [`paper/manuscript.pdf`](paper/manuscript.pdf); see [`SUBMISSION.md`](SUBMISSION.md). |
 | Is it a "strong" problem? | **Moderately.** It is a clean, well-posed question with a satisfying answer. The answer is not a new law of physics; it organises known mathematics around a sharp question. That is the right expectation to set. |
 
 ---
@@ -95,7 +95,7 @@ The paper in `paper/` is written as a pedagogical/foundational article. Realisti
 4. **Indian Journal of Physics** or **Pramana**: possible, but they expect a research angle. You would need to lean on the matrix-factorization classification and cite Rodrigues–Wainer prominently.
 5. *Foundations of Physics*: **not recommended** for this material. It would need a genuinely new foundational claim, and the "split-identity" logic in its current form would be rejected.
 
-**Not recommended:** submitting [I]'s logical framework (split identity, truth tables, intuitionistic jump) to a logic or philosophy journal in its current form. If you want to keep that thread, recast it as a short motivating remark (as the paper's §10 does) or, separately, as a careful study of solution *sets* versus variables. That would need a logician co-author.
+**Not recommended:** submitting [I]'s logical framework (split identity, truth tables, intuitionistic jump) to a logic or philosophy journal in its current form. If you want to keep that thread, recast it as a short motivating remark (the manuscript keeps one sentence of it, at the end of its Sect. 4) or, separately, as a careful study of solution *sets* versus variables. That would need a logician co-author.
 
 **Before submitting:**
 - Fill in the author block. I left it as a placeholder; authorship is your call, and [I] lists A. Majhi and R. Radhakrishnan.
@@ -118,7 +118,7 @@ The paper in `paper/` is written as a pedagogical/foundational article. Realisti
 
 ## 7. Curved-spacetime extension (added later) and the journal question
 
-**What was done** (paper §9, 29 machine checks on Schwarzschild and FRW):
+**What was done** (manuscript Sect. 9, 29 machine checks on Schwarzschild and FRW):
 
 1. **The algebraic root needs a tetrad.** The root of g^{μν}(∂S − eA)(∂S − eA) = m² requires γ^μ(x) = e_a^μ γ^a. The spinor in its kernel is defined only up to local Lorentz transformations, so a spin structure enters from the eikonal alone.
 2. **Compatibility fixes the connection up to c_μ·1.** ∇γ = 0 fixes Γ_μ = Γ_μ^{Fock–Ivanenko} + c_μ·1. At a Schwarzschild point the solution space has dimension exactly 4.

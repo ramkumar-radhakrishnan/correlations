@@ -48,7 +48,7 @@ Sources in `trijet/pdf/`; index in [`trijet/README.md`](trijet/README.md).
 
 Review and completion of the notes on taking the arithmetic square root of the second-degree
 eikonal equation. **[`eikonal_sqrt/REVIEW.md`](eikonal_sqrt/REVIEW.md)** gives the assessment (errors, novelty,
-venues). **[`eikonal_sqrt/paper/sqrt_eikonal.pdf`](eikonal_sqrt/paper/sqrt_eikonal.pdf)** (14 pp.) is the draft
-manuscript: matrix factorizations, the Weyl and Dirac equations as minimal roots, the spinor square of a null
+venues). **[`eikonal_sqrt/paper/manuscript.pdf`](eikonal_sqrt/paper/manuscript.pdf)** (10 pp.) is the submission-ready
+manuscript, with a checklist in [`eikonal_sqrt/SUBMISSION.md`](eikonal_sqrt/SUBMISSION.md): matrix factorizations, the Weyl and Dirac equations as minimal roots, the spinor square of a null
 gradient, geometric optics, the massive case, curved spacetime with minimal coupling, and a comparison with KG/Weyl/Dirac/Majorana/Maxwell.
 `eikonal_sqrt/checks/verify.py` (68) and `curved.py` (29) run SymPy checks.
