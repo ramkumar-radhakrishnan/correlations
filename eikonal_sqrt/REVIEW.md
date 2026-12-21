@@ -6,8 +6,9 @@ This is a referee-style review of the three documents:
 - **[II]** *On the square root of eikonal equation* (15 pp.)
 - **[III]** handwritten pp. 9–10, *Solving the 2nd eikonal equation by separation of variables*
 
-Every equation-level claim below is checked in [`checks/verify.py`](checks/verify.py); 68/68 checks pass, with output in
-[`checks/RESULTS.txt`](checks/RESULTS.txt).
+Every equation-level claim below is checked in [`checks/verify.py`](checks/verify.py) (68/68 pass, output in
+[`checks/RESULTS.txt`](checks/RESULTS.txt)) and, for the curved-spacetime extension, in
+[`checks/curved.py`](checks/curved.py) (29/29 pass, output in [`checks/RESULTS_curved.txt`](checks/RESULTS_curved.txt)).
 
 ---
 
@@ -112,3 +113,31 @@ The paper in `paper/` is written as a pedagogical/foundational article. Realisti
 - W. A. Rodrigues Jr. & S. A. Wainer, Adv. Appl. Clifford Algebras 27, 1779 (2017), arXiv:1610.03310: relativistic Hamilton–Jacobi ⇔ Dirac–Hestenes. **This is the closest existing work to your programme.**
 - D. Eisenbud, Trans. AMS 260, 35 (1980); Buchweitz–Eisenbud–Herzog (1987); Knörrer, Invent. Math. 88, 153 (1987): matrix factorizations and Clifford modules.
 - W. Pauli (1936): fundamental theorem on Dirac matrices.
+
+---
+
+## 7. Curved-spacetime extension (added later) and the journal question
+
+**What was done** (paper §9, 29 machine checks on Schwarzschild and FRW):
+
+1. **The algebraic root needs a tetrad.** The root of g^{μν}(∂S − eA)(∂S − eA) = m² requires γ^μ(x) = e_a^μ γ^a. The spinor in its kernel is defined only up to local Lorentz transformations, so a spin structure enters from the eikonal alone.
+2. **Compatibility fixes the connection up to c_μ·1.** ∇γ = 0 fixes Γ_μ = Γ_μ^{Fock–Ivanenko} + c_μ·1. At a Schwarzschild point the solution space has dimension exactly 4.
+3. **Current conservation fixes the rest.** Conservation of ψ̄γ^μψ forces Re c_μ = 0, i.e. a U(1) gauge potential rather than Weyl's 1918 scale gauge. It also restricts the zero-order couplings to 16 real fields (S, P, V, A, T).
+4. **The eikonal as a selection rule.** Require that the leading-order characteristic determinant be the square of a single quadratic, i.e. one spin-independent Hamilton–Jacobi equation. This allows only **minimal coupling** plus a scalar/pseudoscalar mass, m_eff² = (m+S)² + P². **Axial couplings split the cone for every b ≠ 0** (with proof); tensor couplings split it in every case tested. Such couplings can enter only at the next order.
+5. **Transport.** The Gordon identity gives the covariant transport law ∇_μ(ρπ^μ) = 0. The rays are geodesics, or Lorentz-force curves when charged.
+6. **FRW exact check.** ψ = a^{−3/2} u e^{ik(z−η)} solves the curved Dirac equation. It fails without the spin connection, and it fails with amplitude a^{−1}.
+
+**Honest novelty assessment.** Items 1–3 and 5 are classical:
+- Weyl 1929 and Fock–Ivanenko 1929 for the spin connection and its U(1) freedom.
+- Audretsch, J. Phys. A 14, 411 (1981) for Dirac geometric optics in gravity.
+- Oancea & Kumar, PRD 107 (2023), arXiv:2212.04414, which goes to next-to-leading order with electromagnetic fields, massive and massless (the gravitational spin Hall effect).
+- The axial birefringence formula is the Standard-Model Extension b_μ dispersion relation (Kostelecký & Lehnert, PRD 63, 065008, 2001).
+
+The only part I could not find stated in this form is item 4: the eikonal's "single quadratic" property used as a **selection rule for leading-order couplings**. It is a modest, clean observation, not a new physical prediction.
+
+**Effect on venues.**
+- **EPJC:** still not realistic. There is no new particle-physics or gravitational result.
+- **IJTP:** the extension helps. The paper now connects matrix factorizations, Hamilton–Jacobi theory, spin connections and SME birefringence, which matches IJTP's "connections between hitherto independent approaches". But a referee will still see mostly known material. I'd rate it a borderline submission, not a likely acceptance.
+- **Advances in Applied Clifford Algebras**, **EPJ Plus** and **J. Phys. A** remain the better-matched mainstream options. AACA is where the closest prior work (Rodrigues–Wainer) appeared.
+
+**What could make it a genuine research paper:** push item 4 to next order. At next-to-leading order, compute how subleading S, P, A, T couplings modify the spin-Hall ray corrections of Oancea & Kumar. For example, axial torsion or a Pauli moment would produce a *spin-dependent deviation of rays from geodesics*. That is a concrete, checkable, potentially new result. It is a substantial calculation, and I have not done it.

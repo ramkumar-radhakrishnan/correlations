@@ -20,7 +20,7 @@
 \renewcommand{\Re}{\operatorname{Re}}
 
 \title{Square roots of the eikonal equation:\\
-matrix factorizations, Weyl and Dirac spinors, and geometric optics}
+matrix factorizations, Weyl and Dirac spinors, geometric optics,\\ and minimal coupling in curved spacetime}
 \author{[Author names and affiliations --- to be filled in by the authors]}
 \date{Draft, \today}
 
@@ -50,7 +50,11 @@ programme with the standard massless Dirac equation (explicit unitary map) and i
 components (explicit change of variables), correct several errors in those notes, and compare
 the outcome with the Klein--Gordon, Weyl, Dirac, Majorana and Maxwell equations. The eikonal
 alone does not fix the spin (Maxwell's equations share its characteristics); spin $\tfrac12$
-is singled out by minimality of the factorization. All algebraic statements are machine-checked.
+is singled out by minimality of the factorization. In curved spacetime with an external field,
+the root requires a tetrad. The connection is fixed up to a U(1) potential, and current
+conservation leaves 16 real couplings. Requiring a single, spin-independent eikonal at leading
+order selects minimal coupling and a scalar/pseudoscalar mass, and excludes axial and tensor
+couplings. All algebraic statements are machine-checked.
 \end{abstract}
 
 \tableofcontents
@@ -117,6 +121,11 @@ Clifford root (Lemma~\ref{lem:mf-cliff}).
 \item The geometric-optics limit of the linear equations gives back the eikonal at leading
 order and a conserved current flowing along the null rays at next order, with
 $|A|^2\propto r^{-2}$ for spherical waves (Prop.~\ref{prop:GO}).
+\item In curved spacetime with an external field (Sec.~\ref{sec:curved}), the algebraic root needs a tetrad,
+hence a spin structure. Compatibility fixes the connection up to $c_\mu\one$, and current
+conservation makes $c_\mu$ a U(1) potential while restricting zero-order couplings to 16 real
+fields. Requiring a single spin-independent eikonal at leading order allows only minimal coupling
+and a scalar/pseudoscalar mass (Prop.~\ref{prop:select}).
 \item In the massive case, the same construction in the notation of Ref.~\cite{NotesII} gives the Dirac
 equation, which squares to Klein--Gordon (Sec.~\ref{sec:massive}).
 \end{enumerate}
@@ -542,6 +551,130 @@ $E^2=p^2c^2+m^2c^4$. In $1+1$ dimensions with mass, two components suffice
 (Table~\ref{tab:minsize}). This is the well-known two-component $1+1$ Dirac equation.
 
 %======================================================================
+\section{Curved spacetime and external fields}\label{sec:curved}
+%======================================================================
+
+We now take the square root of the Hamilton--Jacobi equation of a charged particle in a curved
+spacetime with metric $g_{\mu\nu}(x)$ and an external potential $A_\mu(x)$. In this section $c=1$:
+\begin{equation}\label{eq:HJcurved}
+g^{\mu\nu}(x)\,\pi_\mu\pi_\nu=m^2,\qquad \pi_\mu=\partial_\mu S-eA_\mu .
+\end{equation}
+The question is how much of the curved-spacetime Dirac operator the square root determines. We
+answer it in four steps. Steps (i) and (ii) recover the classic results of Weyl and of Fock and Ivanenko
+\cite{Weyl1929,FockIvanenko1929}. Step (iv) recovers the geometric-optics results of
+Refs.~\cite{Audretsch1981,RubinowKeller1963,OanceaKumar2023}. Step (iii) uses the
+eikonal as a selection criterion.
+
+\paragraph{(i) The algebraic root needs a tetrad.} The form \eqref{eq:HJcurved} now depends on $x$.
+Pick a tetrad $e_a{}^\mu$ with $g^{\mu\nu}=\eta^{ab}e_a{}^\mu e_b{}^\nu$ and set
+$\gamma^\mu(x)=e_a{}^\mu\gamma^a$, with constant flat $\gamma^a$. Then
+\begin{equation}
+\{\gamma^\mu,\gamma^\nu\}=2g^{\mu\nu},\qquad (\gamma^\mu\pi_\mu)^2=g^{\mu\nu}\pi_\mu\pi_\nu\,\one,\qquad
+\det(\gamma^\mu\pi_\mu+m)=(g^{\mu\nu}\pi_\mu\pi_\nu-m^2)^2 .
+\end{equation}
+So $(\gamma^\mu\pi_\mu+m)u=0$ has a non-zero solution if and only if $S$ solves \eqref{eq:HJcurved}. The tetrad
+is defined only up to a local Lorentz transformation $\Lambda(x)$, under which $u\to
+\Lambda_{1/2}(x)u$. The algebraic root of a curved eikonal is therefore a section of a spinor
+bundle. This is the point at which a spin structure enters, and it comes from the eikonal alone.
+
+\paragraph{(ii) The connection is fixed up to a phase.} Route (b) now reads
+\begin{equation}\label{eq:Dcurved}
+\big[i\gamma^\mu(x)(\partial_\mu+\Gamma_\mu)-m+Y(x)\big]\psi=0 .
+\end{equation}
+Here $\Gamma_\mu$ is a matrix connection and $Y$ is a zero-order matrix field. Local Lorentz covariance
+requires $\Gamma_\mu$ to transform as a connection. Compatibility with the root,
+$\nabla_\mu\gamma^\nu\equiv\partial_\mu\gamma^\nu+\Gamma^\nu_{\mu\lambda}\gamma^\lambda+[\Gamma_\mu,\gamma^\nu]=0$,
+is solved by the Fock--Ivanenko connection
+$\Gamma^{\rm FI}_\mu=\tfrac18\omega_\mu{}^{ab}[\gamma_a,\gamma_b]$, and its solution space is exactly
+\begin{equation}
+\Gamma_\mu=\Gamma^{\rm FI}_\mu+c_\mu(x)\,\one ,\qquad c_\mu\in\mathbb C .
+\end{equation}
+We verified this explicitly: at a point of the Schwarzschild exterior, the $256$ linear equations for the $64$ entries
+of $\Gamma_\mu$ have a solution space of complex dimension exactly $4$. The residual $c_\mu\one$ is
+Weyl's 1929 observation \cite{Weyl1929}. The next step fixes its real part.
+
+\paragraph{(ii$'$) Current conservation.} Let $\bar M=\gamma^0M^\dagger\gamma^0$ and $j^\mu=\bar\psi\gamma^\mu\psi$.
+The Fock--Ivanenko connection satisfies $\bar\Gamma^{\rm FI}_\mu=-\Gamma^{\rm FI}_\mu$ and
+$\gamma^\mu\Gamma^{\rm FI}_\mu+\bar\Gamma^{\rm FI}_\mu\gamma^\mu=|g|^{-1/2}\partial_\mu(|g|^{1/2}\gamma^\mu)$.
+For solutions of \eqref{eq:Dcurved} this gives
+\begin{equation}
+\nabla_\mu j^\mu=2\,\Re(c_\mu)\,j^\mu+i\,\bar\psi\,(Y-\bar Y)\,\psi .
+\end{equation}
+Hence $j^\mu$ is conserved for all solutions if and only if (a) $\Re c_\mu=0$, so that
+$c_\mu=-ieA_\mu$ is a U(1) gauge potential and not Weyl's 1918 scale gauge, and (b) $Y=\bar Y$.
+The bar-self-adjoint matrices form a real 16-dimensional space spanned by
+$\one,\ i\gamma_5,\ \gamma^a,\ \gamma^a\gamma_5,\ \sigma^{ab}$. So
+\begin{equation}\label{eq:SPVAT}
+Y=S+iP\gamma_5+V_a\gamma^a+A_a\gamma^a\gamma_5+T_{ab}\sigma^{ab}
+\end{equation}
+with 16 real fields: scalar, pseudoscalar, vector, axial vector and tensor. A $V$-term
+is equivalent to a shift of the U(1) potential, $eA_\mu\to eA_\mu - V_\mu$.
+
+\paragraph{(iii) The eikonal selects minimal coupling.} In the WKB scaling $\psi=a\,e^{iS/\varepsilon}$,
+the mass, the charge and the couplings $Y$ are of order $\varepsilon^{-1}$ (as $m/\hbar$ and $e/\hbar$ are). The
+leading-order solvability condition is $\det(\gamma\cdot\pi+m+Y)=0$. We ask when this
+is, like the free case, the \emph{square of a single quadratic}. That is the condition for one
+spin-independent characteristic cone, i.e. one classical Hamilton--Jacobi equation for the rays.
+
+\begin{proposition}\label{prop:select}
+With $p=\pi$ at a point (flat tangent indices):
+\begin{align*}
+Y=S:&\quad \det=\big(p^2-(m+S)^2\big)^2,\\
+Y=iP\gamma_5:&\quad \det=\big(p^2-m^2-P^2\big)^2,\\
+Y=V\!\cdot\!\gamma:&\quad \det=\big((p+V)^2-m^2\big)^2,\\
+Y=b\!\cdot\!\gamma\gamma_5:&\quad \det=(p^2-m^2-b^2)^2-4\big[(b\!\cdot\!p)^2-b^2p^2\big].
+\end{align*}
+The axial determinant is a perfect square if and only if $b=0$. For tensor backgrounds
+$T_{ab}\sigma^{ab}$ (electric-type, magnetic-type and random), the determinant is not a perfect square.
+\end{proposition}
+\begin{proof}
+The four determinants were computed symbolically. Suppose the axial determinant equals $Q^2$. It is even in $p$, with
+leading term $(p^2)^2$, so $Q=p^2+\kappa$ for a constant $\kappa$. Comparing quadratic terms then
+requires $4(b\cdot p)^2\propto p^2$ as quadratic forms. The left side has rank $1$ and the right side
+rank $4$, so $b=0$. The tensor cases were checked by exact factorization.
+\end{proof}
+
+\begin{corollary}
+Suppose the square-rooted operator \eqref{eq:Dcurved} is required to reproduce, at leading order, a
+single classical Hamilton--Jacobi equation, so that its rays do not split by spin. Then at leading order
+the only allowed couplings are the minimal one ($\pi=\partial S-eA$) and a scalar/pseudoscalar
+modification of the mass, $m_{\rm eff}^2=(m+S)^2+P^2$, comparable to the ``variable mass'' of
+Ref.~\cite{RodriguesWainer2017}. Axial and tensor couplings at leading order give
+birefringent, spin-split characteristic cones. The axial dispersion relation above is the one known for the
+$b_\mu$ coefficient of the Standard-Model Extension \cite{KosteleckyLehnert2001}. Such couplings
+are compatible with a single eikonal only at order $\varepsilon^0$, where they affect spin and phase
+transport but not the rays. Examples are a Pauli anomalous moment $\propto F_{ab}\sigma^{ab}$
+\cite{RubinowKeller1963} and the axial part of a torsion field.
+\end{corollary}
+
+\paragraph{(iv) Transport.} For $(\gamma\cdot\pi+m)a=0$ the Gordon identity gives
+$\bar a\gamma^\mu a=-(\pi^\mu/m)\,\bar aa$ for every spin state in the kernel. The order-$\varepsilon^0$
+equation projected on $\bar a_0$ then gives the covariant transport law
+\begin{equation}
+\nabla_\mu\big(\rho\,\pi^\mu\big)=0,\qquad \rho=-\bar a_0a_0/m .
+\end{equation}
+Subleading bar-self-adjoint couplings do not spoil it, because $\bar a_0Ya_0$ is real. The rays are the
+integral curves of $\pi^\mu$: geodesics for $e=0$, Lorentz-force curves otherwise. The spin transport at the same order
+(parallel transport, or the Bargmann--Michel--Telegdi equation in a field) and the
+spin-Hall corrections at the next order are worked out in
+Refs.~\cite{Audretsch1981,RubinowKeller1963,OanceaKumar2023}.
+
+\paragraph{Exact check: FRW.} For $ds^2=a(\eta)^2(d\eta^2-d\mathbf x^2)$ with the diagonal tetrad, we
+verified the following symbolically:
+\begin{itemize}
+\item $\nabla\gamma=0$;
+\item the massless field $\psi=a^{-3/2}\,u\,e^{ik(z-\eta)}$ solves \eqref{eq:Dcurved}, but fails without the
+spin connection or with amplitude $a^{-1}$;
+\item its current is null and covariantly conserved;
+\item $S=kz-\int\!\sqrt{k^2+m^2a^2}\,d\eta$ solves the massive equation \eqref{eq:HJcurved}.
+\end{itemize}
+
+\paragraph{Assessment.} Steps (i), (ii) and (iv) are classical, and Section~\ref{sec:discussion} cites
+them as such. What the eikonal viewpoint adds is the organisation of the argument, and step (iii). There,
+the ``single quadratic'' property that made the square root possible in the first place becomes a
+selection rule for the couplings that may appear at leading order.
+
+%======================================================================
 \section{Comparison with the relativistic wave equations}\label{sec:compare}
 %======================================================================
 
@@ -612,7 +745,11 @@ Penrose's two-spinor calculus and the spinor-helicity formalism \cite{PenroseRin
 the WKB analysis of the Dirac equation by Rubinow and Keller \cite{RubinowKeller1963}, Eisenbud's matrix factorizations and
 their Clifford-module classification \cite{Eisenbud1980,BEH1987,Knorrer1987}, and the
 equivalence between the relativistic Hamilton--Jacobi equation and a class of Dirac--Hestenes spinor
-fields \cite{RodriguesWainer2017}. The contribution of the present paper is
+fields \cite{RodriguesWainer2017}. In curved spacetime, the spin connection and its U(1) freedom go back
+to Weyl and to Fock and Ivanenko \cite{Weyl1929,FockIvanenko1929}. The WKB analysis of the Dirac field in
+gravitational fields is due to Audretsch \cite{Audretsch1981}, and was extended to next-to-leading
+order with external fields by Oancea and Kumar \cite{OanceaKumar2023}. Birefringent dispersion relations of
+axial backgrounds are known from the Standard-Model Extension \cite{KosteleckyLehnert2001}. The contribution of the present paper is
 to organise these under the single question ``what is the square root of the eikonal?''. It also
 answers that question by rank (Thm.~\ref{thm:rank}, Table~\ref{tab:minsize}, Prop.~\ref{prop:nomass2}),
 and identifies explicitly the equations obtained along this route.
@@ -671,7 +808,9 @@ probe as ``rods and cones of the eye'' should be replaced by Prop.~\ref{prop:GO}
 
 \section{Verification}\label{app:checks}
 Every algebraic statement above is checked by the script \texttt{checks/verify.py} (SymPy;
-68 checks, all passing). The checks cover the claims about Refs.~\cite{NotesI,NotesII,NotesIII},
+68 checks) and, for Sec.~\ref{sec:curved}, by \texttt{checks/curved.py} (29 checks: Schwarzschild and FRW
+tetrads, spin connection and its uniqueness, current conservation, Prop.~\ref{prop:select}, Gordon
+identity, exact FRW solutions). All checks pass. They cover the claims about Refs.~\cite{NotesI,NotesII,NotesIII},
 including the listed errors; Thm.~\ref{thm:rank}; the factorizations of
 Table~\ref{tab:minsize}; Props.~\ref{prop:superpos}, \ref{prop:nomass2},
 \ref{prop:spinorsq} and~\ref{prop:GO}; Thm.~\ref{thm:ident}, including the unitary $U$ and the
@@ -716,6 +855,15 @@ Vol.~II (Interscience, 1962).
 University Press, 1999).
 \bibitem{BialynickiBirula1996} I.~Bia{\l}ynicki-Birula, Photon wave function, Prog.\ Opt.\
 \textbf{36}, 245 (1996).
+\bibitem{FockIvanenko1929} V.~Fock and D.~Iwanenko, G\'eom\'etrie quantique lin\'eaire et d\'eplacement
+parall\`ele, C.\ R.\ Acad.\ Sci.\ Paris \textbf{188}, 1470 (1929); V.~Fock, Geometrisierung der
+Diracschen Theorie des Elektrons, Z.\ Phys.\ \textbf{57}, 261 (1929).
+\bibitem{Audretsch1981} J.~Audretsch, Trajectories and spin motion of massive spin-1/2 particles in
+gravitational fields, J.\ Phys.\ A \textbf{14}, 411 (1981).
+\bibitem{OanceaKumar2023} M.~A.~Oancea and A.~Kumar, Semiclassical analysis of Dirac fields on curved
+spacetime, Phys.\ Rev.\ D \textbf{107} (2023), arXiv:2212.04414.
+\bibitem{KosteleckyLehnert2001} V.~A.~Kosteleck\'y and R.~Lehnert, Stability, causality, and Lorentz and
+CPT violation, Phys.\ Rev.\ D \textbf{63}, 065008 (2001).
 \bibitem{Majorana1937} E.~Majorana, Teoria simmetrica dell'elettrone e del positrone, Nuovo
 Cimento \textbf{14}, 171 (1937).
 \end{thebibliography}
