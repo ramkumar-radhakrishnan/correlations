@@ -16,26 +16,31 @@ Every Group I bracket reduces to (alpha(x') - alpha(w')) . L, with L linear in a
 (a = alpha; I.III with p+ integral has the same brackets with z -> w.)
 The three-charge (d^{abc}) brackets start at third order in alpha and drop out.
 
-## 2. What can be compared
-Born-proportional parts of the one-loop amplitude depend on the scheme
-(rapidity cut-offs vs. Regge scale tau, UV counterterm, CDR vs. DR, and how the
-rapidity logarithms were assigned to BFKL/JIMWLK). Example: the constant
-67/9 - pi^2/3 of Group I.II multiplies the Born term and has no counterpart in the
-one-loop vertex at O(eps^0).
-The part of the one-loop amplitude that is NOT proportional to the Born vector
-(in 2D: the component along eps^{ij} V_Born^j) is scheme independent and is the test.
+## 2. What can be compared (corrected)
+Group I is the interference of the Born amplitude with the one-loop amplitude.
+In the dilute limit it is int_q phi_P(q) phi_T(k-q) 2 Re[V_Born . Delta A](k,q).
+Writing Delta A = Re(R) V_Born + Im(R) eps.V_Born, the second part is orthogonal to
+V_Born and drops out. Group I therefore contains only Re R, the Born-parallel part
+(Del Duca-Schmidt say the same: "only the real part of this amplitude contributes").
+The non-Born part Im R, which would be scheme independent, cannot be tested with the
+cross section at this order.
+Re R is scheme dependent: rapidity regulator (cut-offs Lambda, vee vs. Regge scale tau),
+IR treatment (our transverse IR is cancelled against UV in scaleless integrals and
+against Groups II/III), UV counterterm. Example: 67/9 - pi^2/3 in Group I.II.
+Conclusion: Group I alone cannot be compared with the one-loop Lipatov vertex.
+A meaningful dilute check needs the whole NLO result (Groups I-III) against NLO
+k_T factorisation: one-loop Lipatov vertex + real central two-gluon production,
+with the rapidity scales of BFKL expressed through our cut-offs.
 
-## 3. Target: Del Duca, Schmidt, hep-ph/9810215, Eq. (32)/(39)
-Born (light-cone gauge): V_Born = q_a/q_a^2 - k/k^2, k = q_a - q_b.
-Ratio R = C^(1)/C^(0) = g^2 c_Gamma {...}, c_Gamma -> 1/(16 pi^2). Non-Born part = Im R:
-  Im R / (g^2/16pi^2) = Im(q_a q_b^*) * { -beta0 L0(t1/t2)/t2
-                        - (N_c/3) [ (t1+t2+2|k|^2) L2(t1/t2)/t2^3 + 1/(2 t1 t2) ] }
-  t_i = -|q_i|^2, beta0 = 11 N_c/3 (N_f = 0),
-  L0(x) = ln x/(1-x),  L2(x) = [ln x - x/2 + 1/(2x)]/(1-x)^3.
+## 3. Useful for that check: dilute amplitude as a matrix element
+To first order in the target field, A^a(k) = i int_x alpha^c(x) <g(k)| Omega^dag J^c(x) Omega |0>,
+J = rho + j_gluon (total colour charge density of the projectile). This follows from
+Omega-bar^dag Omega = 1 + i[Omega^dag, Q_alpha] Omega, Q_alpha = int alpha^c J^c.
 
-## 4. Still to do
-- Assemble the Group I one-loop amplitude at O(rho alpha) in momentum space from the
-  momentum-space coefficients of Omega (Sec. 3, e.g. R^i(q,p), B_3), including Group I.IV
-  (it is part of the one-loop amplitude; its cancellation against III.I is virtual-real).
-- Project on eps.V_Born and compare with Im R numerically for several (q_a, q_b).
-- Check that the Group I rapidity-logarithm terms have no non-Born part (reggeization).
+## 4. Target formula, Del Duca-Schmidt hep-ph/9810215 Eq. (32), N_f = 0
+Born (LC gauge): V_Born = q_a/q_a^2 - k/k^2, k = q_a - q_b, t_i = -|q_i|^2.
+R = g^2/(16 pi^2) { N_c[ (1/eps) ln(tau/|k|^2)((mu^2/-t1)^eps + (mu^2/-t2)^eps)
+      - (mu^2/|k|^2)^eps (1/eps^2 - pi^2/3) - (1/2) ln^2(t1/t2) ] - beta0/(2 eps)
+      - (beta0/2)(t1+t2+2 q_a q_b^*) L0(t1/t2)/t2
+      + (N_c/3)[ |k|^2 - (2 t1 t2 + (t1+t2+2|k|^2) q_a q_b^*) L2(t1/t2)/t2^3 - q_a q_b^*/(2 t1 t2) ] },
+L0(x) = ln x/(1-x), L2(x) = [ln x - x/2 + 1/(2x)]/(1-x)^3, Re(q_a q_b^*) = -(t1+t2+|k|^2)/2.
