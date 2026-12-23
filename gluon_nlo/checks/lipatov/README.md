@@ -4,16 +4,16 @@
 U = exp(i alpha.T), expanded to second order, <alpha^a(u) alpha^b(v)> = delta^{ab} G(u-v).
 Every Group I bracket reduces to (alpha(x') - alpha(w')) . L, with L linear in alpha:
 
-| bracket | L (amplitude side), relative to Born N_c(N_c^2-1) |
+| bracket | L (amplitude side), in units of the Born colour factor N_c(N_c^2-1) |
 |---|---|
-| Born | alpha(w) - alpha(x) |
-| I.II(2b), delta(x'-x) | (N_c/2)[(alpha(w)-alpha(x)) + (alpha(w)-alpha(y))] |
-| I.II(2b), delta(x'-y) | (N_c/2)[(alpha(w)-alpha(y)) + (alpha(w)-alpha(x))] |
-| I.III, delta(x'-x) | (N_c/2)[alpha(z) - alpha(y)] |
-| I.III, delta(y-x) | (N_c/2)[alpha(z) - alpha(x')] (x' side) |
-| I.III, delta(x'-y) | (N_c/2)[alpha(z) - alpha(y)] |
-| I.V(5a), delta(x'-y), delta(x'-y') | see `terms.py` output |
-| I.V(5b) | first bracket N_c[2 alpha(y) - alpha(x) - alpha(z)]/2, second = Born-like |
+| Born | a(w) - a(x) |
+| I.II(2b), delta(x'-x) and delta(x'-y) | (N_c/2) [2a(w) - a(x) - a(y)] |
+| I.III, delta(x'-x) and delta(x'-y) | (N_c/2) [a(y) - a(z)] |
+| I.III, delta(y-x) | (N_c/2) [a(x) - a(z)] |
+| I.V(5a), delta(x'-y) and delta(x'-y') | (N_c/2) [a(y) + a(y') - a(x) - a(z)] |
+| I.V(5b), first bracket | (N_c/2) [2a(y) - a(x) - a(z)] |
+| I.V(5b), second bracket | a(y) - a(x) (Born form) |
+(a = alpha; I.III with p+ integral has the same brackets with z -> w.)
 The three-charge (d^{abc}) brackets start at third order in alpha and drop out.
 
 ## 2. What can be compared

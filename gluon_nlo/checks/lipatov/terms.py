@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'.')
+import sys; import os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from dil import *
 B={}
 # Born: Tr{(U^dag(x')-U^dag(w'))(U(w)-U(x))}
