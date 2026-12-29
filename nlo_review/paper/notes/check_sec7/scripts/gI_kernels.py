@@ -137,3 +137,22 @@ for lam in [1e-3, 1e-5]:
 print('  (6.13) vs (6.16): g^4 Nc/(32 pi^4) * 11/3 - g^4 Nc/(16 pi^4) * 11/6 = %.1e (in units g^4 Nc)' % (11 / 3 / (32 * np.pi ** 4) - 11 / 6 / (16 * np.pi ** 4)))
 print('  (7.15) last line: (1/(8 pi^4)) (1/k^+^2) (k^+/(2 pi)) (11/6) = (11/6)/(16 pi^5 k^+): %.1e' % (1 / (8 * np.pi ** 4) / (2 * np.pi) - 1 / (16 * np.pi ** 5)))
 print('  (7.6): ratio (7.4)+c.c. : LO = 2 (g^4Nc/32pi^4)/(g^2/2pi^2) = g^2 Nc/(8 pi^2): %.1e' % (2 * (1 / (32 * np.pi ** 4)) / (1 / (2 * np.pi ** 2)) - 1 / (8 * np.pi ** 2)))
+
+print('\n=== K7: R^i of (7.8) as the finite part of the f-bracket of A^(3), Eq. (3.86) (k^+=1)')
+def bracket386(k, p, Lam, V):
+    k2 = dot(k, k); p2 = dot(p, p); kp = k - p; kp2 = dot(kp, kp)
+    A_ = (k2 * p - dot(k, p) * k) / kp2
+    B_ = ((2 * p2 - 2 * dot(k, p) + k2) * k + k2 * p) / kp2
+    C_ = (p2 * k + k2 * p) / kp2
+    full = (np.log(Lam) * A_ - 2 * k * np.log(V / Lam) - 2 * k * np.log((Lam * k2 + p2) / (V * k2 + p2))
+            + B_ * np.log(1 + (V - 1) * k2 / kp2) - C_ * np.log((V - 1) / Lam) - k * np.log(V))
+    jimwlk = -A_ - 2 * k - C_          # coefficient of log(k^+/Lambda)
+    bfkl = B_ - C_ - k                  # coefficient of log(vee/k^+)  (identically zero)
+    return full, jimwlk, bfkl
+for _ in range(4):
+    k, p = rng.normal(size=(2, 2))
+    for Lam, V in [(1e-6, 1e6), (1e-10, 1e10)]:
+        full, jw, bf = bracket386(k, p, Lam, V)
+        fin = full - jw * np.log(1 / Lam) - bf * np.log(V)
+        print('  Lam=%.0e vee=%.0e: |BFKL coeff| = %.1e   |finite - R(k,p)| = %.1e   (|R| = %.3f)'
+              % (Lam, V, np.linalg.norm(bf), np.linalg.norm(fin - R(k, p)), np.linalg.norm(R(k, p))))

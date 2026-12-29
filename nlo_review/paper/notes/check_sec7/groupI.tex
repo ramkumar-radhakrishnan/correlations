@@ -1,0 +1,367 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,longtable,xcolor,array}
+\usepackage{url}\usepackage[colorlinks=true,linkcolor=blue]{hyperref}
+\sloppy
+\allowdisplaybreaks
+\newcommand{\Kv}{\mathcal{K}}
+\newcommand{\Tr}{{\rm Tr}}
+\newcommand{\ok}{\textcolor{green!50!black}{\textbf{VERIFIED}}}
+\newcommand{\wrong}{\textcolor{red}{\textbf{WRONG}}}
+\newcommand{\pl}{\textcolor{orange!80!black}{\textbf{PLAUSIBLE}}}
+\newcommand{\open}{\textcolor{blue}{\textbf{OPEN}}}
+\newcommand{\typo}{\textcolor{red!70!black}{\textbf{TYPO}}}
+\title{Check of Section 7 of the draft \texttt{Single\_gluon\_production\_at\_NLO\_1.pdf}:\\ conventions (7.1)--(7.3) and Group I (terms II--V), Eqs.~(7.4)--(7.16)}
+\author{}
+\date{2026-12-29}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.} PDF pages 44--50 (printed pages 43--49) of
+\url{nlo_review/paper/inputs/author_draft_2026-12/Single_gluon_production_at_NLO_1.pdf}: the introduction
+of Section~7 (conventions, plus prescriptions (7.1), averages (7.2), (7.3)) and Group~I, Eqs.~(7.4)--(7.16). Equation
+numbers without further label are those printed in the draft. The draft was read from the PDF (pages rendered at
+200--400\,dpi); the text extraction was used only to locate pages.
+
+\noindent\textbf{References used.} (R1) \url{nlo_review/final_explicit/Final_terms_explicit_2_fixed.tex}, Sec.~5
+(Eqs.\ \texttt{B-I2b}, \texttt{B-I3}, \texttt{B-I4}, \texttt{B-I5}, \texttt{B-I2a}, \texttt{B-I5two}) and Sec.~7
+(\texttt{E-I.II-3}, \dots, \texttt{E-I.V-2o}); (R2) \url{nlo_review/paper/jhep_final/}: \texttt{sec7\_finite.tex},
+\texttt{sec6\_collinear.tex} and the generated rows \texttt{rows/K-*\_I\_*.tex}, \texttt{rows/S-I\_*.tex},
+\texttt{rows/H-I\_*.tex}; (R3) the draft's own Secs.~3--6 (Eqs.~(3.85), (3.86), (4.28)--(4.38), (6.13)--(6.17)).
+
+\noindent\textbf{Scripts} (all in \url{nlo_review/paper/notes/check_sec7/scripts/}, run with \texttt{python3 -I}, logs alongside):
+\texttt{gI\_colour.py} (74 colour items, random $SU(3)$ and $SU(4)$ Wilson lines: all equal, largest relative deviation
+$1.2\times10^{-14}$), \texttt{gI\_avg.py} (explicit charge operators: test of (7.2), (7.3) and of the contact rule),
+\texttt{gI\_kernels.py} (kernels and longitudinal integrals, K1--K7).
+
+\section*{Summary}
+
+\begin{enumerate}
+\item \textbf{All equations of Group~I agree with the verified result.} Every operator-level equation, (7.4), (7.7),
+(7.8), (7.10), (7.12), (7.13), (7.15), is term by term identical to (R1) Sec.~5 (prefactor, sign, factor $i$, phase
+including the recoil phases, plus prescriptions and their subtraction points, limits $[0,k^+]$, kernels, Wilson-line
+arguments, charge order, c.c.). Every colour factor of the averaged equations (7.5), (7.9), (7.11), (7.14), (7.16)
+was recomputed by direct contraction of the colour tensor of the operator-level equation (symmetrised part $C^{abc}d^{abc}$,
+contact parts $\Phi_{ij}=C^{abc}f^{abc}$ at coincident points, two-$\rho$ traces $C^{aa}$) and agrees with the printed
+expression (Table~\ref{tab:colour}). The coefficients $N_c/((N_c^2-4)(N_c^2-1))$ resp.\ $2N_c/(\dots)$ and $\frac{i}{2}$
+resp.\ $i$ of the contact terms agree with the contact rule, which was itself checked on explicit charge operators.
+\item \textbf{No error in a formula.} One typographical error: in (7.11) the closing $\rangle$ of the first
+$d^{abc}\langle\{\rho^a(x')\rho^b(x)\rho^c(y)\}_{\rm sym}\rangle$ is set at the start of the next line.
+\item \textbf{The constant $\frac{67}{9}-\frac{\pi^2}{3}$.} The draft keeps it in term II, (7.4)--(7.6), exactly as the
+verified grouping does; (7.6) is correct as an identity. The compensating ``unresolved'' part of term V is present,
+but not as a separate term: it is contained in the quadratic part of term V, (7.15)/(7.16) (main bracket with the colour
+$N_cU^{af}(y)$ and the $\frac{11}{6}$ line), which is complete and identical to the verified one. The draft does not say that
+the constant is a property of the grouping; this sentence is missing (Sec.~\ref{sec:67}).
+\item \textbf{The $\frac{11}{3}$ terms} of terms II and V cancel exactly ((6.13)$+$(6.16)$=$(6.17), $\log(1-k^+/\vee)\to0$);
+Section~7 correctly contains no $\frac{11}{3}$ term; the unintegrated subtraction term remains as the $\frac{11}{6}$ line of (7.15) with the
+correct sign (checked at the collinear point, K4).
+\item \textbf{Term IV cancels Group~III term I exactly} (identical kernels, opposite prefactors, identical colour
+tensor with the same charge order $\rho(x')\rho(y)\rho(x)$; proof and $|C_{\rm I.IV}-C_{\rm III.I}|/|C|\le2.5\times10^{-15}$).
+\item \textbf{Missing prescriptions} (the formulas are right, but as printed several terms are not integrable without them):
+(a) the vanishing energy denominators of term III are principal values (stated only in Sec.~3.2.2, not in Sec.~7);
+(b) the soft remainders of terms III and V cancel at large distance only in the pairs A--D with Group~III;
+(c) in term III the $w$ integral has to be done before the $z$ integral, and the third term needs the split
+$\ell=[\ell-\mathcal E]+\mathcal E$ for pair D;
+(d) the collinear point $z\to x$ of (7.15) is only conditionally convergent (angular average first);
+(e) the vanishing of the $f^{abc}$ part of the symmetrised three-point function, (7.3), is an assumption, not a consequence of
+global colour invariance (explicit counterexample, Sec.~\ref{sec:avg}).
+\item \textbf{Simplifications} (all exact, Sec.~\ref{sec:simpl}): the four $f\,d$ structures of each block of (7.11) are one
+trace; all colour factors in factorised $[U-U]\times[U-U]$ form; the $\xi$ integrals of (7.13) and of the second term of
+(7.10) in closed form with $\mathcal E(s)={\rm Ci}(|s|)-\gamma_E-\log|s|-i\,{\rm Si}(s)$; $\arccos(\dots)/\sqrt{\dots}=\theta_w/|(x-w)\times(z-w)|$;
+the $\frac{11}{6}$ line merged with the $N_c[U(y)-U(x)]$ part of (7.16); (7.4)--(7.5) replaced by (7.6).
+\end{enumerate}
+
+\section{Introduction of Section 7: conventions, (7.1)--(7.3)}\label{sec:avg}
+
+\paragraph{Text, p.~43--44.}
+\begin{itemize}
+\item ``We take both limits: $\Lambda\to0$ in the lower limit of the $p^+$ integrals, and $\vee\to\infty$ in the upper limit
+$\vee-k^+$ of Group II.IV and Group III.'' \pl. For Group~I the cut-off $\Lambda$ appears also in the \emph{upper} limit
+$k^+-\Lambda$ (term V, (6.15); the $\Theta(1-\Lambda/k^+-\xi)$ of $\mathbb B_3$, (3.91)); it is the origin of the
+$\big[\frac{k^+}{k^+-p^+}\big]_+$ prescription of (7.15). Suggested wording: ``$\Lambda\to0$ in the limits $\Lambda$ and $k^+-\Lambda$''.
+\item ``the cut offs appear only through terms of order $\Lambda/k^+$ and $k^+/\vee$, through $\log(1-k^+/\vee)$ \dots'' \pl.
+In Group~I there are also $\log^2(1-k^+/\vee)$ and $\log(1-k^+/\vee)\log\frac{\vee}{k^+}=O(\frac{k^+}{\vee}\log\frac{\vee}{k^+})$ in
+$\mathbb A^{(3)}$, (3.85)/(3.86); they vanish as well. For Group~I the limit $\vee\to\infty$ is trivial: after the BFKL
+logarithms are taken out the finite terms of Group~I do not depend on $\vee$ except through such terms. Numerically (K7) the
+finite part of the $f^{abc}\{\rho,\rho\}$ bracket of (3.86) approaches $R^i$ of (7.8) like $\Lambda/k^+$, $k^+/\vee$
+($|{\rm fin}-R|=2.6\times10^{-5}$ at $\Lambda/k^+=k^+/\vee=10^{-6}$, $2.6\times10^{-9}$ at $10^{-10}$), and its coefficient of $\log(\vee/k^+)$
+vanishes identically.
+\item The limit $\Lambda\to0$ is taken term by term in the draft. This is legitimate for Group~I only with the pairings of item
+M3 below: at finite $\Lambda$ each row with a recoil phase has a large-distance double logarithm $\propto\log^2(k^+/\Lambda)$,
+which cancels between Group~I and Group~III ((R2) \texttt{sec:nuance\_soft}, ``Double logarithms''). \open\ as a statement of the draft (missing).
+\item ``Only the sum with DGLAP and running coupling terms, Eq.~(7.52), is infrared finite.'' \pl\ (Groups II/III; (R2) \texttt{sec:dg\_tail}). For the
+Group-I terms the large-distance tails are cancelled by Group~III (pairs A--D), not by the DGLAP and RC terms.
+\item ``Groups I and III are written with their complex conjugate and Group II is real'', ``valence charges stand in the order
+in which they are written'', $\Kv(u)=u/u^2$, $d_\perp=2$: \ok.
+\end{itemize}
+
+\paragraph{Eq.~(7.1), plus prescriptions.} All three definitions and $[1/p^+]_+=[k^+/p^+]_+/k^+$ agree with (R1)
+Eq.~(\texttt{plus2}) and (R2) Eq.~(\texttt{plus\_xi}). \ok. Missing sentence (R1, R2): the plus prescription acts on the
+\emph{whole} $p^+$-dependent function of the term, recoil phase and energy denominators included (this is how (7.10), (7.13),
+(7.15) use it).
+
+\paragraph{Eq.~(7.2).} \ok. With $\langle\rho^a\rangle=0$ it also holds at $u=v$ (the commutator term is $\frac{i}{2}f^{abc}\delta(u-v)\langle\rho^c\rangle=0$).
+Explicit check (\texttt{gI\_avg.py}, $SU(3)$, $q\bar q q\bar q$ at four sites, both a real and a random complex colour singlet): deviation $\le3.5\times10^{-17}$, also at $u=v$.
+
+\paragraph{Eq.~(7.3).} Normalisation \ok\ ($d^{abc}d^{abc}=(N_c^2-4)(N_c^2-1)/N_c$). The sentence before (7.2) derives (7.3) from
+the invariance under global colour rotations. This is not sufficient: global invariance gives
+$\langle\{\rho^a\rho^b\rho^c\}_{\rm sym}\rangle=d^{abc}g_d+f^{abc}g_f$ with $g_f$ totally antisymmetric in the three positions.
+For the random complex singlet of \texttt{gI\_avg.py} at three distinct points $g_f=-4.97\times10^{-3}$ ($\sigma=-0.212$), and the
+ordered-product averages then differ from the formula used in Sec.~7 by exactly $C^{abc}f^{abc}g_f$
+($|{\rm lhs}-{\rm rhs}|=1.7\times10^{-2}=|C\cdot f\,g_f|$); for the real singlet $g_f=0$ (to $10^{-20}$) and the formula holds to $10^{-16}$.
+(R2) states this as assumption (A2). \textbf{Correction (wording):} ``We assume in addition that the symmetrised three-point
+function has no $f^{abc}$ part (for instance a projectile with a real colour wave function); then''. No equation of
+Group~I changes.
+
+\paragraph{The contact rule.} The draft uses, without stating it, (R2) Eq.~(\texttt{cubicavg}):
+\begin{align}
+\langle C^{abc}\rho^a(p_1)\rho^b(p_2)\rho^c(p_3)\rangle&=\tfrac{N_c}{(N_c^2-4)(N_c^2-1)}C^{abc}d^{abc}\sigma(p_1,p_2,p_3)\notag\\&\quad
++\tfrac{i}{2(N_c^2-1)}\big[\Phi_{12}\delta_{12}n(p_1,p_3)+\Phi_{23}\delta_{23}n(p_1,p_2)-\Phi_{13}\delta_{13}n(p_1,p_2)\big],\notag\\
+\langle C^{abc}\rho^a(p_1)\{\rho^b(p_2),\rho^c(p_3)\}\rangle&=\tfrac{2N_c}{(N_c^2-4)(N_c^2-1)}C^{abc}d^{abc}\sigma(p_1,p_2,p_3)\notag\\&\quad
++\tfrac{i}{N_c^2-1}\big[\Phi_{12}\delta_{12}n(p_1,p_3)-\Phi_{13}\delta_{13}n(p_1,p_2)\big],\label{eq:rule}
+\end{align}
+$\Phi_{ij}=C^{abc}f^{abc}$ with the Wilson lines at $p_i=p_j$, $n(u,v)=\langle\rho^f(u)\rho^f(v)\rangle$. Checked on explicit charge
+operators for all coincidence patterns $(p_1,p_2,p_3)=(P_1,P_2,P_3)$, $(P_1,P_1,P_2)$, $(P_2,P_1,P_2)$, $(P_1,P_2,P_2)$, $(P_3,P_3,P_3)$:
+deviation $\le4.6\times10^{-16}$ (real singlet). Suggest stating Eq.~(\ref{eq:rule}) after (7.3), together with the rule that the
+$\delta$-functions also set the positions equal in the kernel.
+
+\section{Group I, term II: Eqs.~(7.4)--(7.9)}\label{sec:II}
+
+\paragraph{(7.4).} Identical to (R1) \texttt{B-I2a}. Rederived from the draft: $\mathcal A^{\dagger}_{(1)}$, (4.28), times the
+one-$\rho$ part of $\mathbb A^{(3)}$, (3.86):
+$\frac{ig}{\sqrt2\pi\sqrt{k^+}}\cdot\big(-\frac{ig^3N_c}{16\sqrt2\pi^3\sqrt{k^+}}\big)=\frac{g^4N_c}{32\pi^4k^+}$, times $(\frac{\pi^2}{3}-\frac{67}{9})$,
+with the colour $[U(x')-U(w')]^{ab'}[U(w)-U(x)]^{ab}$. The relative sign of the constant and of the $\frac{11}{3}$ term of (6.13)
+is that of (3.86). \ok.
+
+\paragraph{(7.5).} $C^{aa}=\Tr\{(U^\dagger(x')-U^\dagger(w'))(U(w)-U(x))\}$: $3\times10^{-16}$ ($SU(3)$), $5.5\times10^{-16}$ ($SU(4)$). \ok.
+
+\paragraph{(7.6).} (7.4) is Hermitian by itself (c.c.\ and $x\leftrightarrow x'$, $w\leftrightarrow w'$ give back (7.4)), the LO operator (4.29) is Hermitian,
+$\frac{g^4N_c}{32\pi^4}\big/\frac{g^2}{2\pi^2}=\frac{g^2N_c}{16\pi^2}$, and the c.c.\ doubles it: $\frac{g^2N_c}{8\pi^2}(\frac{67}{9}-\frac{\pi^2}{3})=\frac{\alpha_sN_c}{2\pi}(\frac{67}{9}-\frac{\pi^2}{3})$.
+\ok\ (operator level and averaged). The text ``The first is the finite part of the self energy of Sec.~6.2'' is imprecise: the
+self-energy alone gives $\frac{67}{9}-\frac{2\pi^2}{3}$; the commutator (one-$\rho$) parts of the vertex diagrams change
+$\frac{2\pi^2}{3}$ into $\frac{\pi^2}{3}$ ((R2) \texttt{sec:dg\_poles}). Suggested: ``the finite part of the one-$\rho$ (self-energy and vertex) part of
+$\mathbb A^{(3)}$, Eq.~(3.86), left after the $\frac{11}{3}$ terms have cancelled against Group~I.V, Eq.~(6.17)''.
+
+\paragraph{(7.7), (7.8).} Identical to (R1) \texttt{B-I2b} and its $R^i$. Rederived: $\frac{ig}{\sqrt2\pi\sqrt{k^+}}\cdot\frac{ig^3}{32\sqrt2\pi^5\sqrt{k^+}}=-\frac{g^4}{64\pi^6k^+}$;
+phases $e^{iq\cdot(w-y)}e^{ip\cdot(y-x)}$ from (3.86) at $z\to w$; colour $U^{ah}(w)f^{hbc}\{\rho^b(x),\rho^c(y)\}-f^{abc}U^{bd}(x)U^{ce}(y)\{\rho^d(x),\rho^e(y)\}$
+from $\rho\to U\rho$ in the barred coefficient. $R^i(q,p)$ is the limit $\Lambda\to0$, $\vee\to\infty$ of the $f^{abc}$ bracket of (3.86) after removal
+of the $\log(k^+/\Lambda)$ term (K7; the $\log(\vee/k^+)$ coefficient of this bracket vanishes identically). \ok.
+
+\emph{Antisymmetrised kernel.} The colour operator is antisymmetric under $x\leftrightarrow y$ (checked: $|C(x,y)^{pbc}+C(y,x)^{pcb}|/|C|\le4\times10^{-16}$),
+and $x\leftrightarrow y$ is $p\to q-p$ under the phases; so the antisymmetrised kernel is the projection that survives. Each part alone behaves as
+$\log(1/r)/r^2$ at $p\to q$ and at $p\to0$ (K1: $r^2\max|R(q,p)/p^2|=14.2,\,29.0,\,43.9$ at $r=10^{-2},10^{-4},10^{-6}$, growing like $1.6\log(1/r)$),
+the antisymmetrised kernel as $\log(1/r)/r$ ($r\max|\cdot|=4.39,\,8.99,\,13.60$ against $\log(1/r)=4.61,\,9.21,\,13.82$), integrable. The draft's statement
+is correct. \ok.
+
+\paragraph{(7.9).} Symmetrised part: $C^{abc}d^{abc}=f^{hmn}d^{hst}[U^\dagger(x)U(y)]^{ns}[U^\dagger(x')U(x)]^{tm}-(x'\to w')$: $1.8\times10^{-16}$;
+contact $\delta(x'-x)$: $\Phi_{12}=$ bracket, $6.8\times10^{-17}$; contact $\delta(x'-y)$: $\Phi_{13}=$ bracket, $2\times10^{-16}$; coefficients
+$2N_c/(\dots)$, $+i$, $-i$ and $n(x,y)$, $n(y,x)$ as in Eq.~(\ref{eq:rule}) with $(p_1,p_2,p_3)=(x',x,y)$; identical to (R1) \texttt{E-I.II-3}, \texttt{E-I.II-2}
+(with $f^{hmn}d^{hst}A^{ns}B^{tm}=i\,\Tr\{T^hAD^hB\}$, checked). \ok.
+
+\subsection{The constant $\frac{67}{9}-\frac{\pi^2}{3}$ and the compensating part of term V}\label{sec:67}
+
+(i) \emph{What the draft does.} It keeps the constant in term II, (7.4)--(7.6), and the complete quadratic part of term V, (7.15), with the colour
+$-f^{adc}f^{fbe}U^{db}(x)U^{ce}(z)+N_cU^{af}(y)$ and the $\frac{11}{6}$ line. This is exactly the verified grouping ((R1) \texttt{B-I2a}, \texttt{B-I5two};
+(R2) \texttt{S-I.II-2o}, \texttt{S-I.V-2o}). Nothing is missing and nothing is double counted.
+
+(ii) \emph{Where the compensating part is.} By the identity $\frac{1}{ab}+\frac{1}{bD}=\frac{1}{aD}$ ((R2) Eq.~(\texttt{dg\_SEid})) the self-energy part of
+term II (constant, $\beta_0$ logarithm, soft end points) is cancelled, $\xi$ by $\xi$, by the part of term V in which the pair is recombined without
+resolving the target, \emph{if} the colour of the pair is evaluated at its centre $c=\xi x+(1-\xi)z$; confirmed in the dilute limit with a point-like
+projectile to $10^{-13}$ ((R2) \texttt{sec:check\_dilute}). In the draft (as in the verified result) the colour of the pair is evaluated at $x$; the unresolved part is then
+distributed over the main bracket of (7.15) (its colour $N_c[U(y)-U(x)]$ part) and the $\frac{11}{6}$ line, and is not a separate term. The constant left
+in (7.15) for a general target has not been evaluated (\open, as in (R2) \texttt{sec:lit\_constant}).
+
+(iii) \emph{Missing sentence} (to be added after (7.6)):
+``The constant is a property of this grouping and not a constant of the cross section: the self-energy part of $\mathbb A^{(3)}$ that carries it is
+cancelled by the part of Group~I, term V in which the gluon pair does not resolve the target; in the form used here this part is contained in
+Eq.~(7.15).''
+
+(iv) \emph{Removing the artefact} would require rewriting (7.15) with the colour $N_c[U(y)-U(c)]$ split off and the transverse integral of its kernel
+done in dimensional regularisation at fixed $c$ and $\xi$; this is a re-derivation, not an identity we could verify here (\open).
+
+\paragraph{The $\frac{11}{3}$ cancellation.} (6.13): $\frac{g^4N_c}{32\pi^4}[\frac{11}{3}+\log(1-\frac{k^+}{\vee})]$; (6.16): $\frac{g^4N_c}{16\pi^4}[-\frac{11}{6}]$, same
+$[\frac2\epsilon+2\gamma_E+\log\frac{(x-w)^2\mu^2}{4}]$, kernel and colour; $\frac{11}{3}/32-\frac{11}{6}/16=0$ exactly; (6.15) checked (K6:
+$\int_{10^{-5}}^{1-10^{-5}}=21.192538$ vs $2\log10^5-\frac{11}{6}=21.192518$). The remainder (6.17) is $O(k^+/\vee)$. Section~7 correctly contains no $\frac{11}{3}$ term. \ok.
+
+\section{Group I, term III: Eqs.~(7.10), (7.11)}\label{sec:III}
+
+\paragraph{(7.10).} Identical to (R1) \texttt{B-I3} term by term (24-term kernel, $\arccos$ term with $(z-w)^2$ outside the square root, the third term
+$\frac{1}{2(z-w)^2}\log\frac{(z-w)^2}{(x-w)^2}[\dots]$, the term with $\int_0^{k^+}\frac{dp^+}{2\pi}[\frac{1}{p^+}]_+e^{-ik\cdot(z-w)p^+/k^+}$, prefactors
+$\frac{ig^4f^{abd}}{8\pi^5}$ and $-\frac{ig^4f^{abd}}{4\pi^4}$, colours $[U(x')-U(w')]U^{de}(x)[U(z)-U(y)]$ and $[U(w)-U(y)]$, order $\rho(x')\rho(x)\rho(y)$). \ok.
+
+\emph{Principal values.} The energy denominators of $\mathbb B_3$ are principal values (draft Sec.~3.2.2). In (7.10) the poles of the separate terms
+have cancelled: the logarithms have positive arguments, and the $\arccos$ term is bounded on the line where $w$ lies between $x$ and $z$
+($\theta_w\to\pi$, $1/\sqrt{\cdots}\to\infty$): its bracket vanishes there linearly (K2: term $=1.5542,\,1.5675,\,1.5673$ at distance $10^{-2},10^{-4},10^{-6}$ from the line).
+The prescription is not restated in Section~7 (\textbf{missing}); an $i\varepsilon$ prescription would add an on-shell term to this row only ((R2) \texttt{sec:nuance\_pv}).
+
+\emph{The third term (``problematic'').} At large $z$ its first piece behaves as $-\Kv(x'-w')\cdot\Kv(x-w)\log|z|/z^2$, isotropic, not integrable
+(K5: $\langle z^2\,{\rm term}/\log|z|\rangle_\varphi=0.190,\,0.179,\,0.176$ at $|z-w|=10^2,10^4,10^6$, approaching $-\Kv(x'-w')\cdot\Kv(x-w)=0.168$ like $1/\log|z|$).
+In the verified result it is written with $\ell=-\frac12\log\frac{(z-w)^2}{(x-w)^2}$ as $[\ell-\mathcal E]+\mathcal E$, $\mathcal E=\mathcal E(k\cdot(z-w))$ (Sec.~\ref{sec:simpl}, S4): the
+$\mathcal E$ part is the Group-I member of pair~D (with Group~III term VI), and $\ell-\mathcal E$ has no logarithmic growth (K5: $\max|\ell-\mathcal E|=4.40,\,4.04,\,4.04$ while
+$|\ell|=5.2,\,9.8,\,14.4$); its remaining $1/z^2$ tail cancels that of the other terms of the row only after the $w$ integral ((R2) \texttt{sec:nuance\_soft}). The draft's (7.10) is
+the same function, but these two prescriptions (pair D and the order $w$ before $z$) are \textbf{missing}. The second term of (7.10) (colour $[U(w)-U(y)]$) is the Group-I
+member of pair~A (with Group~III term V): \textbf{missing} statement.
+
+\paragraph{(7.11).} Both blocks (with $U(z)$ resp.\ $U(w)$): symmetrised part, $C^{abc}d^{abc}=-[\,4\ f\,d\ \text{terms}\,]$, and the three contact brackets
+$\Phi_{12}$ ($\delta(x'-x)$, $n(x,y)$), $\Phi_{23}$ ($\delta(y-x)$, $n(x,x')$), $\Phi_{13}$ ($\delta(x'-y)$, $n(y,x)$), coefficients $N_c/(\dots)$, $+\frac{i}{2}$, $+\frac{i}{2}$, $-\frac{i}{2}$:
+all agree (largest deviation $8.8\times10^{-16}$), identical to (R1) \texttt{E-I.III-3}, \texttt{E-I.III-2}. \ok.
+
+\typo\ In the first block the closing angle bracket of $d^{abc}\langle\{\rho^a(x')\rho^b(x)\rho^c(y)\}_{\rm sym}$ stands at the beginning of the next line, before
+$\big[f^{hmn}d^{hst}\dots$; correct:
+\[\Big\{-\frac{N_c}{(N_c^2-4)(N_c^2-1)}\,d^{abc}\big\langle\{\rho^a(x')\rho^b(x)\rho^c(y)\}_{\rm sym}\big\rangle\times\Big[f^{hmn}d^{hst}\dots\Big]+\dots\Big\}.\]
+(Also a missing ``$\times$'' before this brace and a superfluous ``$\times$'' inside $f^{hmn}d^{hst}[U^\dagger(x)U(x')]^{ns}\times[U^\dagger(z)U(x)]^{tm}$; cosmetic.)
+
+\section{Group I, term IV: Eq.~(7.12) and its cancellation against Group III term I, Eq.~(7.33)}\label{sec:IV}
+
+(7.12) is identical to (R1) \texttt{B-I4}. \ok. (7.33) (Group~III, checked here only for this purpose) is identical to (R1) \texttt{B-III1}.
+
+\emph{Proof of the cancellation.} Kernels: the four terms of (7.12) and of (7.33) are the same set (only the order of the terms differs), with the same $\log\frac{(x-z)^2}{(x-w)^2}$,
+the same phase $e^{-ik\cdot(w-w')}$ and integration variables; prefactors $+\frac{ig^4}{8\pi^5}$ and $-\frac{ig^4}{8\pi^5}$; both $+$c.c. Colour: expanding (7.33),
+$U^{ab'}(x')U^{c'd'}(y)U^{c'b}(z)f^{cbd}U^{ac}(w)$ is, after renaming, $U^{ab'}(x')f^{cdc'}U^{ac}(w)U^{bd}(z)U^{be}(y)$ of (7.12); in the product with
+$-f^{acd}U^{cb}(z)U^{de}(x)$ orthogonality $U^{c'b}(z)U^{cb}(z)=\delta^{c'c}$ gives $-U^{ab'}(x')f^{abc}U^{be}(y)U^{cd}(x)$; the $w'$ terms follow in the same way.
+The charges are in the same order, $\rho(x')\rho(y)\rho(x)$, in both. Numerically the two rank-3 colour tensors agree to $5.8\times10^{-16}$ ($SU(3)$),
+$2.5\times10^{-15}$ ($SU(4)$) relative. The statement ``This term cancels against Group III.I'' and its justification below (7.33) are \ok; the cancellation is
+an operator identity (no average needed).
+
+\section{Group I, term V: Eqs.~(7.13)--(7.16)}\label{sec:V}
+
+\paragraph{(7.13).} Identical to (R1) \texttt{B-I5} (prefactor $\frac{ig^4}{16\pi^4}\frac{1}{k^{+2}}$, phase $e^{-ik\cdot(z-w')}$ with recoil $e^{-ik\cdot(x-z)p^+/k^+}$, the third term with
+$e^{-ik\cdot(x-z)}e^{-ik\cdot(z-x)p^+/k^+}$ under $[\frac{k^+}{p^+}]_+$, colour and $\rho(x')\{\rho,\rho\}$). \ok. The $[\frac{k^+}{p^+}]_+$ terms are the Group-I member of pair~B
+(with Group III term III, first part): \textbf{missing} statement.
+
+\paragraph{(7.14).} Symmetrised part ($2N_c/(\dots)$, $\sigma(x',y,y')$, four $f\,d$ terms): $5.7\times10^{-17}$; contacts $\delta(x'-y)$ with $n(y,y')$ and
+$\delta(x'-y')$ with $n(y',y)$, coefficients $+i$, $-i$: $3.4\times10^{-15}$, $1.9\times10^{-16}$ ($SU(4)$: $\le1.2\times10^{-14}$). Identical to (R1) \texttt{E-I.V-3}, \texttt{E-I.V-2}. \ok.
+
+\paragraph{(7.15).} Identical to (R1) \texttt{B-I5two} with $\xi=p^+/k^+$ (the draft writes $p^+$, $k^+$ throughout, so the undefined-$\xi$ issue of the
+earlier version does not arise); the last line has $\frac{1}{k^{+2}}\int_0^{k^+}\frac{dp^+}{2\pi}[2-\frac{p^+(k^+-p^+)}{k^{+2}}]=\frac{1}{2\pi k^+}\cdot\frac{11}{6}$, i.e.\ the
+$\frac{g^4N_c}{16\pi^5}\frac{11}{6}$ of (R1). \ok. The text ``after the subtraction term has been moved to Group I.II'' should say that the dimensionally regularised
+integral of the subtraction term, (6.16), was combined with Group I.II, and that the last line of (7.15) is the same subtraction term, unintegrated and with the opposite sign.
+
+\emph{Collinear point $z\to x$} (K4, two random configurations). With $G=\int_0^1d\xi\,\mathfrak K^{\rm quad}_{\rm I.V}$ (main bracket and both plus-prescription terms)
+and $G_{11/6}$ the last line, at $r=|z-x|=10^{-2},10^{-3},10^{-4}$: $\langle r^2G\rangle_\varphi=-0.270693,\,-0.270778,\,-0.270779$ against
+$-\frac{11}{6}\Kv(x'-w')\cdot\Kv(y-x)=-0.270779$, and $\langle r^2(G+G_{11/6})\rangle_\varphi=1.2\times10^{-5},\,1.2\times10^{-7},\,1.2\times10^{-9}$, while the second harmonic of
+$r^2(G+G_{11/6})$ stays finite ($0.0129$; second configuration $0.0323$). So: (a) the $\frac{11}{6}$ line has the right sign and size to cancel the angular-averaged
+$1/r^2$ singularity of the main term (at $z=x$ the colour of the main term is $N_c[U(y)-U(x)]$, that of the $\frac{11}{6}$ line); (b) what is left is a pure second harmonic over $r^2$:
+the point $z=x$ is integrable only with the angular integral first (rotation-invariant cut-off). Statement \textbf{missing} in the draft. The $[\frac{k^+}{p^+}]_+$ and
+$[\frac{k^+}{k^+-p^+}]_+$ terms are the Group-I member of pair~C (with Group III term III, second part): \textbf{missing} statement.
+
+\paragraph{(7.16).} Main part: $C^{aa}=N_c\Tr\{(U^\dagger(x')-U^\dagger(w'))U(y)\}-\Tr\{T^eU^\dagger(x)U(x')T^eU^\dagger(x')U(z)\}+\Tr\{T^eU^\dagger(x)U(z)T^eU^\dagger(z)U(w')\}$:
+$1.8\times10^{-16}$; $\frac{11}{6}$ line: $N_c\Tr\{(U^\dagger(x')-U^\dagger(w'))(U(y)-U(x))\}$: $6\times10^{-17}$ ($SU(4)$: $\le4\times10^{-16}$). Equal to (R1) \texttt{E-I.V-2o} (whose bracket is the same after
+${\rm Tr}\,A=\Tr\,A^T$). \ok.
+
+\section{Simplifications (exact)}\label{sec:simpl}
+
+\noindent\textbf{S1 (momentum fraction).} With $\xi=p^+/k^+$: $\frac{1}{k^{+2}}\int_0^{k^+}\frac{dp^+}{2\pi}[\frac{k^+}{p^+}]_+f=\frac{1}{k^+}\int_0^1\frac{d\xi}{2\pi}[\frac1\xi]_+f$,
+$\int_0^{k^+}\frac{dp^+}{2\pi}[\frac1{p^+}]_+f=\frac1{2\pi}\int_0^1d\xi[\frac1\xi]_+f$. Replaces the $p^+$ forms in (7.10)--(7.16).
+
+\noindent\textbf{S2 (closed forms of the recoil integrals).} For $s$ real,
+\begin{align}
+\mathcal E(s)\equiv\int_0^1d\xi\Big[\frac1\xi\Big]_+e^{-is\xi}={\rm Ci}(|s|)-\gamma_E-\log|s|-i\,{\rm Si}(s),\notag\\
+\int_0^1d\xi\Big[\frac1{1-\xi}\Big]_+e^{-is\xi}=e^{-is}\mathcal E(-s),\qquad\int_0^1d\xi\,e^{-is\xi}=\frac{1-e^{-is}}{is}.
+\end{align}
+Checked by quadrature at $s=-7.3,\dots,25$: $\le3.7\times10^{-15}$ (K3); $\mathcal E(s)\simeq-\log|s|-\gamma_E-\frac{i\pi}{2}{\rm sgn}\,s$ for $|s|\gg1$. Since the transverse kernels
+of (7.13) do not depend on $p^+$, (7.13) (and (7.14) with the same kernel) becomes, with $s=k\cdot(x-z)$,
+\begin{align}
+\frac{d^3N^{\rm (I)}_{(5a)}}{d^3k}&=\frac{1}{(2\pi)^3}\frac{ig^4}{32\pi^5}\frac1{k^+}\int_{x,z,y,y',x',w'}e^{-ik\cdot(z-w')}\notag\\&\quad\times\Big[\frac{1-e^{-is}}{is}\,\Kv(x'-w')\cdot\Kv(z-x)\,\Kv(y-z)\cdot\Kv(y'-x)
+-\mathcal E(s)\,\Kv(x'-w')\cdot\Kv(y-z)\,\Kv(z-x)\cdot\Kv(y'-x)\notag\\&\quad-e^{-is}\mathcal E(-s)\,\Kv(x'-w')\cdot\Kv(y'-x)\,\Kv(z-x)\cdot\Kv(y-z)\Big]\notag\\&\quad\times[\text{colour of (7.13)}]+{\rm c.c.}
+\end{align}
+The second term of (7.10) becomes $-\frac{1}{(2\pi)^3}\frac{ig^4f^{abd}}{8\pi^5}\frac1{k^+}\int e^{-ik\cdot(w-w')}\mathcal E(k\cdot(z-w))\,\Kv(x-z)\cdot\Kv(w-z)\,\Kv(x'-w')\cdot\Kv(y-w)\times[\dots]$,
+i.e.\ term III has the single prefactor $\frac{ig^4f^{abd}}{8\pi^5}$; and the two plus-prescription terms of (7.15) become $-\mathcal E(s)\frac{1}{(y-z)^2}[\dots]-e^{-is}\mathcal E(-s)\frac1{(y-x)^2}[\dots]$.
+(Doing the $\xi$ integral first at fixed transverse points is legitimate for Group~I: finite interval, bounded integrand; the pairings and the order of the transverse integrals are unaffected.)
+
+\noindent\textbf{S3 ($\arccos$ term of (7.10), (7.11)).} With $\theta_w\in[0,\pi]$ the angle at $w$ between $x-w$ and $z-w$,
+\begin{gather*}\frac{\arccos\Big(\frac{(x-w)^2-(x-w)\cdot(x-z)}{\sqrt{(x-w)^2(z-w)^2}}\Big)}{\sqrt{(x-w)^2(x-z)^2-[(x-w)\cdot(x-z)]^2}\,(z-w)^2}=\frac{\theta_w}{|(x-w)\times(z-w)|\,(z-w)^2},\\
+\cos\theta_w=\frac{(x-w)\cdot(z-w)}{|x-w|\,|z-w|},\end{gather*}
+since $(x-w)^2-(x-w)\cdot(x-z)=(x-w)\cdot(z-w)$ and the Gram determinant is $|(x-w)\times(x-z)|^2=|(x-w)\times(z-w)|^2$ (1000 random points: $3.8\times10^{-11}$, K2).
+
+\noindent\textbf{S4 (pair D made explicit in (7.10)).} Write the first piece of the third term of (7.10) as
+$\frac{1}{2(z-w)^2}\log\frac{(z-w)^2}{(x-w)^2}\Kv(x'-w')\cdot\Kv(x-w)\,\Kv(y-z)\cdot(z-w)=\big[\ell-\mathcal E\big]\Kv(y-z)\cdot\Kv(w-z)\,\Kv(x'-w')\cdot\Kv(x-w)+\mathcal E\,\Kv(y-z)\cdot\Kv(w-z)\,\Kv(x'-w')\cdot\Kv(x-w)$,
+$\ell=-\frac12\log\frac{(z-w)^2}{(x-w)^2}$, $\mathcal E=\mathcal E(k\cdot(z-w))$ (identity; it is $\mathfrak K^{(z)}_{\rm I.III}$ of (R2)). The last term is the Group-I member of pair~D.
+
+\noindent\textbf{S5 (colour factors in one-trace / factorised form).} All checked in \texttt{gI\_colour.py} ($SU(3)$, $SU(4)$, $\le1.2\times10^{-15}$):
+\begin{itemize}
+\item (7.11), each block ($v=z$ for the first, $v=w$ for the second): the four $f\,d$ terms are \emph{one} trace,
+$-[\,\dots]=C^{abc}d^{abc}=i\,\Tr\{T^hU^\dagger(x)(U(v)-U(y))D^h(U^\dagger(x')-U^\dagger(w'))U(x)\}$, and the contact brackets are
+$\delta(x'-x)$: $-\Tr\{T^eU^\dagger(x)(U(v)-U(y))T^e(U^\dagger(x)-U^\dagger(w'))U(x)\}$; $\delta(y-x)$: $-\Tr\{T^eU^\dagger(x)(U(v)-U(x))T^e(U^\dagger(x')-U^\dagger(w'))U(x)\}$;
+$\delta(x'-y)$: $-\Tr\{T^eU^\dagger(x)(U(v)-U(y))T^e(U^\dagger(y)-U^\dagger(w'))U(x)\}$. So
+\begin{align}
+\Big\langle\frac{d^3N^{\rm (I)}_{(3)}}{d^3k}\Big\rangle&=\frac{1}{(2\pi)^3}\frac{ig^4}{8\pi^5}\frac1{k^+}\int_{x,y,z,w,x',w'}e^{-ik\cdot(w-w')}\sum_{v=z,w}\mathfrak K_v\notag\\&\quad\times\Big\{\frac{iN_c\,\sigma(x',x,y)}{(N_c^2-4)(N_c^2-1)}\Tr\{T^hU^\dagger(x)(U(v)-U(y))D^h(U^\dagger(x')-U^\dagger(w'))U(x)\}\notag\\
+&\qquad-\frac{i}{2(N_c^2-1)}\Big[\delta^{(2)}(x'-x)\,n(x,y)\,\Tr\{T^eU^\dagger(x)(U(v)-U(y))T^e(U^\dagger(x)-U^\dagger(w'))U(x)\}\notag\\
+&\qquad+\delta^{(2)}(y-x)\,n(x,x')\,\Tr\{T^eU^\dagger(x)(U(v)-U(x))T^e(U^\dagger(x')-U^\dagger(w'))U(x)\}\notag\\
+&\qquad-\delta^{(2)}(x'-y)\,n(y,x)\,\Tr\{T^eU^\dagger(x)(U(v)-U(y))T^e(U^\dagger(y)-U^\dagger(w'))U(x)\}\Big]\Big\}+{\rm c.c.},
+\end{align}
+with $\mathfrak K_z$ the kernel in braces of (7.10) and $\mathfrak K_w=-\mathcal E(k\cdot(z-w))\Kv(x-z)\cdot\Kv(w-z)\Kv(x'-w')\cdot\Kv(y-w)$. Replaces (7.11).
+\item (7.9): symmetrised bracket $=i\big[-\Tr\{T^hU^\dagger(y)(U(x)-U(w))D^h(U^\dagger(x')-U^\dagger(w'))U(y)\}-\Tr\{T^hU^\dagger(w)(U(x')-U(w'))D^h(U^\dagger(y)-U^\dagger(w))U(w)\}\big]$;
+contact brackets $F(u)=-\Tr\{T^eU^\dagger(y)(U(x)-U(w))T^e(U^\dagger(u)-U^\dagger(w'))U(y)\}-\Tr\{T^eU^\dagger(w)(U(y)-U(w))T^e(U^\dagger(u)-U^\dagger(w'))U(w)\}$, $u=x$ for $\delta(x'-x)$, $u=y$ for $\delta(x'-y)$ ((R2) \texttt{S-I.II-3}, \texttt{S-I.II-2}).
+\item (7.14): symmetrised bracket $=i\big[\Tr\{T^hU^\dagger(z)(U(x)-U(y'))D^h(U^\dagger(x')-U^\dagger(w'))U(z)\}+\Tr\{T^hU^\dagger(y')(U(x')-U(w'))D^h(U^\dagger(z)-U^\dagger(y))U(y')\}\big]$;
+contacts $G(u)=-\Tr\{T^eU^\dagger(z)(U(x)-U(y'))T^e(U^\dagger(u)-U^\dagger(w'))U(z)\}-\Tr\{T^eU^\dagger(y')(U(z)-U(y))T^e(U^\dagger(u)-U^\dagger(w'))U(y')\}$, $u=y$ for $\delta(x'-y)$, $u=y'$ for $\delta(x'-y')$ ((R2) \texttt{S-I.V-3}, \texttt{S-I.V-2}).
+\end{itemize}
+
+\noindent\textbf{S6 (term V, quadratic part: merge the $\frac{11}{6}$ line).} Exact colour identity (tensor level, checked):
+$-f^{adc}f^{fbe}U^{db}(x)U^{ce}(z)+N_cU^{af}(y)=-f^{adc}f^{fbe}U^{db}(x)[U^{ce}(z)-U^{ce}(x)]+N_c[U^{af}(y)-U^{af}(x)]$. Hence (7.15), (7.16) are
+\begin{align}
+\Big\langle\frac{d^3N^{\rm (I)}_{(5b)}}{d^3k}\Big\rangle&=\frac{1}{(2\pi)^3}\frac{g^4}{16\pi^5}\frac1{k^+}\int_{x,y,z,x',w'}e^{-ik\cdot(z-w')}\frac{n(x',y)}{N_c^2-1}\notag\\&\quad\times\Big\{-\Tr\{T^eU^\dagger(x)(U(x')-U(w'))T^e(U^\dagger(z)-U^\dagger(x))U(x)\}\int_0^1d\xi\,\mathfrak K^{\rm quad}\notag\\
+&\qquad+N_c\Tr\{(U^\dagger(x')-U^\dagger(w'))(U(y)-U(x))\}\notag\\&\qquad\times\Big[\int_0^1d\xi\,\mathfrak K^{\rm quad}+\frac{11}{6}e^{-ik\cdot(x-z)}\frac{\Kv(x'-w')\cdot\Kv(y-x)\,(y-x)\cdot\Kv(y-z)}{(x-z)^2}\Big]\Big\}+{\rm c.c.},
+\end{align}
+$\mathfrak K^{\rm quad}$ the curly bracket of (7.16) with $p^+=\xi k^+$ ((R2) Eq.~(\texttt{K-rm\_quad\_rm\_I\_V})). The first structure vanishes at $z=x$ by its colour; the square bracket of the second is the combination
+that is finite at $z\to x$ with the angular average first (K4). Replaces (7.15), (7.16).
+
+\noindent\textbf{S7 (term II, quadratic part).} (7.4)$=\frac{\alpha_sN_c}{2\pi}(\frac{67}{9}-\frac{\pi^2}{3})\frac{d^3N_{\rm LO}}{d^3k}$ as an operator identity, so (7.4) and (7.5) can be replaced by (7.6) and its average
+(with the sentence of Sec.~\ref{sec:67}).
+
+\noindent\textbf{S8.} Drop (7.12) together with (7.33) (exact cancellation, Sec.~\ref{sec:IV}).
+
+\section{Completeness, missing statements, open points}\label{sec:open}
+
+\paragraph{Completeness.} Verified Group-I finite terms: I.II (cubic, quadratic), I.III (cubic), I.IV (cancels), I.V (cubic, quadratic incl.\ the $\frac{11}{6}$ line);
+averaged: sym $+$ contact for each cubic term, LO-type trace for each quadratic term. The draft has all of them, (7.4)--(7.16), and nothing extra (no $\frac{11}{3}$ term, no
+$i\varepsilon$ term $\Delta N$, no $\log(1-k^+/\vee)$ term). The one-$\rho$ (double-commutator) terms do not arise: the operator-level equations are written with the ordered
+charges, and in the averages they vanish by $\langle\rho\rangle=0$.
+
+\paragraph{Missing statements} (text to add, Section~7 introduction or the rows):
+\begin{itemize}
+\item[M1] Phase convention $e^{-ik\cdot(\text{unprimed}-\text{primed})}$ and the recoil phases ($e^{-ik\cdot(z-w)p^+/k^+}$ in term III, $e^{-ik\cdot(z-w')}e^{-ik\cdot(x-z)p^+/k^+}$ in term V). (Used consistently.)
+\item[M2] Principal value for the energy denominators of $\mathbb B_3$ (term III); an $i\varepsilon$ would add an on-shell term to this row.
+\item[M3] Pairs: A (second term of (7.10), $[U(w)-U(y)]$) with Group III term V; B ($[\frac{k^+}{p^+}]_+$ terms of (7.13)) with Group III term III, first part; C ($[\frac{k^+}{p^+}]_+$,
+$[\frac{k^+}{k^+-p^+}]_+$ terms of (7.15)) with Group III term III, second part; D (the $\mathcal E$ part of the third term of (7.10), S4) with Group III term VI. Each pair under one $z$ integral,
+$y'\to w'$ in the Group-III member ($x\leftrightarrow y$ for D).
+\item[M4] In term III the $w$ integral (the Fourier transform at the measured momentum) has to be done before the $z$ integral.
+\item[M5] Term V, quadratic part: the point $z=x$ is integrable only together with the $\frac{11}{6}$ line and with the angular average first.
+\item[M6] The plus prescriptions act on the whole $p^+$ dependence (recoil phase, energy denominators).
+\item[M7] (7.3) needs the assumption of no $f^{abc}$ part (Sec.~\ref{sec:avg}).
+\item[M8] After (7.6): the constant is a property of the grouping (Sec.~\ref{sec:67}).
+\end{itemize}
+
+\paragraph{Open points.} (O1) The LO-proportional constant contained in (7.15) for a general target and the regrouping that would remove the $\frac{67}{9}$ artefact (Sec.~\ref{sec:67}).
+(O2) The kernel of (7.10) is checked against the verified reference only (principal-value Fourier integrals of $\mathbb B_3$ not re-derived here). (O3) The tails of pairs A--D and the
+$w$-before-$z$ statement were not re-checked numerically here (verified in (R2) App.~\texttt{app:tails}); here only the non-integrability of the third term alone (K5) was shown.
+
+\begin{table}[h]
+\centering\small
+\caption{Status of every equation of the Section-7 introduction and of Group I.}\label{tab:colour}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Eq. & status & one line\\
+\midrule
+text p.43--44 & \pl & limits: $\Lambda$ also in the upper limit $k^+-\Lambda$; $\Lambda\to0$ termwise only with pairs A--D (M3)\\
+(7.1) & \ok & three plus prescriptions and $[1/p^+]_+$; add M6\\
+(7.2) & \ok & also at $u=v$; explicit charges $3.5\times10^{-17}$\\
+(7.3) & \ok/\open & normalisation right; $f$-part $=0$ is an assumption (counterexample $g_f=-5\times10^{-3}$)\\
+(7.4) & \ok & $=$ (R1) \texttt{B-I2a}; rederived from (4.28), (3.86)\\
+(7.5) & \ok & trace $\le5.5\times10^{-16}$\\
+(7.6) & \ok & $\frac{\alpha_sN_c}{2\pi}(\frac{67}{9}-\frac{\pi^2}{3})$LO; add M8 (grouping artefact)\\
+(7.7) & \ok & $=$ (R1) \texttt{B-I2b}; antisymmetrised kernel correct, integrable\\
+(7.8) & \ok & limit of (3.86) bracket (K7, $\propto\Lambda/k^+$, $k^+/\vee$)\\
+(7.9) & \ok & sym $1.8\times10^{-16}$, contacts $\le2\times10^{-16}$\\
+(7.10) & \ok & $=$ (R1) \texttt{B-I3}; PV; add M2--M4 (pairs A, D; $w$ before $z$)\\
+(7.11) & \ok\ (+\typo) & 2 blocks $\times$ (sym + 3 contacts) $\le8.8\times10^{-16}$; misplaced $\rangle$\\
+(7.12) & \ok & $=$ (R1) \texttt{B-I4}; cancels (7.33) exactly ($\le2.5\times10^{-15}$)\\
+(7.13) & \ok & $=$ (R1) \texttt{B-I5}; pair B; closed form S2\\
+(7.14) & \ok & sym $5.7\times10^{-17}$, contacts $\le1.2\times10^{-14}$\\
+(7.15) & \ok & $=$ (R1) \texttt{B-I5two}; $\frac{11}{6}$ line sign confirmed (K4); add M5, pair C\\
+(7.16) & \ok & traces $\le4\times10^{-16}$; merge S6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

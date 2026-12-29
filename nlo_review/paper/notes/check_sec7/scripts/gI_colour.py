@@ -202,6 +202,35 @@ def run(N):
     t2 = 1j * TDtr(Y.T @ YP, (XP - WP).T @ Y)
     rec('simplif. (7.14) C.d = -i Tr{T^h U+(x)U(z) D^h L^T U(x)} - i Tr{T^h U+(y)U(y\') D^h L^T U(y)}',
         lhs, -t1 - t2)
+
+    # ---- factorised (single/double difference) contact brackets, jhep_final rows S-I.II-2, S-I.III-2, S-I.V-3, S-I.V-2
+    tf = lambda O, P, Q: TrTT(O.T @ P, Q @ O)      # Tr{T^e O^+ P T^e Q O}
+    # (7.9) contacts
+    A1 = -N * Tr(X.T @ Y) + N * Tr(X.T @ W) - N * Tr(W.T @ WP) + TrTT(X.T @ Y, Y.T @ WP)
+    F1 = -tf(Y, X - W, (X - WP).T) - tf(W, Y - W, (X - WP).T)
+    rec('simplif. (7.9) delta(x\'-x) bracket = -Tr{T U+(y)(U(x)-U(w))T(U+(x)-U+(w\'))U(y)} - Tr{T U+(w)(U(y)-U(w))T(U+(x)-U+(w\'))U(w)}', A1, F1)
+    A2 = -N * Tr(X.T @ Y) + N * Tr(Y.T @ W) - N * Tr(W.T @ WP) + TrTT(X.T @ Y, Y.T @ WP)
+    F2 = -tf(Y, X - W, (Y - WP).T) - tf(W, Y - W, (Y - WP).T)
+    rec('simplif. (7.9) delta(x\'-y) bracket = same with U+(x)->U+(y) in the second difference', A2, F2)
+    # (7.11) contacts, both blocks
+    for last in ['z', 'w']:
+        Zl = Ul[last]
+        B12 = N * Tr(X.T @ Y) - N * Tr(X.T @ Zl) - TrTT(X.T @ Y, Y.T @ WP) + TrTT(X.T @ Zl, Zl.T @ WP)
+        rec('simplif. (7.11) %s-block delta(x\'-x) = -Tr{T U+(x)(U(%s)-U(y)) T (U+(x)-U+(w\'))U(x)}' % (last, last), B12, -tf(X, Zl - Y, (X - WP).T))
+        B23 = N * Tr(X.T @ XP) - N * Tr(X.T @ WP) - TrTT(X.T @ XP, XP.T @ Zl) + TrTT(X.T @ Zl, Zl.T @ WP)
+        rec('simplif. (7.11) %s-block delta(y-x)  = -Tr{T U+(x)(U(%s)-U(x)) T (U+(x\')-U+(w\'))U(x)}' % (last, last), B23, -tf(X, Zl - X, (XP - WP).T))
+        B13 = N * Tr(X.T @ Y) - TrTT(X.T @ Y, Y.T @ Zl) - TrTT(X.T @ Y, Y.T @ WP) + TrTT(X.T @ Zl, Zl.T @ WP)
+        rec('simplif. (7.11) %s-block delta(x\'-y) = -Tr{T U+(x)(U(%s)-U(y)) T (U+(y)-U+(w\'))U(x)}' % (last, last), B13, -tf(X, Zl - Y, (Y - WP).T))
+    # (7.14) sym and contacts
+    lhs = fd(X.T @ XP, Z.T @ X) + fd(X.T @ Z, WP.T @ X) + fd(Y.T @ XP, YP.T @ Y) + fd(Y.T @ YP, WP.T @ Y)
+    rhs = 1j * (TDtr(Z.T @ (X - YP), (XP - WP).T @ Z) + TDtr(YP.T @ (XP - WP), (Z - Y).T @ YP))
+    rec('simplif. (7.14) sym bracket = i[Tr{T^h U+(z)(U(x)-U(y\'))D^h(U+(x\')-U+(w\'))U(z)} + Tr{T^h U+(y\')(U(x\')-U(w\'))D^h(U+(z)-U+(y))U(y\')}]', lhs, rhs)
+    B12 = N * Tr(Y.T @ YP) - TrTT(X.T @ Y, Y.T @ Z) + TrTT(X.T @ Z, Z.T @ WP) - TrTT(Y.T @ YP, YP.T @ WP)
+    rec('simplif. (7.14) delta(x\'-y) = -Tr{T U+(z)(U(x)-U(y\'))T(U+(y)-U+(w\'))U(z)} - Tr{T U+(y\')(U(z)-U(y))T(U+(y)-U+(w\'))U(y\')}',
+        B12, -tf(Z, X - YP, (Y - WP).T) - tf(YP, Z - Y, (Y - WP).T))
+    B13 = N * Tr(Y.T @ YP) - TrTT(X.T @ YP, YP.T @ Z) + TrTT(X.T @ Z, Z.T @ WP) - TrTT(Y.T @ YP, YP.T @ WP)
+    rec('simplif. (7.14) delta(x\'-y\') = same with U+(y)->U+(y\') in the second difference',
+        B13, -tf(Z, X - YP, (YP - WP).T) - tf(YP, Z - Y, (YP - WP).T))
     return res
 
 if __name__ == '__main__':
