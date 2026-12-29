@@ -258,7 +258,7 @@ def jhep_1a(c, U, sig, n, dl):
           + TT(c, Ud['z'] @ (U['z'] - U['y']), Ud['x'] @ (U['w'] - U['z']))
           - TT(c, Ud['x'] @ (U['x'] - U['z']), (Ud['z'] - Ud['y']) @ U['x']))
     out += (1 / (N * N - 1)) * (1j * dl('y', 'x') * n('x', 'xp') * b1 - 1j * dl('xp', 'x') * n('x', 'y') * b2)
-    return -out    # the jhep row multiplies K^(1) = -K1; (7.17) multiplies -i c K1 -> compare with -(...)
+    return out     # jhep: (+i c) K^(1) [..], K^(1) = -K1; draft (7.17): (-i c) K1 O_1a -> [..] = <O_1a>
 
 # ---------------- driver ----------------
 def main():
@@ -268,7 +268,7 @@ def main():
         worst[key] = max(worst.get(key, 0.0), r)
     def recm(key, M1, M2):
         worst[key] = max(worst.get(key, 0.0), np.abs(M1 - M2).max() / max(np.abs(M1).max(), 1e-12))
-    ctrl = []; ncase = 0
+    ctrl = []; ncase = 0; viol = set()
     import sys, time
     for N in (3, 4):
         c = Ctx(N)
@@ -288,8 +288,12 @@ def main():
                 dxy = dl('xp', 'y')
                 n = lambda a, b: expect(psi, R, [(np.eye(c.A), (a, b))])
                 sig = lambda a, b, cc: expect(psi, R, [(c.d / 6, p) for p in itertools.permutations((a, b, cc))])
-                gf = expect(psi, R, [(c.f / 6, p) for p in itertools.permutations(('xp', 'y', 'x'))])
-                worst['A2: |<f^{abc}{rho rho rho}_sym>| (must be 0)'] = max(worst.get('A2: |<f^{abc}{rho rho rho}_sym>| (must be 0)', 0), abs(gf))
+                # f^{abc}<{rho^a(x')rho^b(y)rho^c(x)}_sym>: an ordering pi of the three (index, point) pairs carries sgn(pi) f
+                perms = list(itertools.permutations((0, 1, 2))); L3 = ('xp', 'y', 'x')
+                gf = expect(psi, R, [(np.linalg.det(np.eye(3)[list(p)]) * c.f / 6, tuple(L3[i] for i in p)) for p in perms])
+                if abs(gf) > 1e-10:          # state violates assumption (A2) for this configuration: skip, but record
+                    viol.add((N, name, assign)); continue
+                worst['A2: |<f^{abc}{rho rho rho}_sym>| in the cases used'] = max(worst.get('A2: |<f^{abc}{rho rho rho}_sym>| in the cases used', 0), abs(gf))
                 T1a, T1b, T3, TA = terms_1a(c, U), terms_1b(c, U), terms_3(c, U), terms_A(c, U, dxy)
                 e1a = expect(psi, R, T1a); e1b = expect(psi, R, T1b); e3 = expect(psi, R, T3); eA = expect(psi, R, TA)
                 rec('N=%d (7.18) vs <(7.17)>' % N, e1a, avg_718(c, U, sig, n, dl))
@@ -310,6 +314,7 @@ def main():
                 ncase += 1
             print('  done N=%d %s (dim %d) %.0fs' % (N, name, dim, time.time() - t0), file=sys.stderr, flush=True)
     for k, v in worst.items(): print('%-62s max rel. dev. %.1e' % (k, v))
+    print('states/configurations skipped because they violate (A2):', sorted(viol))
     print('cases: %d (SU(3), SU(4); dipole and baryon states; all coincidence patterns of x\', y, x)' % ncase)
     print('control: (7.18) with its contact terms dropped, y=x: rel. dev. %.2f (must be O(1))' % ctrl[0])
 
