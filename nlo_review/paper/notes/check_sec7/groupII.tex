@@ -1,0 +1,326 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,longtable,xcolor,array}
+\usepackage{url}\usepackage[colorlinks=true,linkcolor=blue]{hyperref}
+\sloppy
+\allowdisplaybreaks
+\newcommand{\Kv}{\mathcal{K}}
+\newcommand{\Tr}{{\rm Tr}}
+\newcommand{\ok}{\textcolor{green!50!black}{\textbf{VERIFIED}}}
+\newcommand{\wrong}{\textcolor{red}{\textbf{WRONG}}}
+\newcommand{\pl}{\textcolor{orange!80!black}{\textbf{PLAUSIBLE}}}
+\newcommand{\open}{\textcolor{blue}{\textbf{OPEN}}}
+\newcommand{\x}{\mathbf x}\newcommand{\y}{\mathbf y}\newcommand{\z}{\mathbf z}\newcommand{\w}{\mathbf w}
+\newcommand{\vk}{\mathbf k}\newcommand{\vu}{\mathbf u}
+\newcommand{\xp}{\mathbf x'}\newcommand{\yp}{\mathbf y'}\renewcommand{\wp}{\mathbf w'}
+\title{Check of Section 7 of the draft \texttt{Single\_gluon\_production\_at\_NLO\_1.pdf}:\\
+Group II, term I (first and second part) and term IV, Eqs.~(7.17)--(7.32),\\ with their links to Sec.~6 and to
+Eqs.~(7.44)--(7.46), (7.52)}
+\author{}
+\date{2026-12-29}
+\begin{document}
+\maketitle
+
+\section*{Scope, references, method}
+Draft: \texttt{nlo\_review/paper/inputs/author\_draft\_2026-12/Single\_gluon\_production\_at\_NLO\_1.pdf}, PDF pages 44--45
+(Sec.~7 conventions, (7.1)--(7.3)), 51--57 (Group II, (7.17)--(7.32)), 38--43 (Sec.~6, (6.1)--(6.25)), 65--68
+(Sec.~7.2, (7.44)--(7.52)). Equation numbers are the draft's. Verified references:
+(R1) \texttt{nlo\_review/final\_explicit/Final\_terms\_explicit\_2\_fixed.tex} (B-II1a, B-II1b, B-II2a--e, D-II.IVrem,
+E-II.I-3, E-II.I-2, E-II.IVrem, E-III.II-3/-2); (R2) \texttt{nlo\_review/paper/jhep\_final}: \texttt{sec7\_finite.tex},
+\texttt{rows/\{K-1\_rm\_II\_I, K-2\_rm\_II\_I, K-rm\_quad\_a..d\_rm\_II\_I, K-rm\_III\_II, S-II\_I-3, S-II\_I-2, S-II\_I-2a..2e,
+S-II\_IVrem, S-III\_II-3, S-III\_II-2\}.tex}, \texttt{sec6\_collinear.tex}, \texttt{app\_tails.tex}; (R3)
+\texttt{notes/ref3\_cubic.tex}. Conventions as in the draft (7.1)--(7.3) and (R2): $\Kv(\vu)=\vu/\vu^2$, adjoint
+$U$ real orthogonal, $[\rho^a(\x),\rho^b(\y)]=if^{abc}\rho^c(\x)\delta^{(2)}(\x-\y)$, $(T^e)_{bc}=-if^{ebc}$,
+$(D^e)_{bc}=d^{ebc}$, $N_f=0$, $d_\perp=2$, $\Lambda\to0$, $\vee\to\infty$.
+
+Scripts (all in \texttt{scripts/}, outputs \texttt{*.log}):
+\texttt{gII\_colour.py} (exact colour-singlet states: $q\bar q$ dipole and baryon $\epsilon$ for $SU(3)$, $SU(4)$, the
+quarks grouped into 2, 3 or 4 sites; random adjoint Wilson lines; $\delta^{(2)}\to$ Kronecker; every coincidence pattern
+of $\xp,\y,\x$; 142 cases); \texttt{gII\_tau.py} (four-site $q\,q\,\bar q\,\bar q$ singlets of $SU(3)$ that violate (7.3));
+\texttt{gII\_b3trace.py} (trace identities); \texttt{gII\_kernels.py} (the kernels transcribed by hand from the PDF,
+compared at 4000 random points with the (R2) kernels converted automatically from their TeX; behaviour on the zero
+sets of the denominators); \texttt{gII\_long.py} (term IV: $\xi$, Jacobian, end point, plus prescription, tensor term,
+tails).
+
+\section{Summary}
+\begin{itemize}
+\item All operator and averaged equations (7.17)--(7.32) agree with the verified result (R1)/(R2): prefactors, $i$,
+signs, kernels, logarithms, phases, colour operators, charge ordering, contact terms ($i\delta$, with the right
+coefficients), singlet averages. Numerically: kernels to $\le1.2\times10^{-12}$, colour averages to
+$\le4\times10^{-13}$ (Sec.~\ref{sec:num}).
+\item The \emph{only} caveat on the formulas is inherited from (7.3): the cubic averages (7.18), (7.20) (and (7.46))
+hold only if the symmetrised three-point function has no $f^{abc}$ part. This is not implied by colour invariance (found
+independently by the Group~III check, \texttt{groupIII.tex}, (E2)). I give the missing terms for (7.18), (7.20)
+explicitly and verify them exactly (Sec.~\ref{sec:tau}).
+\item One prose statement is \wrong: the sentence after (7.25) on where the kernels are singular (Sec.~\ref{sec:poles}).
+\item Four-Wilson-line invariants: the combination (7.44)--(7.45) of II.I(cubic) with III.II is an exact operator
+identity, which I verified analytically and numerically. In it the four-line terms of (7.17) and (7.34) cancel up to a contact term. One
+equation-number typo in the text before (7.44).
+\item Term IV: $\xi$, the Jacobian, the plus prescription, the end point, $k^+/\vee\to0$, the tensor term and the
+DGLAP/RC separation are correct. The tail coefficients ($\frac1{12}$, $-\frac{11}{12}$, $-1$, $\frac16\cos2\varphi$) are
+reproduced. The draft should say more precisely in which order the limits and integrals are taken (Sec.~\ref{sec:IV}).
+\item Simplifications (S1)--(S4) (exact, checked) are proposed in Sec.~\ref{sec:simpl}.
+\end{itemize}
+
+\section{Term I, first part (cubic in $\rho$): Eqs.~(7.17)--(7.20)}\label{sec:cubic}
+\paragraph{(7.17).} Prefactor $-\frac{1}{(2\pi)^3}\frac{ig^4}{16\pi^5}\frac1{k^+}$, phase $e^{-i\vk\cdot(\w-\wp)}$,
+$\log\frac{(\x-\z)^2}{(\x-\w)^2}$ and the bracket
+$\frac{\Kv(\xp-\wp)\cdot\Kv(\y-\z)}{2(\z-\w)^2}+\Kv(\xp-\wp)\cdot\Kv(\z-\w)\,\Kv(\y-\z)\cdot\Kv(\x-\z)-\Kv(\xp-\wp)\cdot\Kv(\x-\w)\,
+\Kv(\y-\z)\cdot\Kv(\x-\z)-\Kv(\xp-\wp)\cdot\Kv(\x-\w)\,\Kv(\y-\z)\cdot\Kv(\z-\w)$ equal (R1) B-II1a and (R2)
+$-\mathcal K^{(1)}$ (numerically: deviation $0$, i.e.\ identical floating-point values). The colour operator
+$\big[U^{ac'}(\wp)\{\rho^{c'}(\xp),\rho^b(\y)\}-U^{c'b}(\z)U^{ad'}(\xp)U^{c'e'}(\y)\{\rho^{d'}(\xp),\rho^{e'}(\y)\}\big]
+\big[f^{cbd}U^{ac}(\w)\rho^d(\x)-f^{acd}U^{cb}(\z)U^{de}(\x)\rho^e(\x)\big]$, with the anticommutator to the left of
+$\rho(\x)$, is that of (R1). \ok
+
+\paragraph{(7.18).} The symmetrised part
+$-\frac{2N_c}{(N_c^2-4)(N_c^2-1)}d^{abc}\langle\{\rho\rho\rho\}_{\rm sym}\rangle\big(f d[U^\dagger(\x)U(\z),U^\dagger(\wp)U(\x)]
+-fd[U^\dagger(\x)U(\y),U^\dagger(\xp)U(\x)]+fd[U^\dagger(\z)U(\y),U^\dagger(\xp)U(\w)]\big)$,
+$fd[A,B]\equiv f^{hmn}d^{hst}A^{ns}B^{tm}$, is the (R2) form S-II\_I-3 by
+$fd[A,B]=i\Tr\{T^hAD^hB\}=-i\Tr\{T^hB^TD^hA^T\}$. The two contact terms,
+$+\frac{i}{N_c^2-1}\delta^{(2)}(\y-\x)\langle\rho^f(\x)\rho^f(\xp)\rangle[\dots]$ and
+$-\frac{i}{N_c^2-1}\delta^{(2)}(\xp-\x)\langle\rho^f(\x)\rho^f(\y)\rangle[\dots]$, follow from the ordering rule for $\{\rho^a(\mathbf p_1),\rho^b(\mathbf p_2)\}\rho^c(\mathbf p_3)$, whose non-symmetric part is
+$\frac{i}{N_c^2-1}\big[\Phi_{23}\,\delta^{(2)}(\mathbf p_2-\mathbf p_3)-\Phi_{13}\,\delta^{(2)}(\mathbf p_1-\mathbf p_3)\big]\langle\rho^f(\mathbf p_1)\rho^f(\mathbf p_2)\rangle$
+($\Phi_{ij}$ the colour tensor contracted with $if^{abc}$ at the coinciding pair), with $(\mathbf p_1,\mathbf p_2,\mathbf p_3)=(\xp,\y,\x)$. The coefficient is $i$, not
+$i/2$, because of the anticommutator. \ok\ (numerically $\le5.3\times10^{-14}$ against the exact expectation value of
+(7.17), all coincidence patterns; also equal to (R2) S-II\_I-3$+$S-II\_I-2 to the same accuracy). Control: dropping the
+contact terms gives a relative deviation $0.99$ at $\y=\x$.
+
+\paragraph{(7.19), (7.20).} (7.19) is (7.17) with $\w\leftrightarrow\wp$ and Hermitian-conjugated
+(charges in reverse order: $\rho(\x)$ to the left of $\{\rho(\xp),\rho(\y)\}$); operator identity
+$(7.19)(\w,\wp)=[(7.17)(\wp,\w)]^\dagger$ verified as matrices ($\le1.9\times10^{-15}$). Prefactor
+$+\frac{1}{(2\pi)^3}\frac{ig^4}{16\pi^5}\frac1{k^+}$, kernel $=$ (R2) $\mathcal K^{(2)}$ (identical values), colour $=$ (R1)
+B-II1b. (7.20) against the exact average of (7.19): $\le4.5\times10^{-15}$. The contact terms carry the opposite
+pattern ($+i\delta(\xp-\x)\,n(\x,\y)$, $-i\delta(\y-\x)\,n(\x,\xp)$), as required by
+$\rho(\mathbf p_1)\{\rho(\mathbf p_2),\rho(\mathbf p_3)\}$. \ok. Consequently $N_{(1a)}+N_{(1b)}$ is real.
+
+\subsection{The $f^{abc}$ part of the three-point function (caveat on (7.3))}\label{sec:tau}
+(7.18) and (7.20) use (7.3), i.e.\ $\langle\{\rho^a\rho^b\rho^c\}_{\rm sym}\rangle\propto d^{abc}$. Colour invariance
+allows in addition $\frac{f^{abc}}{N_c(N_c^2-1)}\tau(\mathbf u_1,\mathbf u_2,\mathbf u_3)$, with
+$\tau\equiv f^{efg}\langle\{\rho^e(\mathbf u_1)\rho^f(\mathbf u_2)\rho^g(\mathbf u_3)\}_{\rm sym}\rangle$ totally antisymmetric
+in the points. In \texttt{gII\_tau.py}, for the $SU(3)$ singlets
+$\psi\propto\delta_{ik}\delta_{jl}+c\,\delta_{il}\delta_{jk}$ of $q_iq_j\bar q^k\bar q^l$ on four sites, I find $\tau=0$ for real $c$, but
+$|\tau|_{\max}=0.53$ ($c=0.37+0.8i$) and $0.69$ ($c=-0.5-1.1i$). Then (7.18), (7.20), (7.46) as printed fail (relative
+deviations $1.5$--$1.9$). They become exact ($\le1.6\times10^{-14}$) when one adds, inside the curly bracket next to the $d^{abc}$ term,
+\begin{align}
+(7.18):\quad &+\frac{2\,\tau(\xp,\y,\x)}{N_c(N_c^2-1)}\,F(\w,\wp),\qquad (7.20):\quad +\frac{2\,\tau(\xp,\y,\x)}{N_c(N_c^2-1)}\,F(\wp,\w),
+\label{eq:tau}\\
+F(\w,\wp)&\equiv N_c\Tr\{U^\dagger(\wp)U(\w)\}-\Tr\{T^eU^\dagger(\z)U(\wp)T^eU^\dagger(\wp)U(\x)\}
+-\Tr\{T^eU^\dagger(\w)U(\xp)T^eU^\dagger(\y)U(\z)\}\notag\\&\quad+\Tr\{T^eU^\dagger(\y)U(\xp)T^eU^\dagger(\xp)U(\x)\}.\notag
+\end{align}
+$F$ is $f^{pqr}C^{pqr}$ of the colour tensor of (7.17) (derived with $f^{pqr}=i(T^r)_{pq}$ and
+$U^{ap}T^a=UT^pU^T$); the factor 2 counts the two orderings in the anticommutator. The (7.46) term of
+\texttt{groupIII.tex} is reproduced as well ($\le2.4\times10^{-14}$). For every state with three charged sites, and in all 142
+cases of \texttt{gII\_colour.py}, $\tau=0$ ($\le2\times10^{-16}$). \textbf{Correction:} either state (7.3) as an assumption
+(no $f^{abc}$ part), or add Eq.~\eqref{eq:tau} to (7.18), (7.20) (and the corresponding term to (7.46)). It is not my
+place to decide which; it depends on the projectile model the author intends.
+
+\section{Term I, second part (quadratic in $\rho$): Eqs.~(7.21)--(7.30)}\label{sec:quad}
+\paragraph{Kernels.} With $D\equiv(\xp-\wp)^2(\x-\z)^2-(\x-\w)^2(\xp-\z)^2$ and common prefactor
+$\frac{1}{(2\pi)^3}\frac{g^4}{8\pi^5}\frac1{k^+}$: (7.21) $=\frac1D\log\frac{(\x-\z)^2}{(\xp-\z)^2}\,N_{ab}$, (7.22)
+$=-\frac1D\log\frac{(\x-\w)^2}{(\xp-\wp)^2}\,N_{ab}$ (same 8-term bracket $N_{ab}$), (7.23) $=\frac1D\log\frac{(\x-\z)^2}{(\x-\w)^2}N_c$,
+(7.24) $=\frac1D\log\frac{(\xp-\z)^2}{(\xp-\wp)^2}N_d$, (7.25) $=-\frac{1}{(2\pi)^3}\frac{g^4}{16\pi^5}\frac1{k^+}\frac{1}{(\z-\w)^2(\z-\wp)^2}$.
+I transcribed them by hand from the PDF, and they agree with (R2) $\mathcal K^{\rm quad}_{a}$, $-\mathcal K^{\rm quad}_b$,
+$\mathcal K^{\rm quad}_c$, $\mathcal K^{\rm quad}_d$ (and (R1) B-II2a--e) to $\le4\times10^{-16}$ at 4000 random points.
+The kernels in the averaged equations (7.26)--(7.30) are the same. \ok
+
+\paragraph{Colour.} The common operator
+\begin{align*}
+&f^{c'bd'}f^{cbd}U^{ac'}(\wp)U^{ac}(\w)\rho^{d'}(\xp)\rho^d(\x)-f^{c'bd'}f^{acd}U^{ac'}(\wp)U^{cb}(\z)U^{de}(\x)\rho^{d'}(\xp)\rho^e(\x)\\
+&-f^{ac'd'}f^{cbd}U^{ac}(\w)U^{c'b}(\z)U^{d'e'}(\xp)\rho^{e'}(\xp)\rho^d(\x)+N_cU^{de'}(\xp)U^{de}(\x)\rho^{e'}(\xp)\rho^e(\x)
+\end{align*}
+is that of (R1). Its average, printed in (7.26)--(7.30),
+\begin{align*}
+&\frac{\langle\rho^f(\xp)\rho^f(\x)\rangle}{N_c^2-1}\Big[N_c\Tr\{(U^\dagger(\wp)-U^\dagger(\z))(U(\w)-U(\z))\}\\&\quad+N_c\Tr\{(U^\dagger(\xp)-U^\dagger(\z))(U(\x)-U(\z))\}-\Tr\{T^eU^\dagger(\z)(U(\x)-U(\z))T^e(U^\dagger(\wp)-U^\dagger(\z))U(\z)\}\\&\quad-\Tr\{T^eU^\dagger(\z)(U(\xp)-U(\z))T^e(U^\dagger(\w)-U^\dagger(\z))U(\z)\}\Big],
+\end{align*}
+agrees with the exact average to $\le4\times10^{-13}$ (also for $\xp=\x$, where the ordering of the two charges matters
+and is the printed one), and with (R2) S-II\_I-2a..2e. \ok
+
+\paragraph{The sentence after (7.25)}\label{sec:poles} (``The kernels of Eqs.~(7.21)--(7.24) are separately singular where
+$(\xp-\wp)^2(\x-\z)^2=(\x-\w)^2(\xp-\z)^2$, where $(\x-\z)^2=(\x-\w)^2$ and where $(\xp-\z)^2=(\xp-\wp)^2$. The singularities
+cancel in their sum.'') is \wrong\ in its second and third clauses and imprecise in the last one
+(\texttt{gII\_kernels.log}):
+\begin{itemize}
+\item On $D=0$ each of (7.21)--(7.24) has a simple pole (e.g.\ $\pm1.15\times10^{5}$ at distance $10^{-6}$ from $D=0$).
+The poles cancel \emph{pairwise}: (7.21)$+$(7.22) $=\frac1D\log\frac{(\x-\z)^2(\xp-\wp)^2}{(\xp-\z)^2(\x-\w)^2}N_{ab}$ is regular since the
+logarithm vanishes on $D=0$ (sum $0.42831$, $0.42827$ at distances $10^{-4},10^{-6}$). (7.23)$+$(7.24) is regular because on $D=0$
+the two logarithms are equal and $N_c+N_d=0$ there (checked at 200 random points of $D=0$:
+$|N_c+N_d|/\max(|N_c|,|N_d|)\le4.3\times10^{-13}$; sum $-0.08217$, $-0.08223$ at distances $10^{-4},10^{-6}$).
+\item At $(\x-\z)^2=(\x-\w)^2$ the explicit $1/[(\x-\z)^2-(\x-\w)^2]$ in $N_c$ is multiplied by
+$\log\frac{(\x-\z)^2}{(\x-\w)^2}$: (7.23) \emph{alone} is finite there ($-0.66917$ at distance $10^{-6}$). The same holds for (7.24)
+at $(\xp-\z)^2=(\xp-\wp)^2$ ($3.16957$). These are removable singularities of each kernel; there is no cancellation between terms.
+\end{itemize}
+\textbf{Corrected text:} ``Each of the kernels of Eqs.~(7.21)--(7.24) has a pole where
+$(\xp-\wp)^2(\x-\z)^2=(\x-\w)^2(\xp-\z)^2$. The poles cancel between (7.21) and (7.22) and between (7.23) and (7.24), so
+these pairs must be integrated together. The factors $1/[(\x-\z)^2-(\x-\w)^2]$ in (7.23) and $1/[(\xp-\z)^2-(\xp-\wp)^2]$ in
+(7.24) are cancelled by the zeros of the logarithms that multiply them.''
+
+\paragraph{Large distance.} The joint tail of term I (second part) ($\z,\w,\wp$ far from $\x,\xp$) is
+$\big(-\frac{11}6+\frac16\cos2\varphi\big)\mathcal U$ in the verified analysis ((R2) \texttt{app\_tails.tex},
+\texttt{notes/fix\_tail.tex} Step 4, which used the same kernels). Since the printed kernels are numerically identical to
+those of (R2), that result applies. \pl\ (I did not recompute it independently.)
+
+\section{Cancellation of four-Wilson-line invariants: (7.17), (7.19) with Group III.II (7.34); Eqs.~(7.44)--(7.46)}\label{sec:A}
+The kernel of (7.34) equals that of (7.17) (numerically $\le1.2\times10^{-12}$), and its prefactor is twice that of (7.17)
+($\frac{ig^4}{8\pi^5}$ against $\frac{ig^4}{16\pi^5}$). By $[\rho,\rho]=if\rho\,\delta$ and
+$f^{d'e'g}U^{ad'}U^{c'e'}=f^{ac'h}U^{hg}$ (same point), the four-line terms
+$-U^{c'b}(\z)U^{ad'}(\xp)U^{c'e'}(\y)\{\rho^{d'}(\xp),\rho^{e'}(\y)\}$ of (7.17) and
+$2\,U^{c'd'}(\y)U^{ab'}(\xp)U^{c'b}(\z)\rho^{d'}(\y)\rho^{b'}(\xp)$ of $2\times$(7.34) cancel exactly up to
+$i\delta^{(2)}(\xp-\y)f^{ac'h}U^{hg}(\xp)[U^{c'b}(\xp)-U^{c'b}(\z)]\rho^g(\xp)$. Hence
+(7.17)$+$(7.34, without its c.c.) $=$ (7.45, without its c.c.), an operator identity which I proved analytically and
+checked as matrices ($\le1.0\times10^{-15}$). With (7.19) $=$ [(7.17)]$^\dagger$ (with $\w\leftrightarrow\wp$, under
+$\int_{\w,\wp}e^{-i\vk\cdot(\w-\wp)}$), $N_{(1a)}+N_{(1b)}+N^{\rm (III)}_{(2)}=$ (7.45) \ok. The ``$+$c.c.'' of (7.45)
+must be read as the Hermitian conjugate (charge order reversed, $i\to-i$, phase conjugated), as in (7.34). The average
+(7.46) agrees with the exact average of (7.45) to $\le1.3\times10^{-14}$ \ok, and with the exact sum of averages of
+(7.17)$+$2(7.34) to $\le2.2\times10^{-14}$. In (R2) II.I and III.II are kept separately and the four-line invariants
+$Q_d$ cancel only in the sum (R3). The draft's combined form is an exact and simpler rewriting.
+
+\textbf{Typo} (text before (7.44)): ``The two cubic $\rho$ terms of Group II.I, Eq.~(7.19) and Group III.II, Eq.~(7.17),
+are added'' \wrong. Correct: ``The two cubic $\rho$ terms of Group II.I, Eqs.~(7.17) and (7.19), and the cubic term of Group
+III.II, Eq.~(7.34), are added''.
+
+\section{Term IV: Eqs.~(7.31), (7.32), and Sec.~6}\label{sec:IV}
+\paragraph{Variable and Jacobian.} $\xi=k^+/(p^++k^+)$: $\frac{p^+}{(p^++k^+)^2}dp^+=\frac{1-\xi}{\xi}d\xi$,
+$1+\frac{p^+}{k^+}=\frac1\xi$, so $e^{-i\vk\cdot(\y-\yp)}e^{-i\vk\cdot(\y-\yp)p^+/k^+}=e^{-i\vk\cdot(\y-\yp)/\xi}$, and
+$0<p^+<\vee-k^+\leftrightarrow k^+/\vee<\xi<1$ (sympy, \texttt{gII\_long.log}). With this,
+$\frac{1}{(2\pi)^3}\frac{g^4N_c}{4\pi^3}\frac1{k^+}\int\frac{dp^+}{2\pi}\frac{p^+}{(p^++k^+)^2}
+=\frac{1}{(2\pi)^3}\frac{g^4N_c}{8\pi^4}\frac1{k^+}\int d\xi\frac{1-\xi}{\xi}$. That is the normalisation of the second
+(tensor) term of (6.5) with $\z\to\y$, $\z'\to\yp$. \ok
+
+\paragraph{Separation (6.5)$\to$DGLAP, RC, finite.} I re-derived the polarisation sum (6.2) and the $d=2-\epsilon$ angular
+contraction (6.3)--(6.4). The $\epsilon/\epsilon$ term combines into the traceless tensor
+$\frac{u^iu^j}{u^2}-\frac12\delta^{ij}$, which is the second term of (6.5), and the remaining terms leave no finite
+remainder. The unregularised $\hat P_{gg}$ (6.6), the plus distributions (6.9)--(6.10), the DGLAP term (6.22) and the RC
+term (6.25) (with $c_0=2e^{-\gamma_E}$, the $\pm\frac{\beta_0}2\delta(1-\xi)$ moved between them) agree with
+(R2) \texttt{sec6\_collinear.tex}. \ok
+
+\paragraph{Plus prescription and end point.} (6.10) subtracts $f(0)$ over the full range,
+$\int_0^1d\xi\big[\frac{1-\xi}\xi\big]_+f\equiv\int_0^1d\xi\frac{1-\xi}\xi(f(\xi)-f(0))$, with $f(0)$ the limit
+\emph{after} the transverse integrals (the phase has no pointwise limit). The subtracted piece over the actual range is
+$f(0)\int_{k^+/\vee}^1d\xi\frac{1-\xi}\xi=f(0)\big[\log\frac\vee{k^+}-1+\frac{k^+}\vee\big]$ (sympy). The logarithm goes to
+BFKL, the $-1$ is the second term of (7.31), and $\frac{k^+}\vee\to0$. The second term of (7.31) has prefactor
+$-\frac{1}{(2\pi)^3}\frac{g^4N_c}{2\pi^3}\frac1{\vk^2}\frac1{k^+}$, $\Kv(\x-\z)\cdot\Kv(\xp-\z)$, no phase, colour
+$[U^{ce'}(\z)-U^{ce'}(\xp)][U^{ce}(\z)-U^{ce}(\x)]\rho^{e'}(\xp)\rho^e(\x)$, which is (R1) D-II.IVrem and (R2) S-II\_IVrem. \ok.
+Replacing the lower limit $k^+/\vee$ of the subtracted integral by $0$ changes it by
+$\int_0^{k^+/\vee}\frac{1-\xi}\xi(f-f(0))$, which vanishes as $\vee\to\infty$ provided $f(\xi)-f(0)\to0$ like a power of $\xi$
+(test function: $-1.7\times10^{-4}$, $-1.7\times10^{-6}$ for cut-offs $10^{-2}$, $10^{-3}$). The draft asserts that the limit
+exists ((6.8)). The rate of approach is not shown. \pl
+
+\paragraph{Tensor term (first term of (7.31)).} It has no plus prescription and needs none. The factor
+$\Kv(\x-\y)\cdot\Kv(\xp-\yp)-2\Kv(\x-\y)\cdot(\yp-\y)\,\Kv(\xp-\yp)\cdot\Kv(\yp-\y)
+=-2K^i(\x-\y)K^j(\xp-\yp)\big[\frac{u^iu^j}{u^2}-\frac12\delta^{ij}\big]$, $\vu=\yp-\y$, is traceless in $\vu$, and
+$\int d^2u\,e^{i\mathbf q\cdot\vu}\big(\frac{u^iu^j}{u^2}-\frac12\delta^{ij}\big)=-\frac{4\pi}{\mathbf q^2}\big(\frac{q^iq^j}{\mathbf q^2}-\frac12\delta^{ij}\big)$
+($\int_0^\infty xJ_2(x)dx=2$; numerically $1.9970$ with damping $10^{-3}$). With $\mathbf q=\vk/\xi$ the $\xi$-integrand
+after the $\vu$-integral is $\frac{1-\xi}{\xi}\xi^2=\xi(1-\xi)$, so the end point $\xi\to0$ ($p^+\to\infty$) is
+harmless. At fixed coordinates the $p^+$ integral $\int^\infty dp^+\frac{p^+}{(p^++k^+)^2}e^{-isp^+}$ is only
+conditionally convergent (e.g.\ $\int_1^T\frac{t-1}{t^2}\cos t\,dt\to-0.252993$: $-0.2522$, $-0.2530$ for $T=10^3,10^4$).
+The prefactor, kernel and colour agree with the second term of (6.5) and with (R2). \ok. \textbf{Recommended
+addition:} ``In the first term of (7.31) the $p^+$ integral converges at $p^+\to\infty$ after the integral over
+$\y-\yp$ (or as an oscillatory integral at fixed coordinates).''
+
+\paragraph{(7.32).} Averages $\frac{1}{N_c^2-1}\langle\rho^f(\xp)\rho^f(\x)\rangle\Tr\{(U^\dagger(\yp)-U^\dagger(\xp))(U(\y)-U(\x))\}$ and
+$\dots\Tr\{(U^\dagger(\z)-U^\dagger(\xp))(U(\z)-U(\x))\}$, from $\langle\rho^{e'}\rho^e\rangle=\frac{\delta^{e'e}}{N_c^2-1}\langle\rho^f\rho^f\rangle$
+and $U^{ce'}(\mathbf a)U^{ce}(\mathbf b)\delta^{e'e}=\Tr\{U^\dagger(\mathbf a)U(\mathbf b)\}$. These agree with (R2) \ok.
+
+\paragraph{Large-distance tails and the $1:1:-2$ cancellation.} The unit is
+$\mathcal U=2N_c\,\mathcal C\,\frac{4\pi}{\vk^2}\int\frac{d^2Y}{Y^2}G_\infty$, with $\mathcal C=\frac{1}{(2\pi)^3}\frac{g^4}{16\pi^4}\frac1{k^+}$
+and $\varphi=\angle(\vk,\mathbf Y)$. I re-derived from the draft's formulas (\texttt{gII\_long.log}): tensor
+$\int_0^1\xi(1-\xi)d\xi\,\cos2\varphi=\frac16\cos2\varphi$; remnant $-1$; DGLAP
+$2N_c(\frac16-1+0)+\frac{\beta_0}2=\frac{N_c}6\to\frac1{12}$; RC $-\frac{\beta_0}{2}\to-\frac{11}{12}$. The unsubtracted
+term IV is therefore $-\frac{11}6+\frac16\cos2\varphi$, as in the (R2) tail table. With term I (second part)
+$-\frac{11}6+\frac16\cos2\varphi$ and Group III.III (second part, with c.c.) $\frac{11}3-\frac13\cos2\varphi$ (R2), the sum
+is $0$ (weights $1:1:-2$ in the verified density $\varrho(t)$). \ok\ (for term IV and the sum; term I and III.III taken from (R2)).
+
+\textbf{(7.52):} the statement is correct for the total: the finite terms carry $+\frac56\mathcal U$ and DGLAP$+$RC carry
+$-\frac56\mathcal U$. But the draft does not say that the cancellation needs II.IV, II.I (second part) and III.III (second
+part) to be integrated together at the same position of the far pair, nor that the $\cos2\varphi$ parts cancel only in that
+sum. \textbf{Recommended addition} after (7.52): ``When both gluons are far from the projectile, Group II term I (second part), Eqs.~(7.21)--(7.25), Group II term IV
+before the collinear subtraction, and the second part of Group III term III, Eq.~(7.38), have the same tail density with
+weights $1:1:-2$, so they must be integrated together at the same position of the gluon pair. The finite terms then have the
+tail $+\frac56\,\mathcal U$ (the $\cos2\varphi$ parts cancel), which cancels the tail $-\frac56\,\mathcal U$ of the DGLAP and
+running-coupling terms.'' (The equation number (7.38) for the second part of Group III term III is from \texttt{groupIII.tex}.) (As noted in
+\texttt{groupIII.tex}, this holds for a colour-neutral projectile, or for a target uniform at large distance.)
+
+\section{Numerical checks (summary)}\label{sec:num}
+\begin{tabular}{ll}
+\toprule
+check & max.\ deviation\\\midrule
+(7.17), (7.19) kernels vs (R2) $-\mathcal K^{(1)}$, $\mathcal K^{(2)}$ & $0$ (identical)\\
+(7.34) kernel vs (7.17) kernel and (R2) $\mathcal K_{\rm III.II}$ & $1.2\times10^{-12}$\\
+(7.21)--(7.24) kernels vs (R2) $\mathcal K^{\rm quad}_{a,b,c,d}$ & $4\times10^{-16}$\\
+(7.18), (7.20) vs exact averages, $SU(3)$ / $SU(4)$ & $5.3\times10^{-14}$ / $9\times10^{-7}$ abs.\ $<10^{-15}$ at zeros\\
+(7.26)--(7.30) colour vs exact average & $4.1\times10^{-13}$\\
+operator (7.17)$+2$(7.34) $=$ (7.45); (7.19) $=$ (7.17)$^\dagger$ & $1.0\times10^{-15}$; $1.9\times10^{-15}$\\
+(7.46) vs exact average of (7.45) & $1.3\times10^{-14}$\\
+(S3) two-difference form of (7.46) & $1.4\times10^{-14}$\\
+(7.18), (7.20), (7.46) $+\tau$ terms, four-site states with $\tau\ne0$ & $1.6\times10^{-14}$\\
+$N_c+N_d$ on $D=0$ & $4.3\times10^{-13}$\\
+\bottomrule
+\end{tabular}
+
+\noindent(For $SU(4)$ the relative deviation $9\times10^{-7}$ comes from configurations where both sides vanish,
+$|\cdot|\le10^{-15}$, measured against the floor $10^{-9}$.)
+
+\section{Simplifications (exact)}\label{sec:simpl}
+\begin{itemize}
+\item[(S1)] \textbf{Merge (7.21) and (7.22)} (and (7.26), (7.27)) into one term with a manifestly regular kernel:
+\begin{align*}
+\frac{d^3N^{\rm (II)}_{(1c+1d)}}{d^3k}&=\frac{1}{(2\pi)^3}\frac{g^4}{8\pi^5}\frac1{k^+}\int_{\z,\w,\wp,\x,\xp}e^{-i\vk\cdot(\w-\wp)}\\
+&\quad\times\frac{\log\Big[\frac{(\x-\z)^2(\xp-\wp)^2}{(\xp-\z)^2(\x-\w)^2}\Big]}{(\xp-\wp)^2(\x-\z)^2-(\x-\w)^2(\xp-\z)^2}\,\big[\dots\big]_{(7.21)}\times(\text{colour}),
+\end{align*}
+exact since the two kernels have the same bracket and colour. The logarithm vanishes where the denominator does.
+\item[(S2)] \textbf{Pair (7.23), (7.24)}: write their sum as
+$\frac1D\Big\{\log\frac{(\x-\z)^2}{(\x-\w)^2}\,(N_c+N_d)+\log\frac{(\xp-\z)^2(\x-\w)^2}{(\xp-\wp)^2(\x-\z)^2}\,N_d\Big\}$. The second
+logarithm vanishes on $D=0$, and $N_c+N_d$ vanishes on $D=0$ (numerically, $4.3\times10^{-13}$), so both pieces are
+regular. I did not obtain a closed form of $(N_c+N_d)/D$ (a sympy attempt did not finish in 15 min), so this is offered only as
+a rewriting for numerical evaluation.
+\item[(S3)] \textbf{(7.46) as products of differences.} Since $f^{hmn}d^{hnt}=0$, $U^\dagger(\x)U(\z)\to U^\dagger(\x)(U(\z)-U(\x))$
+in the $fd$ term. The contact brackets can be written as
+\begin{align*}
+&N_c\Tr\{\Delta\,(U(\w)-U(\z))\}-\Tr\{T^eU^\dagger(\z)(U(\x)-U(\z))T^e\Delta\,U(\z)\},\\&\qquad \Delta=U^\dagger(\wp)-U^\dagger(\xp)\ \text{resp.}\ U^\dagger(\wp)-U^\dagger(\x),\\
+&-\Tr\{T^eU(\xp)U^\dagger(\x)T^e(U(\z)-U(\w))(U^\dagger(\xp)-U^\dagger(\z))\}\\&-\Tr\{T^eU(\xp)(U^\dagger(\x)-U^\dagger(\w))T^eU(\w)(U^\dagger(\xp)-U^\dagger(\z))\}
+\end{align*}
+(the last one is the $\delta^{(2)}(\xp-\y)$ bracket). Every term is then a product of two differences, each vanishing when
+its two points coincide. The whole of (7.46) checked to $1.4\times10^{-14}$; the last bracket alone to
+$7.8\times10^{-15}$ (\texttt{gII\_b3trace.log}). This replaces the curly bracket of (7.46) (optional; it is the averaged counterpart of
+(S1) of \texttt{groupIII.tex}, which rewrites the operator).
+\item[(S4)] \textbf{Final list:} (7.45), (7.46) replace (7.17)--(7.20) (and (7.34), (7.35)) in the final cross section.
+The list after (7.50) already does this (per \texttt{groupIII.tex}: it contains (7.21)--(7.25), (7.31), (7.45), not (7.17),
+(7.19)), so nothing has to change there. Optionally, the averages (7.18), (7.20) could be cut down to one sentence,
+since only the operators are needed for the derivation.
+\end{itemize}
+
+\section{Equation table}
+\begin{longtable}{p{0.13\textwidth}p{0.13\textwidth}p{0.68\textwidth}}
+\toprule
+Eq. & status & comment\\\midrule\endhead
+(7.17) & \ok & = (R1) B-II1a, (R2) $-\mathcal K^{(1)}$; colour, ordering, prefactor, phase\\
+(7.18) & \ok\ (under (7.3)) & exact average to $5\times10^{-14}$; $\delta$ terms $\pm i$; $f$-part term \eqref{eq:tau} missing if (7.3) is not assumed\\
+(7.19) & \ok & $=[(7.17)(\wp,\w)]^\dagger$, = (R1) B-II1b\\
+(7.20) & \ok\ (under (7.3)) & exact average to $4.5\times10^{-15}$; $f$-part term \eqref{eq:tau} with $\w\leftrightarrow\wp$\\
+(7.21), (7.22) & \ok & kernels = (R2) to $4\times10^{-16}$; simplification (S1)\\
+(7.23), (7.24) & \ok & kernels = (R2); pair regular on $D=0$; (S2)\\
+(7.25) & \ok & $-\frac{g^4}{16\pi^5}\frac{1}{(\z-\w)^2(\z-\wp)^2}$, = (R1) B-II2e\\
+text after (7.25) & \wrong & singularity statement; corrected text in Sec.~\ref{sec:poles}\\
+(7.26)--(7.30) & \ok & colour average exact to $4\times10^{-13}$; kernels as in (7.21)--(7.25)\\
+(7.31) & \ok & normalisation from (6.5) via $\xi$; remnant $-1$ from (6.8); tensor term convergent (add a sentence on the order)\\
+(7.32) & \ok & averages\\
+(6.5), (6.8)--(6.10), (6.22), (6.25) (as used) & \ok & separation DGLAP/RC/finite; plus prescription; $k^+/\vee\to0$ \pl\ (rate)\\
+text before (7.44) & \wrong & equation numbers: (7.17), (7.19) and (7.34)\\
+(7.44), (7.45) & \ok & exact operator identity; four-line invariants cancel up to the contact term; c.c.\ $=$ Hermitian conjugate\\
+(7.46) & \ok\ (under (7.3)) & exact to $1.3\times10^{-14}$; (S3)\\
+(7.52) & \pl & correct in total; add the $1:1:-2$ joint integration statement\\
+tail of term I (2nd part) & \pl & inherited from (R2) (identical kernels), not recomputed\\
+\bottomrule
+\end{longtable}
+
+\section{Open points}
+\begin{itemize}
+\item[(O1)] Whether (7.3) (no $f^{abc}$ part) is an assumption about the projectile or should be replaced by the
+general form with $\tau$. This is the author's choice; the terms needed in the second case are in Eq.~\eqref{eq:tau}.
+\item[(O2)] The rate at which $f(\xi)\to f(0)$ in (6.10) (needed for $k^+/\vee\to0$ inside the plus distribution) is not
+shown in the draft; the existence of the limit is stated with (6.8).
+\item[(O3)] The joint tail of term I (second part) was not recomputed here; it is taken from (R2).
+\item[(O4)] A closed form of $(N_c+N_d)/D$ for (S2) was not obtained.
+\item[(O5)] The draft uses $\ln$; the brief uses $\log$ (style only).
+\end{itemize}
+\end{document}
