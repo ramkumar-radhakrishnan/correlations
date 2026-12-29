@@ -1,0 +1,321 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,longtable,xcolor,array}
+\usepackage{url}\usepackage[colorlinks=true,linkcolor=blue]{hyperref}
+\sloppy
+\allowdisplaybreaks
+\newcommand{\Kv}{\mathcal{K}}
+\newcommand{\Tr}{{\rm Tr}}
+\newcommand{\ok}{\textcolor{green!50!black}{\textbf{VERIFIED}}}
+\newcommand{\wrong}{\textcolor{red}{\textbf{WRONG}}}
+\newcommand{\pl}{\textcolor{orange!80!black}{\textbf{PLAUSIBLE}}}
+\newcommand{\open}{\textcolor{blue}{\textbf{OPEN}}}
+\newcommand{\x}{\mathbf x}\newcommand{\y}{\mathbf y}\newcommand{\z}{\mathbf z}\newcommand{\w}{\mathbf w}
+\newcommand{\vk}{\mathbf k}
+\title{Check of Section 7 of the draft \texttt{Single\_gluon\_production\_at\_NLO\_1.pdf}:\\ Group III (terms I, II, III, V, VI), Eqs.~(7.33)--(7.43), and Section 7.2, Eqs.~(7.44)--(7.52)}
+\author{}
+\date{2026-12-29}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.} PDF pages 58--68 (printed pages 57--67) of
+\url{nlo_review/paper/inputs/author_draft_2026-12/Single_gluon_production_at_NLO_1.pdf}: Group~III, Eqs.~(7.33)--(7.43),
+and Section~7.2 ``The finite cross section'', Eqs.~(7.44)--(7.52), with the conventions of the introduction of Section~7
+(PDF pages 44--45, Eqs.~(7.1)--(7.3)). Equation numbers without label are those printed in the draft. The draft was read
+from the PDF rendered at 200--400\,dpi; the text extraction was used only to locate pages and to quote prose.
+
+\noindent\textbf{References.} (R1) \url{nlo_review/final_explicit/Final_terms_explicit_2_fixed.tex}: conventions
+(lines 189--208), Group~III operator rows \texttt{B-III1}, \texttt{B-III2}, \texttt{B-III3one}, \texttt{B-III5},
+\texttt{B-III6}, \texttt{B-III3two}, identities of Sec.~D, and the Group~III averages \texttt{E-III.II-3/2},
+\texttt{E-III.III-3/2}, \texttt{E-III.V-3/2}, \texttt{E-III.VI-3/2}; (R2) \url{nlo_review/paper/jhep_final/}:
+\texttt{sec7\_finite.tex} (assumptions (A1), (A2), the pairs A--D, the instantaneous terms, Eq.~\texttt{inst\_xi}),
+\texttt{app\_tails.tex} (\texttt{sec:fin\_inst}, conditions (C1)--(C10), Table~\texttt{tab:tails}),
+\texttt{sec6\_collinear.tex} (\texttt{sec:dg\_tail}), \texttt{rows/S-III\_III-2o.tex}.
+
+\noindent\textbf{Scripts} (in \url{nlo_review/paper/notes/check_sec7/scripts/}, run with \texttt{python3 -I}, logs alongside):
+\begin{itemize}
+\item \texttt{gIII\_colour.py} $\to$ \texttt{gIII\_colour.log}. Charges are explicit generators on lattice sites
+($[\rho^a(s),\rho^b(t)]=if^{abc}\rho^c(s)\delta_{st}$, the lattice $\delta_{st}$ standing for $\delta^{(2)}$), the three
+charged points $\x',\y,\x$ are put on the sites in all $27$ (or $64$) ways, so that coincident points and therefore all
+contact terms are tested; the other points carry independent random adjoint Wilson lines. (a) operator identities as
+matrix elements $\langle u|\,O\,|v\rangle$ between random (non-singlet) vectors; (b) $\langle\psi|O|\psi\rangle$ for
+random colour-singlet states $\psi$ against the printed averages, evaluated with
+$\sigma(\mathbf u_1,\mathbf u_2,\mathbf u_3)\equiv d^{efg}\langle\{\rho^e(\mathbf u_1)\rho^f(\mathbf u_2)\rho^g(\mathbf u_3)\}_{\rm sym}\rangle$ and
+$n(\mathbf u,\mathbf v)\equiv\langle\rho^f(\mathbf u)\rho^f(\mathbf v)\rangle$ from the same state. Projectiles
+$3\,3\,3$, $3\,\bar3\,8$, $8\,8\,8$ of $SU(3)$, $4\,\bar4\,15$ of $SU(4)$, and the four-site $SU(3)$ projectile
+$3\,3\,\bar3\,\bar3$. Common $c$-number factors (prefactor, kernel, phases, $p^+$ integral) are identical on both sides
+and are dropped; the $L(\y')$ and $L(\z)$ parts of the instantaneous rows are tested separately. A mutation test (one
+sign flipped in (7.41) and in (7.49)) gives deviations $O(1)$, so the test is sensitive.
+\item \texttt{gIII\_fpart.py} $\to$ \texttt{gIII\_fpart.log}: the $f^{abc}$ part of the symmetrised three-point function of
+colour-singlet states.
+\item \texttt{gIII\_long.py} $\to$ \texttt{gIII\_long.log}: the distribution $\int_0^\infty d\xi\,e^{-is\xi}$ and the
+mechanism that makes the instantaneous terms finite.
+\end{itemize}
+
+\section*{Summary}
+\begin{enumerate}
+\item \textbf{All Group~III equations, (7.33)--(7.43), agree with the verified result} (R1) in prefactor (powers of
+$2\pi$, $g$, $k^+$), sign, factor $i$, phases (including the recoil phase $e^{-i\vk\cdot(\z-\y')p^+/k^+}$), plus
+prescriptions, longitudinal limits, kernels, Wilson-line arguments, colour structures and charge ordering. The printed
+colour-singlet averages (7.35), (7.37), (7.39), (7.41), (7.43) equal $\langle\psi|O|\psi\rangle$ for every three-site
+singlet state to $\le6\times10^{-15}$ (relative), contact terms included.
+\item \textbf{The combined forms of Section~7.2 are exact.} $N^{(\rm A)}$, Eq.~(7.45), equals the sum (7.44) of
+Eqs.~(7.17), (7.19), (7.34) as an operator identity (relative deviation $\le6\times10^{-15}$); $N^{(\rm B)}$,
+Eq.~(7.48), equals the sum (7.47) of Eqs.~(7.36), (7.40), (7.42) ($\le2\times10^{-14}$); their averages (7.46), (7.49)
+are right ($\le2.5\times10^{-15}$). Eq.~(7.33) and Eq.~(7.12) have the same colour operator ($\le1.3\times10^{-14}$),
+opposite sign and the same kernel, and cancel. The list (7.50) contains exactly the rows of the verified result.
+\item \textbf{Errors.} (E1) wrong equation references in the sentence before (7.44); (E2) the sentence before (7.2)
+derives (7.3) from global colour invariance, which is false: the $f^{abc}$ part of the symmetrised three-point function of a colour singlet
+does not vanish in general (explicit counterexamples); (7.3) and every averaged cubic term hold under an additional assumption,
+or need an extra term (Sec.~\ref{sec:fpart}); (E3) the sentence on p.~44 ``These terms either vanish or the integrals
+converge'' is not true term by term, and the conditions under which the finite terms exist are not stated
+(Sec.~\ref{sec:conv}).
+\item \textbf{Open.} (O1) The third term of (7.38) is also of instantaneous type (its $p^+$ integrand tends to a pure
+phase at large $p^+$); the conventions of (R2) name only the cubic instantaneous terms. (O2)--(O4) see
+Sec.~\ref{sec:open}.
+\end{enumerate}
+
+\section{Conventions used by Group III}\label{sec:conv}
+
+\paragraph{Plus prescription (7.1), third line.} $\int_0^\infty dp^+[\frac{k^+}{p^+(p^++k^+)}]_+f(p^+)=\int_0^\infty
+dp^+\frac{k^+}{p^+(p^++k^+)}[f(p^+)-f(0)]$: subtraction at $p^+=0$, as in (R1). \ok. In (7.36) and (7.38) $f$ is the
+whole $p^+$-dependent integrand, i.e.\ it includes the recoil phase $e^{-i\vk\cdot(\z-\y')p^+/k^+}$, so that
+$f(0)$ has no recoil phase. This is how (R1) is to be read and how the soft remainder arises; the draft should say it
+(one clause after (7.1): ``$f$ contains the whole dependence on $p^+$, including the phases'').
+The prescriptions $[k^+/p^+]_+$ (subtraction at $0$) and $[k^+/(k^+-p^+)]_+$ (subtraction at $k^+$) occur only in
+Group~I and are checked in the Group~I note.
+
+\paragraph{Longitudinal limits.} After $\Lambda\to0$ and $\vee\to\infty$ every $p^+$ integral of Group~III runs over
+$(0,\infty)$, as printed in (7.36), (7.38), (7.40), (7.42), (7.48). \ok. For the terms that depend on $p^+$ only through
+the phase (the last term of the $L(\y')$ kernel and the $L(\z)$ kernel of (7.36), (7.40), (7.42), (7.48), and see (O1)
+for (7.38)) the limit $\vee\to\infty$ exists only as a distribution,
+\begin{align}\label{eq:inst}
+\int_0^\infty dp^+\,e^{-i\vk\cdot(\z-\y')\frac{p^+}{k^+}}=k^+\Big[\pi\delta(s)-i\,\mathcal P\frac1s\Big],\qquad s=\vk\cdot(\z-\y'),
+\end{align}
+with the $\y'$ integral done before the $p^+$ integral and the $L(\y')$ and $L(\z)$ pieces of a row kept under one $\y'$
+integral. Numerical check (\texttt{gIII\_long.py}, (1)): $\int ds\,\phi(s)\int_0^T d\xi\,e^{-is\xi}$ for
+$\phi(s)=e^{-(s-0.7)^2}(1+0.4s)$ equals $\pi\phi(0)-i\mathcal P\!\int\phi/s=1.9246225794-2.5186713058i$ to
+$2\times10^{-3}$ at $T=5$ and $\le3\times10^{-10}$ for $T\ge20$. Check (2): with $\mathbf q=\vk(1+p^+/k^+)$ the $\y'$
+integral of the $L(\y')$ piece, $\int_{\y'}\Kv(\y'-\z)h(\y')e^{i\mathbf q\cdot\y'}$ with a smooth $h$, falls like
+$1/|\mathbf q|$ ($|I_{L(y')}||\mathbf q|=5.1027$ at $|\mathbf q|=64$), the $L(\z)$ piece $-h(\z)\,2\pi i\mathbf q/\mathbf q^2$
+cancels this tail ($5.1023$), and the sum falls like $1/\mathbf q^2$ ($|I_{L(y')}+I_{L(z)}|\,\mathbf q^2=1.88$ for
+$|\mathbf q|=8\ldots64$). Each piece alone gives $\int^{\vee}dp^+/p^+\sim\log\vee$; the sum converges. This is the
+content of (R2), \texttt{sec:fin\_inst}. On the question whether $\vee\to\infty$ makes sense: it does, in this sense; the
+result comes from $p^+\lesssim k^+\max\{1,1/(|\vk|\ell)\}$ and is approached like $k^+/\vee$ (R2).
+
+\paragraph{Error (E3), p.~44.} The draft says: ``In the finite part the cut offs appear only through terms of order
+$\Lambda/k^+$ and $k^+/\vee$, through $\ln(1-k^+/\vee)$ and through the limits of the longitudinal integrals. These terms
+either vanish or the integrals converge, for $\Lambda\to0$ and $\vee\to\infty$.'' This is not correct term by term: the
+instantaneous terms have no pointwise limit, and several terms are integrable over the transverse plane only in
+combination. Proposed replacement (after ``\dots for $\Lambda\to0$ and $\vee\to\infty$''):
+\begin{quote}\small
+The limits exist under the following conventions. (i) The terms of Group~III that depend on $p^+$ only through the
+phase are the distributions $\int_0^\infty dp^+e^{-i\vk\cdot(\z-\y')p^+/k^+}=k^+[\pi\delta(s)-i\mathcal P\frac1s]$,
+$s=\vk\cdot(\z-\y')$, with the $\y'$ integral done first and the terms with the Wilson lines at $\y'$ and at $\z$ under
+one $\y'$ integral. (ii) The soft remainders of the plus-prescription terms cancel in four pairs, which must stand under
+one $\z$ integral: A, the term of Eq.~(7.10) with $[U(\w)-U(\y)]$ with Eq.~(7.40); B, the $[k^+/p^+]_+$ terms of the
+cubic part of Group~I.V with the $[\frac{k^+}{p^+(p^++k^+)}]_+$ term of Eq.~(7.36); C, the $[k^+/p^+]_+$ and
+$[k^+/(k^+-p^+)]_+$ terms of the quadratic part of Group~I.V with the $[\frac{k^+}{p^+(p^++k^+)}]_+$ term of
+Eq.~(7.38); D, the $\int_0^{k^+}dp^+[1/p^+]_+e^{-i\vk\cdot(\z-\w)p^+/k^+}$ part of Eq.~(7.10) with Eq.~(7.42) (in the
+Group~III member $\y'\to\w'$, and $\x\leftrightarrow\y$ in pair D). (iii) In Group~I.III the $\w$ integral is done before
+the $\z$ integral. (iv) Group~II.IV and the quadratic parts of Groups~II.I and III.III are integrated together over the
+position of the pair of gluons; their large-distance tails cancel with weights $1:1:-2$. (v) The collinear point of
+Group~I.V is cut off rotation invariantly.
+\end{quote}
+(The wording of (ii)--(v) follows (R2) \texttt{sec7\_finite.tex}, Sec.~\texttt{fin\_together}; the Group~I equation
+numbers are those of the draft. Which Group~I members are printed is checked in the Group~I note; on the Group~III side every
+member of the pairs, i.e.\ the plus-prescription terms of (7.36) and (7.38) and the whole of (7.40) and (7.42), is printed and enters
+(7.50), and no term of (R1) is missing.) The draft also refers to a principal value only in Section~4; if the finite part of
+Group~I.III is to be read with a principal value as in (R2), that should be repeated in Section~7 (Group~I note).
+
+\paragraph{Averages (7.2), (7.3).}\label{sec:fpart} (7.2) follows from global colour invariance (A1) \ok. The normalisation of
+(7.3) is right ($d^{abc}d^{abc}=(N_c^2-4)(N_c^2-1)/N_c$) \ok. But the sentence ``The projectile is invariant under
+global colour rotations, so that $\langle\rho^a(u)\rangle=0$ and the averages \dots are (7.2), (7.3)'' is \wrong\ for (7.3):
+invariance only gives
+\begin{align}\label{eq:fpart}
+&\big\langle\{\rho^a(\mathbf u_1)\rho^b(\mathbf u_2)\rho^c(\mathbf u_3)\}_{\rm sym}\big\rangle=
+\frac{N_c\,d^{abc}}{(N_c^2-4)(N_c^2-1)}\,\sigma(\mathbf u_1,\mathbf u_2,\mathbf u_3)
++\frac{f^{abc}}{N_c(N_c^2-1)}\,\tau(\mathbf u_1,\mathbf u_2,\mathbf u_3),\notag\\
+&\tau(\mathbf u_1,\mathbf u_2,\mathbf u_3)\equiv f^{efg}\big\langle\{\rho^e(\mathbf u_1)\rho^f(\mathbf u_2)\rho^g(\mathbf u_3)\}_{\rm sym}\big\rangle ,
+\end{align}
+with $\tau$ totally antisymmetric in the points. \texttt{gIII\_fpart.py}: for three charged sites $\tau=0$ for every
+singlet state (proof: $Q^a\psi=0$ lets one express one charge by the other two; checked for $3\,3\,3$, $3\,8\,\bar3$,
+$8\,8\,8$, $3\,\bar3\,8$), but with four charged sites $\tau\neq0$: $3\,3\,\bar3\,\bar3$: $g_f=-0.0109,\,-0.0210$;
+$3\,\bar3\,3\,\bar3$: $+0.0040,\,-0.0184$; $3\,3\,3\,8$: $-0.0011,\,-0.0077$ (with $g_d$ of the same order; residuals
+$\le1.5\times10^{-16}$, $|Q\psi|\le7\times10^{-15}$). Charge conjugation does not remove $\tau$ (it is $C$-even). In
+\texttt{gIII\_colour.py} the printed averages of all Group~III cubic rows and of (7.46), (7.49) fail for the four-site
+projectile (relative deviations $0.12$--$0.33$) and become exact ($\le1.2\times10^{-15}$) when the $\tau$ term of
+Eq.~\eqref{eq:fpart} is added. Correction (either of the two):
+\begin{itemize}
+\item[(a)] state (7.3) as an assumption: ``We assume, in addition, that the symmetrised three-point function has no
+$f^{abc}$ part, \dots (7.3)'' (this is (A2) of (R2)); or
+\item[(b)] replace (7.3) by Eq.~\eqref{eq:fpart} and add to every averaged cubic term the term
+$\frac{t}{N_c(N_c^2-1)}\,\tau(\mathbf p_1,\mathbf p_2,\mathbf p_3)\,C^{abc}f^{abc}$, with $C^{abc}$ the colour tensor of the
+ordered operator $C^{abc}\rho^a(\mathbf p_1)\rho^b(\mathbf p_2)\rho^c(\mathbf p_3)$ and $t=1$ for an ordered product,
+$t=2$ for $\rho\{\rho,\rho\}$ and $\{\rho,\rho\}\rho$ (the contact terms are unchanged). For the combined terms
+(checked to $10^{-12}$ in \texttt{gIII\_colour.log}):
+\begin{align}
+(7.46):&\quad +\frac{2\,\tau(\x',\y,\x)}{N_c(N_c^2-1)}\Big[N_c\Tr\big\{\big(U^\dagger(\w')-U^\dagger(\x')\big)U(\w)\big\}\notag\\&\qquad
+-\Tr\big\{T^eU^\dagger(\w')U(\z)T^eU^\dagger(\x)U(\w')\big\}+\Tr\big\{T^eU^\dagger(\x')U(\z)T^eU^\dagger(\x)U(\x')\big\}\Big],\\
+(7.49):&\quad -\frac{2\,\tau(\x',\y,\x)}{N_c(N_c^2-1)}\Big[\Tr\big\{T^eU^\dagger(\mathbf v)\big(U(\w)-U(\y)\big)\notag\\&\qquad\times T^e\big(U^\dagger(\z)-U^\dagger(\x)\big)U(\mathbf v)\big\}
+-(\mathbf v\to\x')\Big],
+\end{align}
+inside the curly bracket that carries the $\sigma$ term, with $\mathbf v=\y'$ in the $L(\y')$ part and $\mathbf v=\z$ in
+the $L(\z)$ part of (7.49).
+\end{itemize}
+For $SU(2)$, $d^{abc}=0$ and the $\sigma$ terms are absent; the printed factor $1/(N_c^2-4)$ should then be read as
+multiplying $\sigma=0$ (one sentence would avoid the formal $0/0$).
+
+\section{Group III, Eqs.~(7.33)--(7.43)}
+
+\paragraph{(7.33) Term I.} Prefactor $-\frac{1}{(2\pi)^3}\frac{ig^4}{8\pi^5}\frac1{k^+}$, phase $e^{-i\vk\cdot(\w-\w')}$,
+kernel, colour operator and ordering $\rho(\x')\rho(\y)\rho(\x)$ as in \texttt{B-III1}. \ok. The colour operator equals
+that of (7.12) for every site assignment ($\le1.3\times10^{-14}$; \texttt{gIII\_colour}, (a)), and the kernel is that of
+(7.12) with opposite sign: the two cancel, as stated in Sec.~7.2. \ok.
+
+\paragraph{(7.34) Term II and (7.35).} (7.34) as \texttt{B-III2} \ok. (7.35) as \texttt{E-III.II-3/2}: cubic coefficient
+$-N_c\sigma(\y,\x',\x)/((N_c^2-4)(N_c^2-1))$ with the three $fd$ structures; contact terms $+\frac i2\delta(\x'-\y)n(\y,\x)$,
+$+\frac i2\delta(\x'-\x)n(\x,\y)$, $-\frac i2\delta(\y-\x)n(\x,\x')$ with their traces. Numerically exact for all three-site
+singlets ($\le1.5\times10^{-15}$) \ok\ (under (7.3), see (E2)).
+
+\paragraph{(7.36) Term III, cubic, and (7.37).} (7.36) as \texttt{B-III3one}: $\frac{ig^4}{8\pi^4}\frac1{k^+}
+\int_0^\infty\frac{dp^+}{2\pi}$, the kernels of the $L(\y')$ and $L(\z)$ parts (with $+1/k^+$ on the $L(\z)$ part),
+$[\frac{k^+}{p^+(p^++k^+)}]_+$ with subtraction at $p^+=0$, the recoil phase, the anticommutator
+$\rho^{e'}(\x')\{\rho(\y),\rho(\x)\}$ and $f^{c'd'a}$. \ok. (7.37) as \texttt{E-III.III-3/2}: $-2N_c\sigma(\x',\y,\x)$,
+contacts $+i\delta(\x'-\y)n(\y,\x)$, $-i\delta(\x'-\x)n(\x,\y)$ (factor $i$, not $i/2$, because of the anticommutator),
+both for $L(\y')$ and $L(\z)$; numerically exact ($\le1.8\times10^{-15}$) \ok. Instantaneous terms: see Sec.~\ref{sec:conv}
+(convention not stated in the draft).
+
+\paragraph{(7.38) Term III, quadratic, and (7.39).} (7.38) as \texttt{B-III3two}, four terms: (1)
+$\frac{g^4}{4\pi^4}$, no factor $1/k^+$, with $1/(p^+(\x-\z)^2+k^+(\x-\w)^2)$; (2) $-\frac{g^4}{4\pi^4}\frac1{k^+}$ with
+$[\frac{k^+}{p^+(p^++k^+)}]_+$; (3) $-\frac{g^4}{4\pi^4}\frac1{k^{+2}}$ with $p^+/(p^+(\x-\z)^2+k^+(\x-\w)^2)$ and the
+$L(\y')$/$L(\z)$ brackets; (4) $+\frac{g^4}{8\pi^5}\frac1{k^+}$ with the logarithm and $e^{-i\vk\cdot(\w-\w')}$. \ok.
+(7.39) is the average with $n(\x',\x)/(N_c^2-1)$ and the traces $N_c\Tr\{(U^\dagger(\mathbf v)-U^\dagger(\x'))(U(\x)-U(\z))\}
+-\Tr\{T^eU^\dagger(\z)(U(\w)-U(\z))T^e(U^\dagger(\mathbf v)-U^\dagger(\x'))U(\z)\}$, $\mathbf v=\y',\z$; exact
+($\le5.7\times10^{-15}$) \ok, and equal to \texttt{rows/S-III\_III-2o}. See (O1) for term (3).
+
+\paragraph{(7.40), (7.41) Term V; (7.42), (7.43) Term VI.} As \texttt{B-III5}, \texttt{E-III.V-3/2} and \texttt{B-III6},
+\texttt{E-III.VI-3/2}: prefactors $\frac{ig^4}{4\pi^4}\frac1{k^+}$, the kernels of the cubic part of (7.36) (as stated in
+(R2): Rows III.III, III.V and III.VI have the same cubic kernels), ordering $\rho(\x')\rho(\x)\rho(\y)$ for V and
+$\rho(\x')\rho(\y)\rho(\x)$ for VI, contacts with $\pm\frac i2$. Averages exact ($\le1.1\times10^{-15}$) \ok.
+
+\section{Section 7.2, Eqs.~(7.44)--(7.52)}
+
+\paragraph{Error (E1), text before (7.44).} ``The two cubic $\rho$ terms of Group II.I, Eq.~(7.19) and Group III.II,
+Eq.~(7.17), are added'' is \wrong: (7.17) and (7.19) are the two cubic terms of Group~II.I, (7.34) is Group~III.II, and
+three terms are added. Correct: ``The two cubic $\rho$ terms of Group~II.I, Eqs.~(7.17) and (7.19), and the cubic
+$\rho$ term of Group~III.II, Eq.~(7.34), are added and we define''.
+
+\paragraph{(7.44), (7.45).} (7.19) is the Hermitian conjugate of (7.17) with $\w\leftrightarrow\w'$ (operator check
+$\le1.8\times10^{-14}$); Group~II has no ``+c.c.'', so (7.17)+(7.19) is (7.17)+c.c. The colour operator of (7.34) has
+twice the prefactor of (7.17) and the same kernel, and (7.17)$+2\,$(7.34) gives the bracket of (7.45),
+\[
+\big[U^{ab'}(\w')-U^{ab'}(\x')\big]\{\rho^{b'}(\x'),\rho^b(\y)\}+i\delta^{(2)}(\x'-\y)f^{ac'h}U^{hg}(\x')\big[U^{c'b}(\x')-U^{c'b}(\z)\big]\rho^g(\x'),
+\]
+times $f^{cbd}U^{ac}(\w)\rho^d(\x)-f^{acd}U^{cb}(\z)U^{de}(\x)\rho^e(\x)$: exact (analytic, and $\le5.8\times10^{-15}$
+for all site assignments) \ok. Prefactor $-\frac1{(2\pi)^3}\frac{ig^4}{16\pi^5}\frac1{k^+}$, the logarithm
+$\log\frac{(\x-\z)^2}{(\x-\w)^2}$ and the kernel as in (7.17) \ok.
+
+\paragraph{(7.46).} $-2N_c\sigma(\x',\y,\x)\,fd[U^\dagger(\x)U(\z)][(U^\dagger(\w')-U^\dagger(\x'))U(\x)]$ (only the
+part $f^{acd}U^{cb}(\z)U^{de}(\x)$ of the right bracket survives, because $f^{cbe}d^{b'be}=0$), and the three contact
+terms with $i/(N_c^2-1)$; exact for all three-site singlets ($\le1.7\times10^{-15}$) \ok\ (under (7.3)).
+
+\paragraph{(7.47), (7.48), (7.49).} The text before (7.47) is right. With the prefactors $\frac1{8\pi^4}$, $\frac1{4\pi^4}$,
+$\frac1{4\pi^4}$ of (7.36), (7.40), (7.42) and their common kernels and phases, $L_{3a}+2L_5+2L_6$ equals the bracket of
+(7.48),
+\begin{align*}
+f^{c'd'a}A^{c'}\Big[&\big[U^{ac}(\w)-U^{ac}(\y)\big]\big[U^{d'b}(\z)-U^{d'b}(\x)\big]\{\rho^c(\y),\rho^b(\x)\}\\
+&+i\delta^{(2)}(\y-\x)\big(f^{deg}U^{ad}(\w)U^{d'e}(\x)-f^{dbg}U^{ad}(\x)U^{d'b}(\z)\big)\rho^g(\x)\Big],
+\end{align*}
+$A^{c'}=[U^{c'p}(\mathbf v)-U^{c'p}(\x')]\rho^p(\x')$, $\mathbf v=\y'$ or $\z$: exact (analytic, and $\le1.9\times10^{-14}$)
+\ok. (7.49): $+2N_c\sigma(\x',\y,\x)$ times the two $fd$ structures and the three contact terms; exact
+($\le2.5\times10^{-15}$) for $L(\y')$ and $L(\z)$ \ok\ (under (7.3)).
+
+\paragraph{(7.50).} The list (I.2a, I.2b, I.3, I.5a, I.5b, II.1c--II.1g, II.4, III.3b, $N^{(\rm A)}$, $N^{(\rm B)}$) is the
+complete set of finite rows of (R1) after the cancellation of I.IV against III.I; nothing is missing and nothing is extra;
+the equation lists after (7.50) (operators (7.4), (7.7), (7.10), (7.13), (7.15), (7.21)--(7.25), (7.31), (7.38), (7.45),
+(7.48); averages (7.5), (7.9), (7.11), (7.14), (7.16), (7.26)--(7.30), (7.32), (7.39), (7.46), (7.49)) match. \ok. The sum
+is defined only with the conventions of (E3); in particular $N^{(\rm B)}$ is not integrable over $\z$ by itself: its
+soft remainders cancel against Group~I terms (pairs A, B, D), and the plus-prescription term of III.3b against Group~I.V
+(pair C).
+
+\paragraph{(7.51).} Assembly \pl; the equation numbers of Sections 5 and 6 quoted there ((5.9), (5.13), (6.22), (6.25)) were
+not checked here.
+
+\paragraph{(7.52).} The statement that the finite terms have a logarithmic large-distance divergence (both gluons far from
+the projectile) which cancels against that of the DGLAP and running-coupling terms, so that only the sum (7.52) is
+infrared finite for a colour-singlet projectile and $\vk\neq0$, agrees with the verified tail analysis (R2)
+(\texttt{sec:dg\_tail}, Table~\texttt{tab:tails}): with $\mathcal U$ the unit of that table, the tail of the unsubtracted
+Row~II.IV is DGLAP $\frac1{12}$, RC $-\frac{11}{12}$, remnant $-1$, tensor $\frac16\cos2\varphi$, and it is cancelled by
+Rows II.I and III.III (weights $1:1:-2$); hence the tail of $N_{\rm fin}$ is minus that of DGLAP$+$RC, i.e.\
+$+\frac56\,\mathcal U$. \pl\ (no new computation here). The draft should add that the cancellation inside $N_{\rm fin}$
+(pairs A--D, joint tail of II.IV, II.I, III.III) holds only under the conventions of (E3), and that for a coloured projectile
+and a target that is not uniform at large distance a remainder proportional to the total charge survives (R2).
+
+\section{Open points}\label{sec:open}
+\begin{itemize}
+\item[(O1)] \textbf{Third term of (7.38).} Its $p^+$ coefficient $\frac{p^+}{p^+(\x-\z)^2+k^+(\x-\w)^2}$ tends to
+$\frac1{(\x-\z)^2}$ at large $p^+$, so that $\int_0^\infty dp^+$ has no pointwise limit. Exactly,
+\[
+\frac{p^+}{p^+(\x-\z)^2+k^+(\x-\w)^2}=\frac1{(\x-\z)^2}-\frac{k^+(\x-\w)^2}{(\x-\z)^2\,\big[p^+(\x-\z)^2+k^+(\x-\w)^2\big]},
+\]
+the second piece is convergent, and the first is an instantaneous term of the form \eqref{eq:inst}, with the bracket
+$\Kv(\y'-\z)\cdot[\dots\Kv(\x'-\y')L(\y')-\dots\Kv(\x'-\z)L(\z)]$ vanishing at $\y'\to\z$ exactly as in the cubic rows. So it is finite
+by the same mechanism (\texttt{gIII\_long}, (2)), provided the same convention ($\y'$ first, both pieces together) is used.
+(R2) states the convention for the cubic instantaneous terms only (\texttt{sec:fin\_inst}); for this quadratic term it is
+not stated and has not been checked with the actual kernel. The term (1) of (7.38) falls like $1/p^+$ times the phase and
+converges for $s\neq0$ with an integrable $\log|s|$ at $s=0$.
+\item[(O2)] Whether the author intends (7.3) as an assumption (option (a) of (E2)) or wants the general form (option (b)).
+\item[(O3)] (7.51), (7.52): only the structure was checked; the DGLAP and RC equations of Section 6 are outside this note.
+\item[(O4)] The draft uses $\ln$; the brief asks for $\log$ (style only).
+\end{itemize}
+
+\section{Simplifications (exact identities)}
+\begin{itemize}
+\item[(S1)] In (7.45), by $f^{abc}U^{aa'}U^{bb'}U^{cc'}=f^{a'b'c'}$ ($U$ real orthogonal, $\det U=1$),
+$f^{ac'h}U^{hg}(\x')U^{c'b}(\x')=f^{mbg}U^{am}(\x')$ (checked to $3\times10^{-16}$). Then with
+$R^{ab}_{\;e}(\w,\x)\equiv f^{cbe}U^{ac}(\w)-f^{acd}U^{cb}(\z)U^{de}(\x)$ the colour operator of (7.45) is
+\[
+\Big\{\big[U^{ab'}(\w')-U^{ab'}(\x')\big]\{\rho^{b'}(\x'),\rho^b(\y)\}+i\delta^{(2)}(\x'-\y)\,R^{ab}_{\;g}(\x',\x')\,\rho^g(\x')\Big\}\,
+R^{ab}_{\;e}(\w,\x)\,\rho^e(\x),
+\]
+i.e.\ the contact term is the right bracket with $\w,\x\to\x'$. Replaces the curly bracket of (7.45).
+\item[(S2)] (O1): split the third term of (7.38) as above into an instantaneous piece and an absolutely convergent piece;
+this makes the needed convention explicit. Replaces the third term of (7.38) (and correspondingly of (7.39)).
+\item[(S3)] Since (7.36), (7.40), (7.42) share kernels and phases, Group~III.III (cubic), III.V and III.VI need not be
+printed separately at all: (7.48), (7.49) can replace (7.36), (7.37), (7.40)--(7.43) in the final list (they are kept in
+7.1 only for the derivation). Likewise (7.45), (7.46) replace (7.17)--(7.20), (7.34), (7.35), and (7.33) together with
+(7.12) can be dropped with the sentence on their cancellation.
+\item[(S4)] Notation: with $D(\mathbf a,\mathbf b)=\Tr\{U^\dagger(\mathbf a)U(\mathbf b)\}$,
+$Q(A,B)=\Tr\{T^eAT^eB\}$, $G(A,B)=f^{hmn}d^{hst}A^{ns}B^{tm}=-i\,\Tr\{T^hAD^hB\}$ ($(D^h)_{bc}=d^{hbc}$) the averages (7.35)--(7.49)
+shorten considerably; this is notation only.
+\end{itemize}
+
+\section{Equation table}
+\begin{center}\small\begin{tabular}{lll}
+\toprule
+Eq. & status & one line\\\midrule
+(7.1) & \ok & subtraction at $0$ for $[\frac{k^+}{p^+(p^++k^+)}]_+$; say that $f$ includes the recoil phase\\
+(7.2) & \ok & follows from global colour invariance\\
+(7.3) & \wrong\ (derivation) & normalisation right; no-$f$-part is an assumption, not implied (E2)\\
+p.~44 text & \wrong & ``either vanish or the integrals converge'': conventions missing (E3)\\
+(7.33) & \ok & = \texttt{B-III1}; cancels (7.12) (same colour operator, opposite kernel)\\
+(7.34) & \ok & = \texttt{B-III2}\\
+(7.35) & \ok & = \texttt{E-III.II-3/2}; numerically exact, contact $\pm\frac i2$\\
+(7.36) & \ok & = \texttt{B-III3one}; instantaneous terms need convention (E3)(i)\\
+(7.37) & \ok & = \texttt{E-III.III-3/2}; contacts $\pm i$; exact for $L(\y')$, $L(\z)$\\
+(7.38) & \ok/\open & = \texttt{B-III3two}; third term instantaneous-type (O1)\\
+(7.39) & \ok & = \texttt{S-III\_III-2o}; numerically exact\\
+(7.40), (7.41) & \ok & = \texttt{B-III5}, \texttt{E-III.V-3/2}\\
+(7.42), (7.43) & \ok & = \texttt{B-III6}, \texttt{E-III.VI-3/2}\\
+text before (7.44) & \wrong & equation references (E1)\\
+(7.44), (7.45) & \ok & exact operator identity; simplification (S1)\\
+(7.46) & \ok & numerically exact (under (7.3)); $f$-part term if (E2)(b)\\
+(7.47), (7.48) & \ok & exact operator identity\\
+(7.49) & \ok & numerically exact (under (7.3)); $f$-part term if (E2)(b)\\
+(7.50) & \ok & complete, nothing extra; needs conventions (E3)\\
+(7.51) & \pl & assembly; Sec.~5/6 references not checked\\
+(7.52) & \pl & consistent with the verified tail analysis\\
+\bottomrule
+\end{tabular}\end{center}
+\end{document}
