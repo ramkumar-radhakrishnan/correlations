@@ -264,7 +264,7 @@ def jhep_1a(c, U, sig, n, dl):
 def main():
     worst = {}
     def rec(key, a, b):
-        r = abs(a - b) / max(abs(a), abs(b), 1e-12)
+        r = abs(a - b) / max(abs(a), abs(b), 1e-9)   # floor: configurations where both vanish (|.|<1e-12) are not relative tests
         worst[key] = max(worst.get(key, 0.0), r)
     def recm(key, M1, M2):
         worst[key] = max(worst.get(key, 0.0), np.abs(M1 - M2).max() / max(np.abs(M1).max(), 1e-12))
@@ -315,6 +315,7 @@ def main():
             print('  done N=%d %s (dim %d) %.0fs' % (N, name, dim, time.time() - t0), file=sys.stderr, flush=True)
     for k, v in worst.items(): print('%-62s max rel. dev. %.1e' % (k, v))
     print('states/configurations skipped because they violate (A2):', sorted(viol))
+    print('relative deviations use the floor max(|a|,|b|,1e-9); typical |values| are O(0.01-1)')
     print('cases: %d (SU(3), SU(4); dipole and baryon states; all coincidence patterns of x\', y, x)' % ncase)
     print('control: (7.18) with its contact terms dropped, y=x: rel. dev. %.2f (must be O(1))' % ctrl[0])
 

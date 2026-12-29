@@ -163,3 +163,20 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+def on_surface():
+    """N_c + N_d on the surface D = 0 (random points), and N_ab there (no zero needed: log ratio of 1c+1d vanishes)"""
+    from scipy.optimize import brentq
+    mx = 0; scale = 0
+    for _ in range(200):
+        x, z, w, xp, wp0 = (rnd() for _ in range(5))
+        dirn = rng.normal(size=2); dirn /= np.linalg.norm(dirn)
+        ss = np.linspace(-4, 4, 801); vals = [Dden(x, z, w, xp, wp0 + s * dirn) for s in ss]
+        idx = [i for i in range(800) if vals[i] * vals[i + 1] < 0]
+        if not idx: continue
+        i = idx[0]; s0 = brentq(lambda s: Dden(x, z, w, xp, wp0 + s * dirn), ss[i], ss[i + 1], xtol=1e-15)
+        wp = wp0 + s0 * dirn
+        a, b = Nc(x, z, w, xp, wp), Nd(x, z, w, xp, wp)
+        mx = max(mx, abs(a + b) / max(abs(a), abs(b))); scale = max(scale, abs(a))
+    print('N_c + N_d on D=0 (200 random points): max |N_c+N_d|/max(|N_c|,|N_d|) = %.1e' % mx)
+on_surface()

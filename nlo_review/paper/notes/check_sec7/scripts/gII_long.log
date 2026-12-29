@@ -1,0 +1,25 @@
+[1] Jacobian: xi = k/(p+k)
+    p^+/(p^++k^+)^2 dp^+ = ((1 - xi)/xi) dxi ;  1 + p^+/k^+ = 1/xi
+    p^+ in (0, vee-k^+)  <->  xi in (k^+/vee, 1): k/vee
+[2] end point: int_{k/vee}^1 dxi (1-xi)/xi = k/vee - log(k) + log(vee) - 1
+    -> log(vee/k^+) [BFKL]  - 1 [second term of (7.31)]  + k^+/vee [-> 0]
+    cut off c=1e-01: int_0^c (1-xi)/xi (f-f(0)) = -1.63e-02  (-> 0; here f-f(0)=O(xi^2))
+    cut off c=1e-02: int_0^c (1-xi)/xi (f-f(0)) = -1.74e-04  (-> 0; here f-f(0)=O(xi^2))
+    cut off c=1e-03: int_0^c (1-xi)/xi (f-f(0)) = -1.75e-06  (-> 0; here f-f(0)=O(xi^2))
+[3] tensor term: no plus prescription needed
+    int_0^inf x J_2(x) e^{-a x} dx, a=1e-01: 1.702474 (-> 2)
+    int_0^inf x J_2(x) e^{-a x} dx, a=1e-02: 1.970002 (-> 2)
+    int_0^inf x J_2(x) e^{-a x} dx, a=1e-03: 1.997000 (-> 2)
+    q = k/xi  ->  the u integral is 4 pi xi^2/k^2 x (2 k^ik^j/k^2 - delta^{ij}): the xi integrand is (1-xi)/xi * xi^2 = xi(1-xi) -> 0 at xi->0
+    at fixed coordinates: int_0^1 dxi (1-xi)/xi e^{-i s/xi} = int_1^inf dt (t-1)/t^2 e^{-i s t}: conditionally convergent; check s=1:
+      int_1^1e+02 (t-1)/t^2 cos(t) dt = -0.258089
+      int_1^1e+03 (t-1)/t^2 cos(t) dt = -0.252167
+      int_1^1e+04 (t-1)/t^2 cos(t) dt = -0.253024
+      exact: -Ci(1) - [cos 1 - (pi/2 - Si 1)] = -0.252993
+[4] large-distance tails of term IV, units u = 2 N_c C (4pi/k^2) int d^2Y/Y^2 G_inf
+    tensor: int_0^1 xi(1-xi) dxi = 1/6  ->  (1/6) cos 2phi u
+    remnant: -(g^4 N_c/2pi^3)/(2pi)^3/k^2/k^+ = -1 x [2 N_c C 4pi/k^2] -> -1 u
+    DGLAP: 2N_c[1/6 -1 + 0] + beta0/2 = N_c/6 -> 1/12 u
+    RC: -beta0/2 -> -11/12 u
+    term IV total: -11/6 + (1/6) cos 2phi  (jhep tail table: -11/6 + cos2phi/6)
+    with II.I (2nd part) [-11/6 + cos2phi/6] and III.III (2nd part, with c.c.) [11/3 - cos2phi/3]: sum = 0 + cos2phi x 0
