@@ -39,7 +39,7 @@ def _strip(t):
     return t
 
 def _vectors(t):
-    t = re.sub(r"\\mathbf\s*\{?([a-zA-Z])\}?('?)", lambda m: ' ' + m.group(1) + ('p' if m.group(2) else '') + ' ', t)
+    t = re.sub(r"\\mathbf\s*(?:\{([a-zA-Z])\}|([a-zA-Z]))('?)", lambda m: ' ' + (m.group(1) or m.group(2)) + ('p' if m.group(3) else '') + ' ', t)
     return t
 
 def _frac(s):
@@ -70,7 +70,7 @@ def _brackets(t):
     for c in CLOSE: t = t.replace(c, ' ) ')
     return t
 
-TOK = re.compile(r"theta_w|INT\(lambda xi:|EE\(|K\(|sq\(|log\(|exp\(|cross\(|abs\(|PL|P1|P2|P3|xi|xp|yp|wp|kp|pp|"
+TOK = re.compile(r"theta_w|INTXI\(|EE\(|K\(|sq\(|log\(|exp\(|cross\(|abs\(|PL|P1|P2|P3|xi|xp|yp|wp|kp|pp|"
                  r"[xyzwkDs]|i|\d+\.?\d*|[()+\-*/@,]")
 
 def _implicit(t):
@@ -82,9 +82,9 @@ def _implicit(t):
         if out:
             L = out[-1]
             left_atom = L == ')' or re.fullmatch(r'theta_w|PL|P\d|xi|xp|yp|wp|kp|pp|[xyzwkDs]|i|\d+\.?\d*', L)
-            right_atom = tk.endswith('(') or tk.startswith('INT') or re.fullmatch(r'theta_w|PL|P\d|xi|xp|yp|wp|kp|pp|[xyzwkDs]|i|\d+\.?\d*', tk)
+            right_atom = tk.endswith('(') or re.fullmatch(r'theta_w|PL|P\d|xi|xp|yp|wp|kp|pp|[xyzwkDs]|i|\d+\.?\d*', tk)
             if left_atom and right_atom: out.append('*')
-        out.append('1j' if tk == 'i' else tk)
+        out.append('1j' if tk == 'i' else ('INT(lambda xi:' if tk == 'INTXI(' else tk))
     return ''.join(out)
 
 def _squares(t):
@@ -128,7 +128,7 @@ def kernel_py(t):
             k += 1
         t = t[:i] + ' exp(' + t[j:k - 1] + ') ' + t[k:]
     # integral over xi: integrand = following \frac{..}{..} and one bracketed group
-    while r'\int_0^1d xi' in t.replace(' ', '') and r'\int' in t:
+    while r'\int_0^1dxi' in t.replace(' ', ''):
         i = t.index(r'\int')
         m = re.match(r'\\int_0\^1\s*d\s*xi\s*', t[i:])
         j = i + m.end()
@@ -156,7 +156,8 @@ def kernel_py(t):
                 if d == 0: break
                 continue
             q += 1
-        t = t[:i] + ' INT(lambda xi: (' + t[j:q] + ')) ' + t[q:]
+        t = t[:i] + ' INTXI( (' + t[j:q] + ')) ' + t[q:]
+    t = t.replace(r'\times', ' ')
     t = _frac(t)
     t = _brackets(t)
     t = t.replace(r'\Big', ' ').replace(r'\big', ' ')
@@ -172,8 +173,9 @@ def kernels(label, text=None):
     parts = re.split(r'\\equiv', raw)
     out = {}
     for a, b in zip(parts[:-1], parts[1:]):
-        name = re.findall(r'(\\mathfrak K[^\s]*(?:\s*_\{[^}]*\})?|\\mathcal P_\d)\s*$', a.strip())
-        nm = a.strip().split()[-1] if not name else name[-1]
+        a = a.rstrip()
+        i0 = max(a.rfind(r'\mathfrak K'), a.rfind(r'\mathcal P'))
+        nm = a[i0:]
         body = b
         # cut at the next definition
         nxt = re.search(r',\s*(\\mathfrak K|\\mathcal P)', body)
@@ -187,7 +189,8 @@ def _pt(s):
     return s
 
 def colour_py(t):
-    t = _strip(t)
+    t = _strip(t).strip()
+    t = t.lstrip('=').rstrip().rstrip('.').rstrip(',')
     t = t.replace(r'\mathrm{Tr}', r'{\rm Tr}')
     # three-point function
     t = re.sub(r'd\^\{abc\}\\big\\langle\\big\\\{\\rho\^a\((.*?)\)\s*\\rho\^b\((.*?)\)\s*\\rho\^c\((.*?)\)\\big\\\}_\{\\rm sym\}\\big\\rangle',
