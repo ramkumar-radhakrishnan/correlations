@@ -70,7 +70,7 @@ def _brackets(t):
     for c in CLOSE: t = t.replace(c, ' ) ')
     return t
 
-TOK = re.compile(r"theta_w|INTXI\(|EE\(|K\(|sq\(|log\(|exp\(|cross\(|abs\(|PL|P1|P2|P3|xi|xp|yp|wp|kp|pp|"
+TOK = re.compile(r"theta_w|INTXI\(|EE\(|K\(|sq\(|log\(|exp\(|cross\(|abs\(|sqrt\(|arccos\(|PL|P1|P2|P3|xi|xp|yp|wp|kp|pp|"
                  r"[xyzwkDs]|i|\d+\.?\d*|[()+\-*/@,]")
 
 def _implicit(t):
@@ -81,7 +81,7 @@ def _implicit(t):
     for tk in toks:
         if out:
             L = out[-1]
-            left_atom = L == ')' or re.fullmatch(r'theta_w|PL|P\d|xi|xp|yp|wp|kp|pp|[xyzwkDs]|i|\d+\.?\d*', L)
+            left_atom = L == ')' or re.fullmatch(r'theta_w|PL|P\d|xi|xp|yp|wp|kp|pp|[xyzwkDs]|i|1j|\d+\.?\d*', L)
             right_atom = tk.endswith('(') or re.fullmatch(r'theta_w|PL|P\d|xi|xp|yp|wp|kp|pp|[xyzwkDs]|i|\d+\.?\d*', tk)
             if left_atom and right_atom: out.append('*')
         out.append('1j' if tk == 'i' else ('INT(lambda xi:' if tk == 'INTXI(' else tk))
@@ -109,7 +109,22 @@ def kernel_py(t):
     t = t.replace(r'\Kv', r'\mathcal K')
     # integral of a phase with [1/xi]_+ (jhep rows): -> E
     t = re.sub(r'\\int_\{0\}\^\{1\}d\\xi\s*\\Big\[\\frac\{1\}\{\\xi\}\\Big\]_\{\+\}\s*e\^\{-ik\\cdot\((.*?)\)\s*\\xi\}', r' EE(k\\cdot(\1)) ', t)
+    if r'\mathbf' not in t:                      # jhep_final rows: plain letters, primes
+        t = re.sub(r"(?<![a-zA-Z\\])([xyzwk])'", r" \1p ", t)
+        t = re.sub(r"\\left\(", "(", t); t = re.sub(r"\\right\)", ")", t)
+        t = t.replace(r'\left[', '[').replace(r'\right]', ']')
+        t = t.replace(r'\frac{1}{\xi\,(1+\xi)}', r'\frac{1}{xi(1+xi)}').replace(r'\frac{1}{\xi (1+\xi)}', r'\frac{1}{xi(1+xi)}')
+        t = re.sub(r'\\Big\[\\frac\{1\}\{xi\(1\+xi\)\}\\Big\]_\{\+\}', ' PL*\\\\frac{1}{xi(1+xi)} ', t)
     t = _vectors(t)
+    # \sqrt{..} -> sqrt(..), \arccos -> arccos
+    while r'\sqrt{' in t:
+        i = t.index(r'\sqrt{'); j = i + 6; d = 1; k = j
+        while d:
+            if t[k] == '{': d += 1
+            elif t[k] == '}': d -= 1
+            k += 1
+        t = t[:i] + ' sqrt(' + t[j:k - 1] + ') ' + t[k:]
+    t = t.replace(r'\arccos', ' arccos')
     t = t.replace(r'\theta_{ w }', ' theta_w ').replace(r'\theta_{w}', ' theta_w ')
     t = re.sub(r'\\big\|\s*\((.*?)\)\s*\\times\s*\((.*?)\)\s*\\big\|', r' cross((\1),(\2)) ', t)
     t = t.replace(r'\mathcal K', ' K').replace(r'\mathcal E', ' EE').replace(r'\mathcal P_1', ' P1 ').replace(r'\mathcal P_2', ' P2 ').replace(r'\mathcal P_3', ' P3 ')
