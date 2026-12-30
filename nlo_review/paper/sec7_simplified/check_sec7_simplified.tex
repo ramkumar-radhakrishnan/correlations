@@ -1,0 +1,293 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,enumitem,array}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=1pt,topsep=2pt}
+\newcommand{\x}{\mathbf x}\newcommand{\y}{\mathbf y}\newcommand{\z}{\mathbf z}\newcommand{\w}{\mathbf w}
+\newcommand{\xp}{\mathbf x'}\newcommand{\yp}{\mathbf y'}\newcommand{\wpr}{\mathbf w'}\newcommand{\vk}{\mathbf k}
+\newcommand{\dr}[1]{D(#1)}   % draft equation
+\newcommand{\nw}[1]{N(#1)}   % equation of the simplified section
+\title{Simplified Section 7 (Finite terms): changes, mapping and checks\\[2pt]\large companion note to \texttt{sec7\_finite\_simplified.tex}}
+\date{30 December 2026}
+\begin{document}
+\sloppy
+\maketitle
+
+\noindent\textbf{Notation.} \dr{7.n} is Eq.~(7.n) of the draft \texttt{Single\_gluon\_production\_at\_NLO\_1.pdf} (Section 7 = PDF pages 44--68,
+Eqs.~(7.1)--(7.52)); \nw{7.n} is Eq.~(7.n) of the simplified section as printed in \texttt{main\_sec7.pdf} (Eqs.~(7.1)--(7.47)).
+Labels \texttt{eq:s7-\dots} are the \LaTeX\ labels of the simplified section.
+
+\section{Files}
+All in \texttt{nlo\_review/paper/sec7\_simplified/}:
+\begin{itemize}
+\item \texttt{sec7\_finite\_simplified.tex}: the section body, \verb|\section{Finite terms}| \dots, to drop into the author's paper. It needs only
+\texttt{amsmath} and \texttt{amssymb}; it defines no macros; references to other sections are printed as numbers, as in the draft.
+Lines \verb|%% REPLACES ...| name the draft equations that a combined equation replaces. Colour averages are enclosed in comment markers
+\verb|%<COLOUR name>| \dots\ \verb|%</COLOUR>|, used by the scripts to read them; they do not print. Nothing is in colour.
+\item \texttt{main\_sec7.tex} $\to$ \texttt{main\_sec7.pdf}: standalone wrapper (\texttt{jheppub.sty}, copied from \texttt{../jhep\_final}); compiles
+with \texttt{pdflatex} without errors; 17 sheets: title page and 16 numbered pages, of which the section fills pages 1--16 (pages 1--15 in
+full). One overfull box of $0.95$\,pt remains (invisible).
+\item \texttt{check\_sec7\_simplified.tex/.pdf}: this note.
+\item \texttt{scripts/} (run with \texttt{python3 -I}, each with a \texttt{.log}):
+\begin{itemize}
+\item \texttt{s7s\_tex.py}: reads equations from the \texttt{.tex} (by label) and turns kernels and colour averages into Python expressions,
+so that the checks test the printed equations, not a separate transcription.
+\item \texttt{s7s\_colour.py}: colour checks with random $SU(3)$ and $SU(4)$ Wilson lines and explicit charge operators (uses
+\texttt{gIII\_colour}, \texttt{gII\_colour}, \texttt{fe\_colour} of \texttt{notes/check\_sec7/scripts}).
+\item \texttt{s7s\_kernels.py}: kernels and longitudinal integrals (random transverse points, quadrature in $p^+$, closed forms).
+\item \texttt{s7s\_prefactors.py}: prefactors read from the \texttt{.tex}, compared between operators and averages and with the draft.
+\item \texttt{s7s\_layout.py}, \texttt{s7s\_layout\_manual.py}, \texttt{s7s\_samemath.py}: line breaking of the long equations, and the check that
+it changed the layout only.
+\end{itemize}
+\end{itemize}
+The draft, \texttt{jhep\_final} and the \texttt{check\_sec7} files were not edited.
+
+\section{Changes with respect to the draft}
+The structure (introduction, 7.1 \emph{Finite terms for $\Lambda\to0$ and $\vee\to\infty$} with Groups I, II, III and their terms, 7.2
+\emph{The finite cross section}), the notation ($\mathcal K(\mathbf u)=\mathbf u/\mathbf u^2$, $\mathbb A^{(3)}$, $\mathbb B_2$, $\mathbb B_3$,
+$\mathcal A_{(1)}$--$\mathcal A_{(3)}$, $N^{\rm (A)}$, $N^{\rm (B)}$, term names $(2a)$, $(2b)$, $(3)$, $(5a)$, $(5b)$, $(1j)$, $(4)$, $(3b)$), the
+prefactor style and the text of the draft are kept. Kernels that occur in an operator and in its average are given a name, $\mathfrak K$, once.
+For every term the operator form and the colour-singlet averaged form are given.
+
+\subsection*{Corrections A1--A5 (\texttt{corrections\_sec7.pdf})}
+\begin{description}
+\item[A1] The sentence before \dr{7.2}, \dr{7.3} is replaced by the A1 text (assumption that the $f^{abc}$ part of the symmetrised three-point
+function vanishes; holds identically for three charged points); \dr{7.2}, \dr{7.3} unchanged as \nw{7.3}, \nw{7.4}; added: ``The averaged cubic
+terms below depend on this assumption; the operator forms do not.'' No $f^{abc}$ (or $\tau$) terms anywhere.
+\item[A2] Text before $N^{\rm (A)}$, \nw{7.36}: ``The two cubic $\rho$ terms of Group II.I and the cubic $\rho$ term of Group III.II are added''.
+``c.c.'' is defined once, in the introduction, as the Hermitian conjugate for operators.
+\item[A3] The sentence after the II.I kernels is rewritten for the merged kernel \nw{7.24} (the draft's (7.21)+(7.22) is one term): the
+$\mathcal P_1$ term is regular on $D=0$; the $\mathcal P_2$ and $\mathcal P_3$ terms each have a pole on $D=0$ that cancels between them, so they
+are integrated together; the factors $1/[(\x-\z)^2-(\x-\w)^2]$ and $1/[(\xp-\z)^2-(\xp-\wpr)^2]$ are cancelled by the zeros of the logarithms.
+\item[A4] The typo of \dr{7.11} disappears: its average is rewritten, \nw{7.15}.
+\item[A5] ``These terms either vanish or the integrals converge'' is replaced by a sentence that refers to the conditions (i)--(v), which are
+stated in a paragraph \emph{Conditions for the limits} at the end of the introduction.
+\end{description}
+\subsection*{Conditions B1--B5 and the additional statements}
+\begin{description}
+\item[B1] condition (i), with \nw{7.5}; the $\y'$ integral first, Wilson line at $\y'$ and at $\z$ under one $\y'$ integral; the
+$1/(k^+(\x-\z)^2)$ terms of Group III.III, \nw{7.34}, ``are of the same type and are defined in the same way''.
+\item[B2] condition (ii): pairs A--D, one $\z$ integral, $\y'\to\w'$ in the Group III member (pair D also $\x\leftrightarrow\y$, from groupI M3);
+$N^{\rm (B)}$ not integrable over $\z$ alone. Pair D uses the explicit split \nw{7.14} (groupI S4).
+\item[B3] condition (iii): principal values, no $i\varepsilon$, $\w$ before $\z$ (Group I, term III).
+\item[B4] condition (iv) and a paragraph in 7.2 with the tails $-\frac{11}6+\frac16\cos2\varphi$, the same, $\frac{11}3-\frac13\cos2\varphi$
+(ratio $1:1:-2$), the remaining $+\frac56$ against $-\frac56$ of DGLAP$+$RC (groupII ``recommended addition'').
+\item[B5] condition (v), and after \nw{7.20}: ``The first colour structure of Eq.~(7.19) vanishes at $\z=\x$; at this point the term in the
+square bracket is integrable with the angular integral first, condition (v).''
+\item[Extra] after \nw{7.1}: the prescription acts on the whole $p^+$-dependent function, recoil phases and energy denominators included;
+phase convention $e^{-i\vk\cdot(\w-\w')}$ (unprimed $-$ primed) stated once, with the list of recoil phases of each term; after \nw{7.30}: with
+$\xi=k^+/(p^++k^+)$ the first term needs no plus prescription, its bracket is traceless in $\y'-\y$ and the $p^+$ integral converges after the
+$\y-\y'$ integral; $\vee$ is the upper cut off; the limits $\vee\to\infty$, $\Lambda\to0$ are taken at fixed $\epsilon$, before $\epsilon\to0$
+(with the reason from \emph{On $\vee\to\infty$} of \texttt{corrections\_sec7}); $\xi=p^+/k^+$ everywhere except Group II term IV,
+$\xi=k^+/(p^++k^+)$.
+\end{description}
+\subsection*{C, D1--D6 and the S-items}
+\begin{description}
+\item[C] The sentence on $\frac{67}9-\frac{\pi^2}3$ follows \nw{7.7}; it refers to \nw{7.19}, the form of \dr{7.15} used here.
+\item[D1] \dr{7.4}, \dr{7.5} $\to$ \nw{7.6} with the LO operator \nw{7.7} (groupI S7); \dr{7.12}, \dr{7.33} dropped with one sentence (S8);
+$N^{\rm (A)}$, \nw{7.37}/\nw{7.39}, replaces \dr{7.17}--\dr{7.20}, \dr{7.34}, \dr{7.35}; $N^{\rm (B)}$, \nw{7.41}--\nw{7.44}, replaces
+\dr{7.36}, \dr{7.37}, \dr{7.40}--\dr{7.43} (groupIII S3); in 7.1 these terms are described in words and given only in 7.2.
+\item[D2] closed forms \nw{7.2} ($\mathcal E$), used in $\mathfrak K^{\rm (I)}_{(3w)}$, $\mathfrak K^{\rm (I)}_{(5a)}$, $\mathfrak K^{\rm (I)}_{(5b)}$
+and \nw{7.14}; Group I, term III has one prefactor (groupI S1, S2). The $p^+$ integrals of Group II.IV and Group III stay as plus-prescription
+integrals.
+\item[D3] (7.21)+(7.22) merged into the $\mathcal P_1$ term of \nw{7.24}, and the five terms \dr{7.21}--\dr{7.25} written as one kernel
+\nw{7.24} with one colour operator, $R^{ab}_{d'}R^{ab}_d$, \nw{7.22}, \nw{7.23}; averages \dr{7.26}--\dr{7.30} as one, \nw{7.28}, \nw{7.29}. The
+``similarly for (7.23)+(7.24)'' is \emph{not} applied in the form of groupII S2 (see open point O1).
+\item[D4] contact term of $N^{\rm (A)}$ with $f^{ac'h}U^{hg}(\xp)U^{c'b}(\xp)=f^{mbg}U^{am}(\xp)$ as $R^{ab}_g(\xp,\z,\xp)$ (groupIII S1); all
+averages (\nw{7.11}, \nw{7.15}, \nw{7.18}, \nw{7.21}, \nw{7.29}, \nw{7.35}, \nw{7.39}, \nw{7.44}) in the two-difference form (groupI S5, groupII
+S3); contact term of $\mathcal O_{\rm B}$, \nw{7.43}, in $[U-U]$ form.
+\item[D5] the $\frac{11}6$ line of \dr{7.15} merged into its main bracket, \nw{7.19} (groupI S6).
+\item[D6] $\theta_{\w}/(|(\x-\w)\times(\z-\w)|(\z-\w)^2)$ in \nw{7.13} (groupI S3).
+\item[groupIII S2] third term of \dr{7.38} split into an instantaneous piece and the rest, in $\mathfrak K^{(\z)}_{(3b)}$, \nw{7.34}.
+\item[groupIII S4] (notation $D$, $Q$, $G$) not used: the traces are written out, as in the draft.
+\item[New notation] $R^{ab}_e(\w,\z,\x)$, \nw{7.22}, in both forms; $\mathcal Q$, \nw{7.29}; $\mathcal O^{(\mathbf v)}_{(3b)}$, \nw{7.32};
+$\mathcal O^{(\mathbf v)}_{\rm B}$, \nw{7.43}; $D$ after \nw{7.23}.
+\end{description}
+\subsection*{Error found and corrected while writing}
+In the first version of \nw{7.34} the second term of $\mathfrak K^{(\y')}_{(3b)}$ had $1/(k^+(\x-\w)^2)$ instead of $1/(\x-\w)^2$; the kernel
+check against \dr{7.38} found it (relative deviation $0.41$, kept in \texttt{s7s\_kernels.log} as a control) and it was corrected.
+
+\section{Mapping draft $\to$ simplified section}
+\begin{longtable}{@{}p{3.1cm}p{2.9cm}p{5.6cm}p{4.0cm}@{}}
+\toprule
+draft & new & change & check (Sec.~\ref{sec:checks})\\\midrule\endhead
+\dr{7.1} & \nw{7.1} & unchanged; sentence on $f$ added & definition\\
+-- & \nw{7.2} & closed forms (D2) & K1 ($\le3\times10^{-15}$)\\
+\dr{7.2}, \dr{7.3} & \nw{7.3}, \nw{7.4} & unchanged, stated as assumption (A1) & --\\
+-- & \nw{7.5} & condition (i) (B1) & K1 (distribution)\\
+\dr{7.4}, \dr{7.5}, \dr{7.6} & \nw{7.6}, \nw{7.7} & one equation in terms of LO; LO operator written out & C1, P\\
+\dr{7.7} & \nw{7.8}, \nw{7.9} & kernel named, operator unchanged & P, K2 ($R^i$: 0)\\
+\dr{7.8} & \nw{7.10} & unchanged & K2 (0)\\
+\dr{7.9} & \nw{7.11} & two-difference form & C2\\
+\dr{7.10} & \nw{7.12}, \nw{7.13}, \nw{7.14} & $\theta_{\w}$ (D6); $p^+$ integral done (D2); pair-D split (S4) & C1, K2, P\\
+\dr{7.11} & \nw{7.15} & two-difference form, typo gone (A4) & C2\\
+\dr{7.12} & -- & cancels against \dr{7.33}, one sentence (S8) & groupI (exact)\\
+\dr{7.13} & \nw{7.16}, \nw{7.17} & $p^+$ integral done (D2) & C1, K2, P\\
+\dr{7.14} & \nw{7.18} & two-difference form & C2\\
+\dr{7.15} & \nw{7.19}, \nw{7.20} & $\xi$ form; $\frac{11}6$ line merged (D5) & C1, K2, P\\
+\dr{7.16} & \nw{7.21} & two-difference form & C2\\
+\dr{7.17}, \dr{7.19} & \nw{7.37}, \nw{7.38} & in $N^{\rm (A)}$ (D1) & C1\\
+\dr{7.18}, \dr{7.20} & \nw{7.39} & in $\langle N^{\rm (A)}\rangle$ (D1) & C2\\
+\dr{7.21}--\dr{7.25} & \nw{7.22}--\nw{7.27} & one kernel, one colour operator (D3) & C1, K2, P\\
+\dr{7.26}--\dr{7.30} & \nw{7.28}, \nw{7.29} & one average & C2\\
+\dr{7.31} & \nw{7.30} & unchanged; sentence on $\xi$, tensor term & C2, K1, P\\
+\dr{7.32} & \nw{7.31} & unchanged & C2\\
+\dr{7.33} & -- & cancels against \dr{7.12} & groupI (exact)\\
+\dr{7.34} & \nw{7.37}, \nw{7.38} & in $N^{\rm (A)}$ (D1) & C1\\
+\dr{7.35} & \nw{7.39} & in $\langle N^{\rm (A)}\rangle$ & C2\\
+\dr{7.36}, \dr{7.40}, \dr{7.42} & \nw{7.41}--\nw{7.43} & in $N^{\rm (B)}$ (D1, groupIII S3) & C1, K2\\
+\dr{7.37}, \dr{7.41}, \dr{7.43} & \nw{7.44} & in $\langle N^{\rm (B)}\rangle$ & C2\\
+\dr{7.38} & \nw{7.32}--\nw{7.34} & colour operator named; third term split (groupIII S2) & C1, K2, P\\
+\dr{7.39} & \nw{7.35} & two-difference form & C2\\
+\dr{7.44} & \nw{7.36} & unchanged; text A2 & --\\
+\dr{7.45} & \nw{7.37}, \nw{7.38} & contact term as $R(\xp,\z,\xp)$ (D4) & C1, K2, P\\
+\dr{7.46} & \nw{7.39} & two-difference form & C2\\
+\dr{7.47} & \nw{7.40} & unchanged & --\\
+\dr{7.48} & \nw{7.41}--\nw{7.43} & kernels named, contact in $[U-U]$ form & C1, K2, P\\
+\dr{7.49} & \nw{7.44} & two-difference form & C2\\
+\dr{7.50} & \nw{7.45} & same ten terms & completeness\\
+\dr{7.51}, \dr{7.52} & \nw{7.46}, \nw{7.47} & unchanged; tail paragraph (B4) & --\\
+\bottomrule
+\end{longtable}
+
+\paragraph{Completeness.} The draft's finite cross section \dr{7.50} is the sum of the terms \dr{7.4}, \dr{7.7}, \dr{7.10}, \dr{7.13}, \dr{7.15},
+\dr{7.21}--\dr{7.25}, \dr{7.31}, \dr{7.38}, \dr{7.45}, \dr{7.48}. They map one to one onto the ten terms of \nw{7.45}: \nw{7.6}, \nw{7.8},
+\nw{7.12}, \nw{7.16}, \nw{7.19}, \nw{7.23}, \nw{7.30}, \nw{7.33}, \nw{7.37}, \nw{7.41}. The finite terms of the draft that are not in \dr{7.50}
+are contained in them exactly once: \dr{7.17}, \dr{7.19} (Group II.I cubic) and \dr{7.34} (Group III.II) in \nw{7.37} (\dr{7.45} $=$ \dr{7.17}
+$+$ \dr{7.19} $+$ \dr{7.34}, check C1); \dr{7.36} (Group III.III cubic), \dr{7.40} (III.V), \dr{7.42} (III.VI) in \nw{7.41} (check C1). \dr{7.12}
+(Group I.IV) and \dr{7.33} (Group III.I) cancel exactly; the cancellation is stated in the text of Group I, term IV and Group III, term I.
+Groups I.I, II.II, II.III, III.IV have no finite part (stated). Within each term nothing is dropped: the kernel checks K2 compare the complete
+kernels (every line of the draft equation), and the colour checks C1 the complete operators. Hence every finite term of the draft appears
+exactly once, or is cancelled exactly with the cancellation stated.
+
+\section{Checks and numbers}\label{sec:checks}
+All deviations are relative, $|a-b|/\max(1,|a|)$ for the colour checks (values are $O(1)$--$O(10^3)$), $|a-b|/|b|$ otherwise, maximised over all
+samples.
+
+\subsection*{C1. Operators (\texttt{s7s\_colour.log})}
+Matrix elements $\langle u|O|v\rangle$ of the colour operators (charges as explicit generators of the representations at the sites, all
+$27$ assignments of the charges to three sites, both passes for the fourth charge of Group I.V cubic), random Wilson lines, $SU(3)$ with sites
+$3\,3\,3$, $3\,\bar3\,8$, $8\,8\,8$ and $SU(4)$ with $4\,\bar4\,15$. Largest deviation over all operator checks: $2.2\times10^{-14}$.
+\begin{center}\small\begin{tabular}{@{}ll@{}}\toprule
+check & largest deviation (all four cases)\\\midrule
+\dr{7.4} $+$ c.c. $=-2\times$ LO operator \nw{7.7}; LO operator Hermitian & $7.9\times10^{-16}$; $1.6\times10^{-15}$\\
+\nw{7.12} $=$ \dr{7.10}, blocks with $U(\z)$ and $U(\w)$ & $0$\\
+\nw{7.16} $=$ \dr{7.13} & $0$\\
+\nw{7.19}: $-A+B=$ main colour of \dr{7.15}; $B=$ colour of its $\frac{11}6$ line & $1.7\times10^{-14}$; $0$\\
+$R^{ab}_{d'}R^{ab}_{d}$ of \nw{7.23} $=$ colour of \dr{7.21}--\dr{7.25} & $3.9\times10^{-15}$\\
+the two forms of $R^{ab}_e$ in \nw{7.22} (tensor, absolute) & $5.6\times10^{-16}$\\
+$\mathcal O^{(\y')}_{(3b)}$, $\mathcal O^{(\z)}_{(3b)}$, \nw{7.32} $=$ colour of \dr{7.38} & $3.4\times10^{-15}$\\
+$N^{\rm (A)}$ \nw{7.37} $=$ \dr{7.17}$+2\times$\dr{7.34} (operator) and $=$ \dr{7.45} & $6.8\times10^{-15}$; $3.2\times10^{-15}$\\
+$N^{\rm (B)}$ \nw{7.43} $=$ \dr{7.36}$+2$\dr{7.40}$+2$\dr{7.42} and $=$ \dr{7.48}, $\mathbf v=\y',\z$ & $2.2\times10^{-14}$; $3.5\times10^{-15}$\\
+\bottomrule\end{tabular}\end{center}
+(The operators of Groups I.II cubic and II.IV are those of \dr{7.7} and \dr{7.31}, unchanged; the factor 2 in the $N^{\rm (A)}$, $N^{\rm (B)}$
+checks is the relabelling of the c.c.\ terms as in the draft.) The operator colour structures were coded by hand from the \texttt{.tex}, with
+the printed line in a comment of \texttt{s7s\_colour.py}.
+
+\subsection*{C2. Averages (\texttt{s7s\_colour.log})}
+The averages are \emph{read from the \texttt{.tex}} (\texttt{s7s\_tex.py}) and compared with $\langle\psi|O|\psi\rangle$ in colour-singlet states
+$|\psi\rangle$ of the same site sets (two-point functions and $d^{efg}$ three-point functions computed in the same state). Largest deviations:
+\begin{center}\small\begin{tabular}{@{}ll@{\qquad}ll@{}}\toprule
+\nw{7.11} & $1.9\times10^{-15}$ & \nw{7.28}, \nw{7.29} & $1.3\times10^{-14}$\\
+\nw{7.15}, $\mathbf v=\z,\w$ & $1.2\times10^{-15}$ & \nw{7.31}, both colours & $6.1\times10^{-16}$\\
+\nw{7.18} & $1.8\times10^{-15}$ & \nw{7.35}, $\mathbf v=\y',\z$ & $8.5\times10^{-15}$\\
+\nw{7.21}, both colours & $2.3\times10^{-15}$ & \nw{7.39} & $1.4\times10^{-14}$\\
+LO average $=$ colour of (4.31) & $6.7\times10^{-16}$ & \nw{7.44}, $\mathbf v=\y',\z$ & $9.9\times10^{-15}$\\
+\bottomrule\end{tabular}\end{center}
+In addition \nw{7.35} $=$ draft \dr{7.39} as printed ($0$), \nw{7.39} $=$ \dr{7.46} as printed ($1.4\times10^{-14}$), \nw{7.44} $=$ \dr{7.49} as
+printed ($9.5\times10^{-15}$).
+
+\emph{Control of the assumption (A1).} With four charged sites ($SU(3)$, $3\,3\,\bar3\,\bar3$) the singlet state has an $f^{abc}$ part of the
+three-point function: the averaged cubic terms then differ from $\langle\psi|O|\psi\rangle$ by $5.5\times10^{-2}$--$1.3\times10^{-1}$, as they
+must, while all quadratic averages still agree ($\le4.4\times10^{-15}$), and \nw{7.39}, \nw{7.44} still agree with \dr{7.46}, \dr{7.49} as printed
+($\le5.9\times10^{-15}$).
+
+\subsection*{K1. Longitudinal integrals (\texttt{s7s\_kernels.log})}
+\begin{itemize}
+\item \nw{7.2} against quadrature for $s=-7.3,\,-0.4,\,0.05,\,1,\,3.7,\,25$: $\mathcal E$ $\le9.2\times10^{-16}$, $[1/(1-\xi)]_+$ form
+$\le3.0\times10^{-15}$, $\int e^{-is\xi}$ $\le7.3\times10^{-16}$; $\int_0^1d\xi[2-\xi(1-\xi)]=1.833333333333333=\frac{11}6$.
+\item \nw{7.5}: $\int ds\,\phi(s)\int_0^Td\xi\,e^{-is\xi}=\pi\phi(0)-i\,{\rm P}\!\int\phi/s$ for a test function, $T=80$ and $320$:
+$1.92462258-2.51867131i$ both sides.
+\item Group II.IV, change of variable to $\xi=k^+/(p^++k^+)$ in the sentence after \nw{7.30}: $8.4\times10^{-13}$; prefactor
+$\frac{g^4N_c}{4\pi^3}\frac1{2\pi}=\frac{g^4N_c}{8\pi^4}$: $0$.
+\item prefactor conversions $\dr{7.10}$ second term, $\dr{7.13}$, $\dr{7.15}$, $\dr{7.4}$ vs LO, LO vs (4.31): $\le1.4\times10^{-16}$.
+\end{itemize}
+
+\subsection*{K2. Transverse kernels (\texttt{s7s\_kernels.log}; kernels read from the \texttt{.tex}; 300 random points)}
+Draft kernels transcribed afresh from the PDF for this check, compared also with the independent transcriptions of \texttt{gI\_kernels},
+\texttt{gII\_kernels} and with the verified rows of \texttt{jhep\_final}.
+\begin{center}\small\begin{tabular}{@{}ll@{}}\toprule
+check & largest deviation\\\midrule
+$R^i$, \nw{7.10}, $=$ \dr{7.8} (\texttt{gI\_kernels.R}, 500 points) & $0$\\
+$\mathfrak K^{\rm (I)}_{(3z)}$ ($\theta_{\w}$ form) $=$ \dr{7.10} first block ($\arccos$ form); $=$ jhep row & $4.9\times10^{-13}$; $4.8\times10^{-13}$\\
+$\frac{i}{8\pi^5k^+}\mathfrak K^{\rm (I)}_{(3w)}=$ \dr{7.10} second term ($p^+$ quadrature); $\mathfrak K^{\rm (I)}_{(3w)}=$ jhep & $6.0\times10^{-14}$; $0$\\
+split \nw{7.14} (identity) & $3.9\times10^{-14}$\\
+$\frac{i}{32\pi^5k^+}\mathfrak K^{\rm (I)}_{(5a)}=$ \dr{7.13} ($p^+$ quadrature with plus prescriptions) & $3.2\times10^{-15}$\\
+$\frac1{16\pi^5k^+}\mathfrak K^{\rm (I)}_{(5b)}=$ \dr{7.15} main and plus terms; $=$ \texttt{gI\_kernels.Gmain} & $3.1\times10^{-14}$; $8.7\times10^{-16}$\\
+$\frac{11}6$ term of \nw{7.19} $=$ last term of \dr{7.15} & $7.0\times10^{-16}$\\
+$\mathfrak K^{\rm (II)}_{(1)}$ \nw{7.24} $=$ \dr{7.21}$+\dots+$\dr{7.25} (gII); $=$ jhep rows & $1.5\times10^{-13}$; $1.5\times10^{-13}$\\
+$\mathcal P_1,\mathcal P_2,\mathcal P_3$ \nw{7.25}--\nw{7.27} $=$ brackets of \dr{7.21}, \dr{7.23}, \dr{7.24} (gII) & $0$\\
+$\mathcal P_2+\mathcal P_3$ on $D=0$ (193 points), relative to $\max(|\mathcal P_2|,|\mathcal P_3|)$ & $3.0\times10^{-13}$\\
+$\mathfrak K^{(\y')}_{(3b)}$: regular part; coefficient of the plus distribution $=$ \dr{7.38} & $5.7\times10^{-13}$; $4.5\times10^{-12}$\\
+$\frac{g^4}{4\pi^4k^+}\mathfrak K^{(\z)}_{(3b)}$; $\frac{g^4}{8\pi^5k^+}\mathfrak K^{(\w')}_{(3b)}$ $=$ \dr{7.38} & $1.4\times10^{-13}$; $8.3\times10^{-15}$\\
+split of the third term of \dr{7.38} (identity) & $8.7\times10^{-15}$\\
+$\mathfrak K_{\rm A}$ $=$ kernel of \dr{7.45} $=$ kernel of \dr{7.17}; $=-$jhep $K^{(1)}$ & $0$; $0$\\
+$\mathfrak K^{(\y')}_{\rm B}$ regular part, plus coefficient; $\mathfrak K^{(\z)}_{\rm B}$ $=$ \dr{7.48} & $2.8\times10^{-14}$, $8.1\times10^{-13}$; $1.1\times10^{-13}$\\
+same against jhep $K^{(\y')}_{\rm III}$, $K^{(\z)}_{\rm III}$ & $2.6\times10^{-14}$, $1.8\times10^{-12}$; $1.1\times10^{-13}$\\
+\bottomrule\end{tabular}\end{center}
+Largest transverse deviation $4.5\times10^{-12}$ (the plus coefficient involves differences of nearly equal terms at the sampled points).
+Controls (the check is sensitive): the extra $1/k^+$ of the first version of \nw{7.34} gives $0.41$; $\mathcal E(-s)$ instead of $\mathcal E(s)$
+in $\mathfrak K^{\rm (I)}_{(3w)}$ gives $O(1)$.
+
+\subsection*{P. Prefactors (\texttt{s7s\_prefactors.log}; read from the \texttt{.tex})}
+Operator and average have the same prefactor for all terms (string comparison). Prefactor of the simplified term $=$ draft prefactor $\times$
+conversion ($dp^+=k^+d\xi$, $\int_0^{k^+}\frac{dp^+}{2\pi}[\frac1{p^+}]_+=\frac1{2\pi}\int_0^1d\xi[\frac1\xi]_+$) for \dr{7.7}, \dr{7.10} (both
+terms), \dr{7.13}, \dr{7.15}, \dr{7.21}--\dr{7.25}, \dr{7.31}, \dr{7.45}, \dr{7.48}: largest deviation $2.2\times10^{-16}$. The III.III prefactors
+are contained in the K2 checks of $\mathfrak K^{(\z)}_{(3b)}$ and $\mathfrak K^{(\w')}_{(3b)}$.
+
+\subsection*{L. Layout}
+\texttt{s7s\_layout.py} and \texttt{s7s\_layout\_manual.py} broke the long rows (only \verb|\notag\\|, \verb|&|, \verb|\qquad| and a
+\verb|\times| at the start of a continuation row inserted; thin spaces dropped). \texttt{s7s\_samemath.py}: the normalised texts before and
+after are identical (53504 characters). All checks C, K, P were rerun on the final file.
+
+\subsection*{Exact statements used without a new numerical check}
+\begin{itemize}
+\item Antisymmetric form of $\mathfrak K^{\rm (I)}_{(2b)}$ (as in the draft): under $\x\leftrightarrow\y$, $\mathbf p\to\mathbf q-\mathbf p$ the phase
+$e^{i\mathbf q\cdot(\w-\y)}e^{i\mathbf p\cdot(\y-\x)}$ is invariant and both colour structures of \nw{7.8} change sign ($f$ antisymmetric,
+anticommutator symmetric; for the second, relabel $b\leftrightarrow c$, $d\leftrightarrow e$).
+\item $\mathfrak K^{\rm (I)}_{(2b)}$, \nw{7.9}, is the kernel of \dr{7.7} as printed (compared by inspection; $R^i$ numerically, K2).
+\item \dr{7.12} $+$ \dr{7.33} $=0$: groupI, Sec.~IV and S8.
+\item Second form of $R^{ab}_e$: $f^{cbe}U^{ac}(\z)=f^{acd}U^{cb}(\z)U^{de}(\z)$ by $f^{abc}U^{aa'}U^{bb'}U^{cc'}=f^{a'b'c'}$ (also numerically, C1).
+\end{itemize}
+
+\section{Open points and ambiguities (not decided here)}
+\begin{enumerate}[label=O\arabic*.]
+\item \textbf{D3, ``similarly for (7.23)+(7.24)''.} groupII S2 writes the pair as
+$\frac1D\{\log\frac{(\x-\z)^2}{(\x-\w)^2}(\mathcal P_2+\mathcal P_3)-\log\frac{(\x-\z)^2(\xp-\wpr)^2}{(\xp-\z)^2(\x-\w)^2}\mathcal P_3\}$, both pieces
+regular on $D=0$ (here: $\mathcal P_2+\mathcal P_3=0$ on $D=0$ to $3.0\times10^{-13}$, and the regrouped kernel equals \nw{7.24} to $6.2\times10^{-13}$),
+but $(\mathcal P_2+\mathcal P_3)/D$ has no closed form (groupII O4) and the cancellation of $1/[(\xp-\z)^2-(\xp-\wpr)^2]$ then moves between the
+pieces. The section keeps the draft grouping (with the A3 sentence). The alternative can be substituted in \nw{7.24} without other changes.
+\item \textbf{Pair C, B2 versus groupIII.} B2 pairs the plus terms of \dr{7.15} ``with (7.38)''; groupIII says ``with its plus term''. The section
+says ``with Group III, term III, quadratic part, Eq.~(7.33)'', i.e.\ the whole term, following B2.
+\item \textbf{Third term of \dr{7.38}} (the $1/(k^+(\x-\z)^2)$ pieces of \nw{7.34}): no pointwise $\vee\to\infty$ limit; expected to be finite under
+the $\y'$-first convention of condition (i) (``of the same type and defined in the same way''), not checked with its kernel
+(\texttt{corrections\_sec7}, \emph{On $\vee\to\infty$}; groupIII O1).
+\item \textbf{Tails.} The tail of Group II term I (quadratic part), of Group III.III and the cancellation within pairs A--D are taken from the
+verified result (R2), not recomputed; the unit in which the coefficients $-\frac{11}6+\frac16\cos2\varphi$, \dots, $\pm\frac56$ are given is not
+defined in the draft (groupII uses $\mathcal U=2N_c\mathcal C\frac{4\pi}{\vk^2}\int\frac{d^2Y}{Y^2}G_\infty$, with $G_\infty$ not defined in
+Section 7); the section says ``in a common unit''. The tail statement holds for a colour-neutral projectile, or a target that is uniform at
+large distance (groupIII remark), which the section does not state separately beyond ``for a colour singlet projectile''.
+\item \textbf{Not re-derived:} the principal-value integrals of Group I term III, the DGLAP and running-coupling equations of Section 6, and the
+rate of $f(\xi)\to f(0)$ in (6.10) (\texttt{corrections\_sec7}, E).
+\item \textbf{Ratio and sign convention of the tails:} condition (iv) and the 7.2 paragraph give II.IV, II.I and III.III as $1:1:-2$; the
+III.III tail is that of the quadratic part \emph{with its c.c.} (groupII l.~230). The section does not repeat ``with c.c.''.
+\item \textbf{Not applied, optional in the inputs:} groupIII S4 notation; cutting the averages of the cubic terms to one sentence (groupII S4,
+optional); a statement of the contact rule after \nw{7.4}; ``$\Lambda\to0$ in the $k^+-\Lambda$ limits'' wording; the wording ``finite part of the
+self energy'' kept as in the draft.
+\item \textbf{Cross references to other sections} are printed as numbers ((2.16), (4.29)--(4.50), (5.9), (5.13), (6.5), (6.8), (6.14), (6.22),
+(6.25), Sections 3.2.2, 5.3, 5.4, 6, 6.2, references [64], [95, 96]) and have to be turned into \verb|\eqref|/\verb|\cite| in the paper.
+\item \textbf{Colour markers.} The comment lines \verb|%<COLOUR ...>| inside some equations are harmless but may be removed; then the scripts
+can no longer read the averages.
+\end{enumerate}
+
+\end{document}
