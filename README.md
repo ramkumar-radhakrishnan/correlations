@@ -47,3 +47,7 @@ Sources in `trijet/pdf/`; index in [`trijet/README.md`](trijet/README.md).
 - **[`trijet/paper/main.pdf`](trijet/paper/main.pdf)** (77 pp, JHEP format, LaTeX source alongside) — the massive
   trijet calculation written up as a paper, with the massless, soft-gluon (B-JIMWLK/BK) and collinear
   (dead-cone DGLAP) limits and a statement of the approximations. Checks in `trijet/checks/dis_nlo/`.
+
+## `photon_hadron/` — photon + hadron production in DIS with massive quarks
+
+See [`photon_hadron/main.pdf`](photon_hadron/main.pdf) and its [README](photon_hadron/README.md).
