@@ -13,3 +13,4 @@ Checks (numpy, scipy, sympy; each runs in under a minute, from inside `checks/`)
 | `check_uv.py` | UV coefficients and their cancellation; self-energy vs coincident crossing graph |
 | `check_vertex.py`, `vertex.py` | one-loop vertex in 2-2eps dimensions vs the closed form |
 | `check_soft_coll.py` | soft and collinear limits of q -> q gamma g |
+| `check_ln2.py` | cancellation of ln^2(alpha): pointwise and integrated over the loop momentum |
