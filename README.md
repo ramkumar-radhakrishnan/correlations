@@ -51,3 +51,7 @@ Sources in `trijet/pdf/`; index in [`trijet/README.md`](trijet/README.md).
 ## `photon_hadron/` — photon + hadron production in DIS with massive quarks
 
 See [`photon_hadron/main.pdf`](photon_hadron/main.pdf) and its [README](photon_hadron/README.md).
+
+## `photon_hadron_nlo/` — photon + hadron production in pA at NLO
+
+See [`photon_hadron_nlo/main.pdf`](photon_hadron_nlo/main.pdf) and its [README](photon_hadron_nlo/README.md).
