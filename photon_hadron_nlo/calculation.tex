@@ -1,0 +1,1149 @@
+\documentclass[a4paper,11pt]{article}
+\pdfoutput=1
+\usepackage{jheppub}
+\usepackage[T1]{fontenc}
+\usepackage{bm}
+\usepackage{slashed}
+\allowdisplaybreaks
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathmorphing,arrows.meta}
+\pgfdeclarelayer{edgelayer}
+\pgfdeclarelayer{nodelayer}
+\pgfsetlayers{edgelayer,nodelayer,main}
+\tikzstyle{none}=[inner sep=0mm]
+\input{figures/trijet.tikzstyles}
+\tikzset{every picture/.append style={scale=0.36}}
+
+\title{\boldmath Photon--hadron production at next-to-leading order: detailed calculations}
+\author[a]{[Author list to be completed]}
+\affiliation[a]{[Affiliation to be completed]}
+\emailAdd{[e-mail to be completed]}
+\abstract{This note contains the detailed derivation of all the formulas of the paper ``Photon--hadron production in proton--nucleus collisions at next-to-leading order in the colour glass condensate''. We derive the light-cone vertices from the
+Dirac spinors, the rules for the time-ordered graphs, the normalisation of the cross-section, each time ordering of the real and of the virtual corrections, the colour algebra, the one-loop vertex in closed form, the cancellation of the ultraviolet
+divergences and of the double logarithms, the evolution equation, the collinear limits with their finite terms, and the gluon channel. The last section lists the numerical checks and the scripts which perform them.}
+\begin{document}
+\maketitle
+\flushbottom
+\emergencystretch=3em
+
+\section{Conventions}
+\label{sec:conv}
+\paragraph{Coordinates.} We use $a^\pm=a^0\pm a^3$, so that $a\cdot b=\frac12(a^+b^-+a^-b^+)-\bm{a}\cdot\bm{b}$. An on-shell massless particle has $k^-=\bm{k}^2/k^+$. We set the momentum of the incoming quark to $p^+=1$, $\bm{p}=\bm{0}$. Thus all the
+``plus'' momenta are fractions. The transverse antisymmetric tensor has $\varepsilon^{12}=1$.
+
+\paragraph{Symbols.} The meaning of the symbols is the same in the whole note:
+\begin{center}
+\begin{tabular}{p{3.6cm}p{10.4cm}}
+\toprule
+$z$, $\bm{k}$ & fraction and transverse momentum of the photon\\
+$y=1-z$ & fraction of the quark at LO\\
+$\bm{q}$ & transverse momentum of the final quark\\
+$\xi$, $\bm{g}$ & fraction and transverse momentum of a real gluon\\
+$\eta=1-z-\xi$, $w=1-\xi$ & fraction of the quark after both emissions, and after the gluon emission only\\
+$\bm{l}$, $\bm{l}_1$, $\bm{l}_2$, $\ldots$ & momenta transferred by the target\\
+$\bm{P}=\bm{k}-z\bm{l}$ & relative momentum of the final quark--photon pair\\
+$\alpha$ & lower cutoff on $\xi$ ($\alpha_{\rm em}$ and $\alpha_s$ always carry an index)\\
+$h=\pm1$, $\lambda=\pm1$ & helicities of the quark ($h/2$) and of the photon\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Spinors.} We use the light-cone spinors of Lepage and Brodsky~\cite{Lepage:1980fj}. For a massless quark
+\begin{equation}
+u_h(p)=\frac{1}{\sqrt{p^+}}\big(p^++\bm{\alpha}_\perp\cdot\bm{p}\big)\chi_h\,,\qquad\bm\alpha_\perp=\gamma^0\bm\gamma_\perp\,,
+\label{eq:spinor}
+\end{equation}
+where $\chi_h$ is an eigenvector of $\gamma^0\gamma^3$ with eigenvalue 1 and of the spin $\Sigma^3$ with eigenvalue $h$, and $\chi^\dagger_h\chi_{h'}=\delta_{hh'}$. On these states $\alpha^i\alpha^j=\delta^{ij}+i\varepsilon^{ij}\Sigma^3$, and a single $\alpha^i$ has no
+matrix element, because it changes the eigenvalue of $\gamma^0\gamma^3$. For massless antiquarks $v_h=u_{-h}$.
+
+\paragraph{Gluon and photon polarisation.} In the gauge $A^+=0$ the polarisation vector has $\epsilon^+=0$, $\bm\epsilon=\bm\epsilon_\lambda$ and, from $\epsilon\cdot k=0$, $\epsilon^-=2\bm\epsilon\cdot\bm{k}/k^+$. Hence
+\begin{equation}
+\slashed\epsilon=\frac{\bm\epsilon\cdot\bm{k}}{k^+}\,\gamma^+-\bm\gamma\cdot\bm\epsilon\,.
+\label{eq:slasheps}
+\end{equation}
+
+\section{The vertices}
+\label{sec:vert}
+\subsection{Emission of a boson by a quark}
+Let $(p_1,\bm{k}_1)\to(p_2,\bm{k}_2)+(p,\bm{k})$. We need two matrix elements. The first is
+\begin{equation}
+\bar u_h(p_2)\gamma^+u_h(p_1)=2\sqrt{p_1p_2}\,,
+\label{eq:gplus}
+\end{equation}
+because $\gamma^0\gamma^+=1+\gamma^0\gamma^3$ gives 2 on $\chi_h$, and the terms with $\bm\alpha_\perp$ are projected out. The second is
+\begin{align}
+\bar u_h(p_2)\gamma^iu_h(p_1)&=\frac{1}{\sqrt{p_1p_2}}\,\chi_h^\dagger\big(p_2+\bm\alpha\cdot\bm{k}_2\big)\alpha^i\big(p_1+\bm\alpha\cdot\bm{k}_1\big)\chi_h
+\nonumber\\
+&=\frac{1}{\sqrt{p_1p_2}}\,\chi^\dagger_h\big[p_2\,\alpha^i\alpha^jk_1^j+p_1\,\alpha^j\alpha^ik_2^j\big]\chi_h
+\nonumber\\
+&=\sqrt{p_1p_2}\left[\frac{k_1^i}{p_1}+\frac{k_2^i}{p_2}+ih\,\varepsilon^{ij}\left(\frac{k_1^j}{p_1}-\frac{k_2^j}{p_2}\right)\right]\,,
+\label{eq:gammai}
+\end{align}
+where we kept the terms with two matrices $\alpha$ and used $\varepsilon^{ji}=-\varepsilon^{ij}$. With eq.~\eqref{eq:slasheps}, $\bar u_h(p_2)\slashed\epsilon^*u_h(p_1)=\epsilon^{i*}\mathcal{V}^i_h$, with
+\begin{equation}
+\mathcal{V}^i_h(p_2,\bm{k}_2;p_1,\bm{k}_1;p,\bm{k})=\sqrt{p_1p_2}\left[\frac{2k^i}{p}-\frac{k_2^i}{p_2}-\frac{k_1^i}{p_1}
+-ih\,\varepsilon^{ij}\left(\frac{k_1^j}{p_1}-\frac{k_2^j}{p_2}\right)\right]\,.
+\label{eq:V}
+\end{equation}
+The helicity is conserved. An absorption is obtained by complex conjugation.
+
+\paragraph{Relative momentum.} The vertex depends on the momenta only through $\bm\kappa=\bm{k}-\frac{p}{p_1}\bm{k}_1$, the momentum of the boson relative to its emitter. To see this we can set $\bm{k}_1=\bm{0}$, $\bm{k}_2=-\bm\kappa$, because $\mathcal{V}$ is invariant under
+transverse boosts $\bm{k}_n\to\bm{k}_n+p_n\bm{v}$. Then
+\begin{equation}
+\mathcal{V}^i_h=\frac{1}{p}\sqrt{\frac{p_1}{p_2}}\,\Big[(2p_1-p)\,\kappa^i-ih\,p\,\varepsilon^{ij}\kappa^j\Big]\,.
+\label{eq:Vrel}
+\end{equation}
+
+\paragraph{Helicity amplitudes.} For $\bm\epsilon_\lambda=(1,i\lambda)/\sqrt2$ one has $\epsilon_\lambda^{i*}\varepsilon^{ij}\kappa^j=i\lambda\,\bm\epsilon^*_\lambda\cdot\bm\kappa$. Therefore
+\begin{equation}
+\bm\epsilon_\lambda^*\cdot\bm{\mathcal{V}}_h=\frac{2}{p}\sqrt{\frac{p_1}{p_2}}\;\bm\epsilon^*_\lambda\cdot\bm\kappa\times\begin{cases}p_1&(\lambda=h)\\p_2&(\lambda=-h)\,.\end{cases}
+\label{eq:hel}
+\end{equation}
+With $X=p/p_1$ the sum over the polarisations is
+\begin{equation}
+\sum_i\big|\mathcal{V}^i_h\big|^2=\frac{2p_1\bm\kappa^2}{X^2p_2}\,\big[1+(1-X)^2\big]\,,
+\label{eq:V2}
+\end{equation}
+which is the origin of the splitting function $P_{gq}$.
+
+\subsection{Pairs}
+The creation of a quark $(p_2,\bm{k}_2)$ and an antiquark $(a,\bm{k}_a)$ involves $\bar u_h(p_2)\slashed\epsilon\,v(a)$. Since the massless spinor of the antiquark is a spinor of the form \eqref{eq:spinor}, the result is the same function of the momenta,
+\begin{equation}
+\mathcal{C}^i_h=\sqrt{p_2a}\left[\frac{2k^i}{p}-\frac{k_2^i}{p_2}-\frac{k_a^i}{a}-ih\,\varepsilon^{ij}\left(\frac{k_a^j}{a}-\frac{k_2^j}{p_2}\right)\right]\,,
+\end{equation}
+where now $p=p_2+a$. The annihilation of a quark $(p_1,\bm{k}_1)$ and an antiquark into a photon is
+\begin{equation}
+\mathcal{A}^i_h=\sqrt{p_1a}\left[\frac{2k^i}{p}-\frac{k_a^i}{a}-\frac{k_1^i}{p_1}-ih\,\varepsilon^{ij}\left(\frac{k_1^j}{p_1}-\frac{k_a^j}{a}\right)\right]\,.
+\end{equation}
+
+\subsection{Vertices with $\gamma^+$}
+The instantaneous lines of the next section need $\bar u\slashed\epsilon_2^*\gamma^+\slashed\epsilon_1^*u$. Because $\gamma^+\gamma^+=0$, only the transverse parts of $\slashed\epsilon$ contribute, and
+\begin{equation}
+\bar u_h(p_2)\,\gamma^i\gamma^+\gamma^j\,u_h(p_1)=2\sqrt{p_1p_2}\;\chi_h^\dagger\alpha^i\alpha^j\chi_h=2\sqrt{p_1p_2}\;\tau^{ij}_h\,,\qquad\tau^{ij}_h=\delta^{ij}+ih\,\varepsilon^{ij}\,.
+\label{eq:tau}
+\end{equation}
+
+\section{From Feynman graphs to time-ordered graphs}
+\label{sec:rules}
+\paragraph{Propagators.} Let $k$ be an off-shell momentum and $\hat k$ the on-shell momentum with the same $k^+$ and $\bm{k}$. Then $\slashed k=\slashed{\hat k}+\frac12\gamma^+(k^--\hat k^-)$ and $k^2=k^+(k^--\hat k^-)$, so that
+\begin{equation}
+\frac{\slashed k}{k^2}=\frac{\slashed{\hat k}}{k^+(k^--\hat k^-)}+\frac{\gamma^+}{2k^+}\,,\qquad \slashed{\hat k}=\sum_hu_h(k)\bar u_h(k)\,.
+\label{eq:prop}
+\end{equation}
+The first term propagates. The second one does not depend on $k^-$: it is local in the light-cone time $x^+$ and it is called instantaneous. For the gluon, in the gauge $A^+=0$ and with $n\cdot A=A^+$,
+\begin{equation}
+\frac{1}{k^2}\left[-g^{\mu\nu}+\frac{n^\mu k^\nu+n^\nu k^\mu}{n\cdot k}\right]=\frac{1}{k^+(k^--\hat k^-)}\sum_\lambda\epsilon^\mu_\lambda(\hat k)\epsilon^{\nu*}_\lambda(\hat k)+\frac{n^\mu n^\nu}{(k^+)^2}\,,
+\end{equation}
+where the second term is the instantaneous gluon, with the vertices $\gamma^+\otimes\gamma^+$.
+
+\paragraph{Integration over $k^-$.} The target is a shock wave at $x^+=0$. Before the collision $\sum k^-$ is conserved and is equal to the energy of the incoming state, and after the collision it is equal to the energy of the final state, since the field of the target can
+transfer any $k^-$. The integration over the minus momenta by residues gives the sum over the orderings in $x^+$ of the vertices and of the collision. For each ordering one obtains
+\begin{enumerate}
+\item a factor $1/k^+$ for each internal line,
+\item a factor $1/\big(P^--\sum_n\bm{k}_n^2/k_n^+\big)$ for each intermediate state, with $P^-=0$ before the collision (the incoming quark has $\bm{p}=\bm{0}$) and $P^-=E$ after it. Here $E$ is the sum of $\bm{k}^2/k^+$ of the final particles. After the collision $E\to E+i0$,
+\item for an instantaneous line, the factor $\gamma^+/2k^+$ instead of the spinor sum, and no energy denominator for the state which it replaces.
+\end{enumerate}
+A quark line with negative $k^+=-a$ is an antiquark with the momentum $(a,-\bm{k})$. In eq.~\eqref{eq:prop} $k^--\hat k^-$ is minus the denominator of the intermediate state, so that
+\begin{equation}
+\frac{\slashed k}{k^2}\to-\frac{\sum_hv_h\bar v_h}{a\,D}-\frac{\gamma^+}{2a}\,.
+\label{eq:anti}
+\end{equation}
+
+\paragraph{Eikonal scattering.} The coupling to the field $A^-$ of the target is proportional to $\gamma^+$. By eq.~\eqref{eq:gplus} it conserves the helicity and the plus momentum, and for a gluon the same holds. Since the partons do not move in the transverse plane during the
+collision, the $S$-matrix is diagonal in the coordinate representation: a quark at $\bm{x}$ gets $V(\bm{x})$, an antiquark $V^\dagger(\bm{x})$, a gluon $U(\bm{x})$, with
+\begin{equation}
+V(\bm{x})={\rm T}\exp\Big\{ig\int{\rm d}x^+t^aA_a^-(x^+,\bm{x})\Big\}\,,\qquad U(\bm{x})={\rm T}\exp\Big\{ig\int{\rm d}x^+T^aA_a^-(x^+,\bm{x})\Big\}\,.
+\end{equation}
+In momentum space each parton receives a momentum. Our amplitudes are the coefficients of the Fourier modes of the Wilson lines, e.g.\ $\int{\rm d}^2\bm{x}\,e^{-i\bm{l}\cdot\bm{x}}V(\bm{x})$.
+
+\subsection{Normalisation}
+\label{sec:norm}
+States are normalised as $\langle k'|k\rangle=2k^+(2\pi)^3\delta(k'^+-k^+)\delta^{(2)}(\bm{k}'-\bm{k})$. For elastic quark scattering
+\begin{equation}
+\langle\bm{q}|\hat S|\bm{p}\rangle=2p^+\,2\pi\,\delta(q^+-p^+)\int{\rm d}^2\bm{x}\,e^{-i(\bm{q}-\bm{p})\cdot\bm{x}}\,V(\bm{x})\,.
+\end{equation}
+For the emission of a photon, one inserts the propagator of the quark which goes through the shock wave and eq.~\eqref{eq:gplus}. The factor $1/k^+$ of this line cancels $2k^+$ up to a factor 2:
+\begin{equation}
+\langle\bm{q}\,\bm{k}|\hat S|\bm{p}\rangle=2\pi\,\delta(1-z-q^+)\;2\,e\,e_f\,\psi\int{\rm d}^2\bm{x}\,e^{-i\bm{l}\cdot\bm{x}}\,V(\bm{x})\,,\qquad\psi=\frac{\bm\epsilon^*\cdot\bm{\mathcal{V}}}{D}\,.
+\end{equation}
+The cross-section is
+\begin{align}
+{\rm d}\sigma&=\frac{1}{2p^+}\;\frac{{\rm d}z\,{\rm d}^2\bm{k}}{2z(2\pi)^3}\;\frac{{\rm d}q^+{\rm d}^2\bm{q}}{2q^+(2\pi)^3}\;2\pi\,\delta(1-z-q^+)\;4e^2e_f^2\,\frac12\sum|\psi|^2\;(2\pi)^2\mathcal{F}(\bm{l})
+\nonumber\\
+&=\frac{\alpha_{\rm em}e_f^2}{4\pi^2\,z(1-z)}\;\frac12\sum_{h}\sum_i\big|\psi^i\big|^2\;\mathcal{F}(\bm{l})\;{\rm d}z\,{\rm d}^2\bm{k}\,{\rm d}^2\bm{q}\,,
+\label{eq:normLO}
+\end{align}
+with $e^2=4\pi\alpha_{\rm em}$, the average over the helicity and the colour of the incoming quark, and
+\begin{equation}
+\mathcal{F}(\bm{l})=\int\frac{{\rm d}^2\bm{b}\,{\rm d}^2\bar{\bm{b}}}{(2\pi)^2}\,e^{-i\bm{l}\cdot(\bm{b}-\bar{\bm{b}})}\,S(\bm{b},\bar{\bm{b}})\,,\qquad S(\bm{b},\bar{\bm{b}})=\frac1{N_c}\big\langle{\rm tr}[V(\bm{b})V^\dagger(\bar{\bm{b}})]\big\rangle\,.
+\end{equation}
+Each additional real gluon gives the factor
+\begin{equation}
+g^2\,\frac{{\rm d}\xi\,{\rm d}^2\bm{g}}{2\xi(2\pi)^3}=\frac{\alpha_s}{4\pi^2}\,\frac{{\rm d}\xi}{\xi}\,{\rm d}^2\bm{g}\,,
+\label{eq:gluonfactor}
+\end{equation}
+and a gluon loop gives the same factor at the level of the amplitude, integrated over the momentum of the gluon.
+
+\section{Leading order}
+\label{sec:LO}
+\begin{figure}[t]
+\centering
+\begin{tabular}{cc}
+\input{figures/lo_b.tikz} & \input{figures/lo_v.tikz}\\[2mm]
+(a) & (b)
+\end{tabular}
+\caption{LO amplitude: photon emitted (a) before and (b) after the collision with the shock wave (grey band).}
+\label{fig:lo}
+\end{figure}
+\paragraph{Photon before the collision.} The state before the collision is $\gamma(z,\bm{k})\,q(y,-\bm{k})$. Its energy is
+\begin{equation}
+\frac{\bm{k}^2}{z}+\frac{\bm{k}^2}{1-z}=\frac{\bm{k}^2}{z(1-z)}\,.
+\end{equation}
+The denominator is $0-\bm{k}^2/[z(1-z)]$, and the quark receives $\bm{l}=\bm{k}+\bm{q}$. This gives $\psi_b$ in
+\begin{equation}
+\psi_b^i=-\frac{z(1-z)}{\bm{k}^2}\,\mathcal{V}^i_h(y,-\bm{k};1,\bm{0};z,\bm{k})\,,\qquad
+\psi_v^i=\frac{z(1-z)}{\bm{P}^2}\,\mathcal{V}^i_h(y,\bm{q};1,\bm{l};z,\bm{k})\,,\qquad \bm{P}=\bm{k}-z\bm{l}\,.
+\label{eq:LOamp}
+\end{equation}
+\paragraph{Photon after the collision.} The incoming quark receives $\bm{l}$ and is off the energy shell after the collision: its denominator is
+\begin{equation}
+E-\bm{l}^2=\frac{\bm{k}^2}{z}+\frac{\bm{q}^2}{1-z}-(\bm{k}+\bm{q})^2=\frac{\big[(1-z)\bm{k}-z\bm{q}\big]^2}{z(1-z)}=\frac{\bm{P}^2}{z(1-z)}\,,\qquad\bm{P}=\bm{k}-z\bm{l}\,,
+\end{equation}
+which gives $\psi_v$. The position of the quark at the collision follows from the Fourier transform to coordinate space. For the final quark at $\bm{b}$ and the photon at $\bm{x}$, the quark scatters at $\bm{b}$ if the photon was emitted before, and at the centre of energy
+$\bm{v}=z\bm{x}+(1-z)\bm{b}$ if it is emitted afterwards.
+
+\paragraph{Square.} The two relative momenta are $\bm{k}$ and $\bm{P}$. From eq.~\eqref{eq:hel} with $p_1=1$, $p=z$,
+\begin{equation}
+\bm\epsilon^*_\lambda\cdot(\bm\psi_b+\bm\psi_v)=-2\sqrt{1-z}\;\bm\epsilon^*_\lambda\cdot\left[\frac{\bm{k}}{\bm{k}^2}-\frac{\bm{P}}{\bm{P}^2}\right]\times\begin{cases}1&(\lambda=h)\\1-z&(\lambda=-h)\,.\end{cases}
+\label{eq:LOhel}
+\end{equation}
+Since $\sum|\bm\epsilon_\lambda^*\cdot\bm{a}|^2$ for a fixed $\lambda$ is $\frac12\bm{a}^2$ for a real vector,
+\begin{equation}
+\frac12\sum_h\sum_i|\psi_b^i+\psi_v^i|^2=2(1-z)\big[1+(1-z)^2\big]\left|\frac{\bm{k}}{\bm{k}^2}-\frac{\bm{P}}{\bm{P}^2}\right|^2\,.
+\end{equation}
+The difference is simplified with $\bm{k}-\bm{P}=z\bm{l}$:
+\begin{equation}
+\left|\frac{\bm{k}}{\bm{k}^2}-\frac{\bm{P}}{\bm{P}^2}\right|^2=\frac{1}{\bm{k}^2}+\frac{1}{\bm{P}^2}-\frac{2\bm{k}\cdot\bm{P}}{\bm{k}^2\bm{P}^2}=\frac{(\bm{k}-\bm{P})^2}{\bm{k}^2\bm{P}^2}=\frac{z^2\bm{l}^2}{\bm{k}^2(\bm{k}-z\bm{l})^2}\,.
+\end{equation}
+With eq.~\eqref{eq:normLO} we obtain
+\begin{align}
+\frac{{\rm d}\sigma_{\rm LO}}{{\rm d}z\,{\rm d}^2\bm{k}\,{\rm d}^2\bm{q}}&=\frac{\alpha_{\rm em}e_f^2}{2\pi^2}\;\frac{1+(1-z)^2}{z}
+\left|\frac{\bm{k}}{\bm{k}^2}-\frac{\bm{P}}{\bm{P}^2}\right|^2\mathcal{F}(\bm{l})
+\nonumber\\
+&=\frac{\alpha_{\rm em}e_f^2}{2\pi^2}\;\frac{1+(1-z)^2}{z}\;\frac{z^2\bm{l}^2}{\bm{k}^2(\bm{k}-z\bm{l})^2}\,\mathcal{F}(\bm{l})\,.
+\label{eq:LO}
+\end{align}
+\paragraph{Rapidities.} For fixed photon and quark momenta $x_\gamma=x_pz$ and $x_q=x_p(1-z)$. The Jacobian is ${\rm d}x_\gamma{\rm d}x_q=x_p\,{\rm d}x_p{\rm d}z$, and ${\rm d}y_\gamma{\rm d}y_q={\rm d}x_\gamma{\rm d}x_q/(x_\gamma x_q)$, thus ${\rm d}x_p\,{\rm d}z=x_pz(1-z)\,{\rm d}y_\gamma{\rm d}y_q$.
+Therefore
+\begin{equation}
+\frac{{\rm d}\sigma}{{\rm d}y_\gamma{\rm d}y_q{\rm d}^2\bm{k}\,{\rm d}^2\bm{q}}=\sum_fx_pq_f(x_p)\,\frac{\alpha_{\rm em}e_f^2}{2\pi^2}\,\big[1+(1-z)^2\big]\,(1-z)\,\frac{z^2\bm{l}^2}{\bm{k}^2(\bm{k}-z\bm{l})^2}\,\mathcal{F}(\bm{l})\,,
+\end{equation}
+which for $|\bm{k}|\gg|\bm{l}|$ is eq.~(43) of ref.~\cite{Dominguez:2011wm}.
+
+\section{Real gluon emission}
+\label{sec:real}
+\begin{figure}[t]
+\centering
+\begin{tabular}{cc}
+\input{figures/real_1.tikz} & \input{figures/real_2.tikz}
+\end{tabular}
+\caption{Real gluon emission: the two orderings of the photon and of the gluon. The dashed lines are the three possible positions
+of the shock wave. For the positions 0 and 2 there are also instantaneous graphs, in which the photon and the gluon are
+emitted at the same time.}
+\label{fig:real}
+\end{figure}
+\subsection{The time orderings}
+The final state is $q(\eta,\bm{q})\,\gamma(z,\bm{k})\,g(\xi,\bm{g})$. If the gluon crosses the shock wave it receives $\bm{l}_2$ and the quark $\bm{l}_1$. We go through the positions of the shock wave.
+
+\paragraph{$R_1$: both emissions before.} The three partons before the collision are $\gamma(z,\bm{k})$, $g(\xi,\bm{G})$ and $q(\eta,-\bm{k}-\bm{G})$, with $\bm{G}=\bm{g}-\bm{l}_2$. The last denominator is common to all the graphs,
+\begin{equation}
+D=-\left[\frac{\bm{k}^2}{z}+\frac{\bm{G}^2}{\xi}+\frac{(\bm{k}+\bm{G})^2}{\eta}\right]\,.
+\end{equation}
+(i) Gluon first: the intermediate state is $g(\xi,\bm{G})\,q(w,-\bm{G})$, with the denominator $-\bm{G}^2/(\xi w)$. The internal quark gives $1/w$. The product is $-\xi/\bm{G}^2$ times $\mathcal{V}^j_h(w,-\bm{G};1,\bm{0};\xi,\bm{G})\,\mathcal{V}^i_h(\eta,-\bm{k}-\bm{G};w,-\bm{G};z,\bm{k})$.\\
+(ii) Photon first: the intermediate state is $\gamma(z,\bm{k})\,q(y,-\bm{k})$, with the denominator $-\bm{k}^2/(zy)$ and the factor $1/y$, i.e.\ $-z/\bm{k}^2$ times the two vertices.\\
+(iii) Instantaneous quark between the two emissions, from $\gamma^+/2w$ and $\gamma^+/2y$ in eq.~\eqref{eq:prop}, with eq.~\eqref{eq:tau}: if the gluon is emitted at the vertex next to the incoming quark one has $\frac{\sqrt\eta}{w}\tau^{ij}_h$, and in the other case
+$\frac{\sqrt\eta}{y}\tau^{ji}_h$.
+
+\paragraph{$R_2$: gluon before, photon after.} Before the collision the state is $g(\xi,\bm{G})\,q(w,-\bm{G})$. After it the gluon has $\bm{g}$ and the quark $\bm{k}+\bm{q}$. The denominator after the collision is
+\begin{equation}
+E-\frac{\bm{g}^2}{\xi}-\frac{(\bm{k}+\bm{q})^2}{w}=\frac{\bm{k}^2}{z}+\frac{\bm{q}^2}{\eta}-\frac{(\bm{k}+\bm{q})^2}{w}\,.
+\end{equation}
+
+\paragraph{$R_3$: photon before, gluon after.} Before the collision the state is $\gamma(z,\bm{k})\,q(y,-\bm{k})$. After it the quark has $\bm{g}+\bm{q}$, and the denominator is $\frac{\bm{g}^2}{\xi}+\frac{\bm{q}^2}{\eta}-\frac{(\bm{g}+\bm{q})^2}{y}$.
+
+\paragraph{$R_4$: both after.} The incoming quark receives $\bm{L}=\bm{k}+\bm{q}+\bm{g}$ and has the denominator $E-\bm{L}^2$. The next state is $g\,q(w,\bm{k}+\bm{q})$ or $\gamma\,q(y,\bm{g}+\bm{q})$, with the denominators above. The instantaneous terms are the same as in $R_1$.
+
+The result is
+\begin{align}
+R_1^{ij}={}&-\frac{1}{\frac{\bm{k}^2}{z}+\frac{\bm{G}^2}{\xi}+\frac{(\bm{k}+\bm{G})^2}{\eta}}\bigg[
+-\frac{\xi}{\bm{G}^2}\,\mathcal{V}^i_h(\eta,-\bm{k}-\bm{G};w,-\bm{G};z,\bm{k})\,\mathcal{V}^j_h(w,-\bm{G};1,\bm{0};\xi,\bm{G})
+\nonumber\\
+&-\frac{z}{\bm{k}^2}\,\mathcal{V}^i_h(y,-\bm{k};1,\bm{0};z,\bm{k})\,\mathcal{V}^j_h(\eta,-\bm{k}-\bm{G};y,-\bm{k};\xi,\bm{G})
++\frac{\sqrt\eta}{w}\,\tau^{ij}_h+\frac{\sqrt\eta}{y}\,\tau^{ji}_h\bigg]\,,
+\nonumber\\
+R_2^{ij}={}&-\frac{\xi}{\bm{G}^2}\;\frac{\mathcal{V}^i_h(\eta,\bm{q};w,\bm{k}+\bm{q};z,\bm{k})\,\mathcal{V}^j_h(w,-\bm{G};1,\bm{0};\xi,\bm{G})}
+{\frac{\bm{k}^2}{z}+\frac{\bm{q}^2}{\eta}-\frac{(\bm{k}+\bm{q})^2}{w}}\,,
+\nonumber\\
+R_3^{ij}={}&-\frac{z}{\bm{k}^2}\;\frac{\mathcal{V}^i_h(y,-\bm{k};1,\bm{0};z,\bm{k})\,\mathcal{V}^j_h(\eta,\bm{q};y,\bm{g}+\bm{q};\xi,\bm{g})}
+{\frac{\bm{g}^2}{\xi}+\frac{\bm{q}^2}{\eta}-\frac{(\bm{g}+\bm{q})^2}{y}}\,,
+\nonumber\\
+R_4^{ij}={}&\frac{1}{E-\bm{L}^2}\bigg[
+\frac{\mathcal{V}^i_h(\eta,\bm{q};w,\bm{k}+\bm{q};z,\bm{k})\,\mathcal{V}^j_h(w,\bm{k}+\bm{q};1,\bm{L};\xi,\bm{g})}{w\Big(\frac{\bm{k}^2}{z}+\frac{\bm{q}^2}{\eta}-\frac{(\bm{k}+\bm{q})^2}{w}\Big)}
+\nonumber\\
+&+\frac{\mathcal{V}^i_h(y,\bm{g}+\bm{q};1,\bm{L};z,\bm{k})\,\mathcal{V}^j_h(\eta,\bm{q};y,\bm{g}+\bm{q};\xi,\bm{g})}{y\Big(\frac{\bm{g}^2}{\xi}+\frac{\bm{q}^2}{\eta}-\frac{(\bm{g}+\bm{q})^2}{y}\Big)}
++\frac{\sqrt\eta}{w}\,\tau^{ij}_h+\frac{\sqrt\eta}{y}\,\tau^{ji}_h\bigg]\,.
+\label{eq:R}
+\end{align}
+There are no instantaneous terms in $R_2$ and $R_3$, because an instantaneous line cannot extend over the collision.
+
+\paragraph{Check without scattering.} If all the Wilson lines are replaced by 1, $\bm{l}_1=\bm{l}_2=\bm{0}$, $\bm{L}=\bm{0}$, energy conservation forbids $q\to q\gamma g$. The sum $R_1+R_2+R_3+R_4$ must vanish. With $E_1$ the energy of the first intermediate state and $E$ that of the final one,
+\begin{equation}
+\frac{1}{(-E_1)(-E)}+\frac{1}{(-E_1)(E-E_1)}+\frac{1}{E(E-E_1)}=\frac{(E-E_1)-E+E_1}{E_1E(E-E_1)}=0
+\end{equation}
+for each order of the emissions, and the instantaneous terms cancel by $\frac{1}{-E}+\frac{1}{E}=0$. The same identity is used for all the graphs below.
+
+\subsection{Colour}
+\label{sec:colour}
+We use the Fierz identities
+\begin{equation}
+\sum_a{\rm tr}[t^aAt^aB]=\frac12{\rm tr}A\,{\rm tr}B-\frac1{2N_c}{\rm tr}[AB]\,,\quad\sum_at^aAt^a=\frac12{\rm tr}A-\frac{1}{2N_c}A\,,\quad\sum_at^at^a=C_F\,,
+\label{eq:Fierz}
+\end{equation}
+and the relation between the adjoint and the fundamental Wilson lines,
+\begin{equation}
+U^{ab}(\bm{x})\,t^b=V^\dagger(\bm{x})\,t^a\,V(\bm{x})\,,\qquad t^bU^{ba}(\bm{x})=V(\bm{x})\,t^a\,V^\dagger(\bm{x})\,.
+\end{equation}
+When the gluon is emitted before the collision ($R_1$, $R_2$) the colour operator is
+\begin{equation}
+V(\bm{x}_q)\,t^b\,U^{ab}(\bm{x}_g)=V(\bm{x}_q)V^\dagger(\bm{x}_g)\,t^a\,V(\bm{x}_g)\,,
+\end{equation}
+and after it ($R_3$, $R_4$) it is $t^aV(\bm{x})$. The products are
+\begin{align}
+R_{3,4}\times R_{3,4}^*:\quad&\frac1{N_c}{\rm tr}\big[t^aV(\bm{x})V^\dagger(\bar{\bm{x}})t^a\big]=C_F\,\frac{1}{N_c}{\rm tr}\big[V(\bm{x})V^\dagger(\bar{\bm{x}})\big]\,,
+\nonumber\\
+R_{1,2}\times R_{3,4}^*:\quad&\frac{1}{N_c}{\rm tr}\big[V(\bm{x}_q)V^\dagger(\bm{x}_g)\,t^a\,V(\bm{x}_g)V^\dagger(\bar{\bm{x}})\,t^a\big]
+\nonumber\\
+&=\frac{1}{2N_c}{\rm tr}\big[V(\bm{x}_g)V^\dagger(\bar{\bm{x}})\big]{\rm tr}\big[V(\bm{x}_q)V^\dagger(\bm{x}_g)\big]-\frac{1}{2N_c^2}{\rm tr}\big[V(\bm{x}_q)V^\dagger(\bar{\bm{x}})\big]\,,
+\nonumber\\
+R_{1,2}\times R_{1,2}^*:\quad&\frac1{N_c}{\rm tr}\big[V(\bm{x}_q)V^\dagger(\bm{x}_g)\,t^a\,V(\bm{x}_g)V^\dagger(\bar{\bm{x}}_g)\,t^a\,V(\bar{\bm{x}}_g)V^\dagger(\bar{\bm{x}}_q)\big]
+\nonumber\\
+&=\frac{1}{2N_c}{\rm tr}\big[V(\bm{x}_g)V^\dagger(\bar{\bm{x}}_g)\big]{\rm tr}\big[V(\bar{\bm{x}}_g)V^\dagger(\bar{\bm{x}}_q)V(\bm{x}_q)V^\dagger(\bm{x}_g)\big]
+\nonumber\\
+&\quad-\frac{1}{2N_c^2}{\rm tr}\big[V(\bm{x}_q)V^\dagger(\bar{\bm{x}}_q)\big]\,.
+\label{eq:colours}
+\end{align}
+Their Fourier transforms define
+\begin{align}
+\mathcal{G}_{gg}(\bm{l}_1,\bm{l}_2;\bar{\bm{l}}_1,\bar{\bm{l}}_2)={}&\int\!\frac{{\rm d}^2\bm{x}_q{\rm d}^2\bm{x}_g{\rm d}^2\bar{\bm{x}}_q{\rm d}^2\bar{\bm{x}}_g}{(2\pi)^6}
+e^{-i\bm{l}_1\cdot\bm{x}_q-i\bm{l}_2\cdot\bm{x}_g+i\bar{\bm{l}}_1\cdot\bar{\bm{x}}_q+i\bar{\bm{l}}_2\cdot\bar{\bm{x}}_g}
+\nonumber\\
+&\times\Big\langle\frac{1}{2N_c}{\rm tr}\big[V(\bm{x}_g)V^\dagger(\bar{\bm{x}}_g)\big]\,{\rm tr}\big[V(\bar{\bm{x}}_g)V^\dagger(\bar{\bm{x}}_q)V(\bm{x}_q)V^\dagger(\bm{x}_g)\big]
+\nonumber\\
+&\qquad-\frac{1}{2N_c^2}{\rm tr}\big[V(\bm{x}_q)V^\dagger(\bar{\bm{x}}_q)\big]\Big\rangle\,,
+\nonumber\\
+\mathcal{G}(\bm{l}_1,\bm{l}_2)={}&\int\!\frac{{\rm d}^2\bm{x}_q{\rm d}^2\bm{x}_g{\rm d}^2\bar{\bm{x}}}{(2\pi)^4}
+e^{-i\bm{l}_1\cdot\bm{x}_q-i\bm{l}_2\cdot\bm{x}_g+i(\bm{l}_1+\bm{l}_2)\cdot\bar{\bm{x}}}
+\nonumber\\
+&\times\Big\langle\frac{1}{2N_c}{\rm tr}\big[V(\bm{x}_g)V^\dagger(\bar{\bm{x}})\big]\,{\rm tr}\big[V(\bm{x}_q)V^\dagger(\bm{x}_g)\big]
+-\frac{1}{2N_c^2}{\rm tr}\big[V(\bm{x}_q)V^\dagger(\bar{\bm{x}})\big]\Big\rangle\,,
+\label{eq:G}
+\end{align}
+Combining eqs.~\eqref{eq:normLO} and \eqref{eq:gluonfactor}, with $q^+=\eta$ for the final quark, we get
+\begin{align}
+\frac{{\rm d}\sigma_R}{{\rm d}z\,{\rm d}^2\bm{k}\,{\rm d}\xi\,{\rm d}^2\bm{g}\,{\rm d}^2\bm{q}}={}&\frac{\alpha_{\rm em}e_f^2}{4\pi^2z}\,\frac{\alpha_s}{4\pi^2\xi}\,\frac{1}{\eta}\;
+\frac12\sum_{h}\sum_{i,j}\bigg\{C_F\,\mathcal{F}(\bm{L})\,\big|R_3^{ij}+R_4^{ij}\big|^2
+\nonumber\\
+&+2\,{\rm Re}\int{\rm d}^2\bm{l}_2\;\mathcal{G}(\bm{L}-\bm{l}_2,\bm{l}_2)\,\big(R_1^{ij}+R_2^{ij}\big)\big(R_3^{ij}+R_4^{ij}\big)^*
+\nonumber\\
+&+\int{\rm d}^2\bm{l}_2{\rm d}^2\bar{\bm{l}}_2\;\mathcal{G}_{gg}(\bm{L}-\bm{l}_2,\bm{l}_2;\bm{L}-\bar{\bm{l}}_2,\bar{\bm{l}}_2)
+\nonumber\\
+&\qquad\times\big(R_1^{ij}+R_2^{ij}\big)\big(\bar R_1^{ij}+\bar R_2^{ij}\big)^*\bigg\}\,,
+\label{eq:realxs}
+\end{align}
+
+\subsection{Integration over the gluon}
+In the last term of eq.~\eqref{eq:realxs} $R_1$ depends on $\bm{k}$ and $\bm{G}$ only, and $R_2$ on $\bm{k}$, $\bm{q}$ and $\bm{G}$. We take $\bm{G}$, $\bar{\bm{G}}$ and $\bm{g}$ as variables. Then $\bm{l}_1=\bm{L}-\bm{l}_2=\bm{k}+\bm{q}+\bm{G}$, and the phases of $\mathcal{G}_{gg}$ are
+\begin{equation}
+e^{-i(\bm{k}+\bm{q}+\bm{G})\cdot\bm{x}_q-i(\bm{g}-\bm{G})\cdot\bm{x}_g+i(\bm{k}+\bm{q}+\bar{\bm{G}})\cdot\bar{\bm{x}}_q+i(\bm{g}-\bar{\bm{G}})\cdot\bar{\bm{x}}_g}\,.
+\end{equation}
+The integral over $\bm{g}$ gives $(2\pi)^2\delta^{(2)}(\bm{x}_g-\bar{\bm{x}}_g)$. By eq.~\eqref{eq:colours} with $\bar{\bm{x}}_g=\bm{x}_g$ the colour factor becomes $\big(\frac{N_c}{2}-\frac1{2N_c}\big)\frac1{N_c}{\rm tr}[V(\bm{x}_q)V^\dagger(\bar{\bm{x}}_q)]=C_FS(\bm{x}_q,\bar{\bm{x}}_q)$, which does
+not depend on $\bm{x}_g$. The integral over $\bm{x}_g$ then gives $(2\pi)^2\delta^{(2)}(\bm{G}-\bar{\bm{G}})$, and
+\begin{equation}
+\int{\rm d}^2\bm{g}\,{\rm d}^2\bm{l}_2{\rm d}^2\bar{\bm{l}}_2\,\mathcal{G}_{gg}\,(R_1+R_2)(\bar R_1+\bar R_2)^*=C_F\int{\rm d}^2\bm{G}\,\mathcal{F}(\bm{k}+\bm{q}+\bm{G})\,|R_1+R_2|^2\,,
+\end{equation}
+which leads to
+\begin{align}
+\frac{{\rm d}\sigma_R}{{\rm d}z\,{\rm d}\xi\,{\rm d}^2\bm{k}\,{\rm d}^2\bm{q}}={}&\frac{\alpha_{\rm em}e_f^2}{4\pi^2z}\,\frac{\alpha_s}{4\pi^2\xi}\,\frac1\eta\;\frac12\sum_h\sum_{i,j}\bigg\{
+C_F\int{\rm d}^2\bm{g}\;\mathcal{F}(\bm{k}+\bm{q}+\bm{g})\,\big|R_3^{ij}+R_4^{ij}\big|^2
+\nonumber\\
+&+C_F\int{\rm d}^2\bm{G}\;\mathcal{F}(\bm{k}+\bm{q}+\bm{G})\,\big|R_1^{ij}+R_2^{ij}\big|^2
+\nonumber\\
+&+2\,{\rm Re}\int{\rm d}^2\bm{g}\,{\rm d}^2\bm{l}_2\;\mathcal{G}(\bm{L}-\bm{l}_2,\bm{l}_2)\,\big(R_1^{ij}+R_2^{ij}\big)\big(R_3^{ij}+R_4^{ij}\big)^*\bigg\}\,.
+\label{eq:realint}
+\end{align}
+
+\section{Virtual corrections: the graphs}
+\label{sec:virt}
+\begin{figure}[t]
+\centering
+\begin{tabular}{cccc}
+\input{figures/v_eag.tikz} & \input{figures/v_ega.tikz} & \input{figures/v_gea.tikz} & \input{figures/v_pair.tikz}\\[2mm]
+(A) & (B) & (C) & (D)
+\end{tabular}
+\caption{One-loop graphs. The dashed lines 0,\ldots,3 are the possible positions of the shock wave. (D): the gluon creates a
+quark--antiquark pair and the antiquark annihilates with the original quark into the photon; it exists for $1-z<\xi<1$.
+Instantaneous quark and gluon lines are included in the formulas.}
+\label{fig:virt}
+\end{figure}
+The gluon loop has the vertices $e$ (emission), $a$ (absorption) and the photon vertex $\gamma$. Along the quark line there are three orders: $e\,a\,\gamma$ (A), $e\,\gamma\,a$ (B) and $\gamma\,e\,a$ (C). If all the fractions of the quark line are positive the order in time is the same as
+along the line. In (B) the fraction of the quark between $\gamma$ and $a$ is $1-z-\xi$. It is negative for $\xi>1-z$. The line is then an antiquark with the fraction $a=\xi-1+z$, and the order in time is $e$, $a$, $\gamma$: the gluon creates a pair, and the antiquark annihilates with the
+quark. This is (D). The shock wave can be placed before all the vertices, between them, or after them, which gives $4\times4=16$ orderings. Table~\ref{tab:orders} lists the states, the colour and the way in which each graph is treated.
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{clll}
+\toprule
+graph & states before the collision & states after the collision & treatment\\
+\midrule
+A3 & $gq$; $q$; $\gamma q$ & & scaleless (external leg)\\
+A2 & $gq$; $q$ & $q$ & scaleless (external leg)\\
+A1 & $gq$ & $gq$; $q$ & $X_A$, eq.~\eqref{eq:XA}\\
+A0 & & $q$; $gq$; $q$ & self-energy, cancels with A1 (coincident)\\
+\midrule
+B3 & $gq$; $\gamma gq$; $\gamma q$ & & vertex, section~\ref{sec:vertex}\\
+B2 & $gq$; $\gamma gq$ & $\gamma gq$ & $X_{B2}$, eq.~\eqref{eq:XBC}\\
+B1 & $gq$ & $gq$; $\gamma gq$ & $X_{B1}$, eq.~\eqref{eq:XBC}\\
+B0 & & $q$; $gq$; $\gamma gq$ & vertex, section~\ref{sec:vertex}\\
+\midrule
+C3 & $\gamma q$; $\gamma gq$; $\gamma q$ & & self-energy, cancels with C2 (coincident)\\
+C2 & $\gamma q$; $\gamma gq$ & $\gamma gq$ & $X_C$, eq.~\eqref{eq:XBC}\\
+C1 & $\gamma q$ & $\gamma q$; $\gamma gq$ & scaleless (external leg)\\
+C0 & & $q$; $\gamma q$; $\gamma gq$ & scaleless (external leg)\\
+\midrule
+D3 & $gq$; $qq\bar q$; $\gamma q$ & & vertex, section~\ref{sec:vertex}\\
+D2 & $gq$; $qq\bar q$ & $qq\bar q$ & $X_{D2}$, eq.~\eqref{eq:XD}\\
+D1 & $gq$ & $gq$; $qq\bar q$ & $X_{D1}$, eq.~\eqref{eq:XD}\\
+D0 & & $q$; $gq$; $qq\bar q$ & vertex, section~\ref{sec:vertex}\\
+\bottomrule
+\end{tabular}
+\caption{The 16 orderings. The number is the number of vertices before the collision.}
+\label{tab:orders}
+\end{table}
+
+\subsection{Self-energies}
+\label{sec:SE}
+\paragraph{External legs.} In A3, A2, C1 and C0 the state before or after the loop is degenerate with the incoming or the final state. These graphs, together with the counterterm which keeps the quark massless, give for each external quark the factor $-\frac12$ times the probability of the
+fluctuation $q\to qg$ in the amplitude. From eqs.~\eqref{eq:V2} and \eqref{eq:gluonfactor}, for a quark with the fraction $p_1$ and with $X=\xi/p_1$, the energy of the fluctuation is $\bm\kappa^2/[X(1-X)p_1]$, and
+\begin{align}
+&-\frac12\,C_F\,\frac{\alpha_s}{4\pi^2}\int\frac{{\rm d}X}{X}{\rm d}^2\bm\kappa\;\frac{1}{p_1(1-X)p_1}\,\frac{2\bm\kappa^2[1+(1-X)^2]}{X^2(1-X)}\,\frac{X^2(1-X)^2p_1^2}{\bm\kappa^4}
+\nonumber\\
+&\qquad=-\frac12\,\frac{\alpha_sC_F}{2\pi}\int{\rm d}X\,\frac{1+(1-X)^2}{X}\int\frac{{\rm d}^2\bm\kappa}{\pi\bm\kappa^2}\,.
+\label{eq:leg}
+\end{align}
+This integral has no scale and is zero in dimensional regularisation. Its ultraviolet pole $+1/\epsilon$ and its infrared pole $-1/\epsilon$ cancel.
+
+\paragraph{Internal legs.} In C3 the quark--photon state has $D=-\bm{k}^2/(zy)$ on both sides of the loop. With $e=\bm\kappa^2/[X(1-X)y]$ the energy of the fluctuation, the loop is $|\mathcal{V}|^2/(D-e)$. Subtracting the value for $D=0$, which is the scaleless mass shift, we have
+\begin{equation}
+\psi_b\,\frac{|\mathcal{V}|^2}{D}\left[\frac{1}{D-e}+\frac1e\right]=\psi_b\,\frac{|\mathcal{V}|^2}{e(D-e)}\,.
+\label{eq:SEid}
+\end{equation}
+In C2 the state $\gamma gq$ before the collision has the denominator $D-e$. After the collision the state $\gamma gq$ has the denominator $-e'$, where $e'$ is the energy of the fluctuation relative to the final state. If the quark and the gluon are at the same transverse position, the target acts on them as
+on a single quark: the total kick is shared in proportion to the fractions, the relative momentum does not change, and $e'=e$. The graph C2 is then
+\begin{equation}
+\psi_b\,\frac{|\mathcal{V}|^2}{(D-e)(-e)}\,,
+\end{equation}
+which is exactly the opposite of eq.~\eqref{eq:SEid}, with the same colour operator $C_FV$, since $t^cU^{cd}(\bm{x})V(\bm{x})t^d=V(\bm{x})t^dV^\dagger(\bm{x})V(\bm{x})t^d=C_FV(\bm{x})$. The same argument holds for A0 and A1 with $D=\bm{P}^2/(zy)+i0$. We therefore drop the self-energies and subtract
+from A1 and C2 their coincidence limits. These are obtained for $\bm{l}_g=\xi\bm{l}$ in A1, where the parent quark has the fraction 1, and $\bm{l}_g=\frac{\xi}{y}\bm{l}$ in C2, where it has the fraction $y$.
+
+\paragraph{Tadpoles.} The instantaneous gluon with both ends on adjacent points of the quark line, and the instantaneous quark line inside the self-energies, give integrals of the form $\int{\rm d}^2\bm\kappa$ without any scale, which vanish.
+
+\subsection{Graphs in which the loop crosses the shock wave}
+\label{sec:cross}
+Before the collision the gluon has $\bm\lambda$, after it $\bm\lambda'=\bm\lambda+\bm{l}_g$. We define
+\begin{align}
+e^j&=\mathcal{V}^j_h(w,-\bm{\lambda};1,\bm{0};\xi,\bm{\lambda})\,,&a^j&=\mathcal{V}^{j*}_h(\eta,\bm{q}-\bm{\lambda}';y,\bm{q};\xi,\bm{\lambda}')\,,
+\nonumber\\
+D_1&=-\frac{\bm{\lambda}^2}{\xi w}\,,&D_3&=-\frac{\bm{k}^2}{z}-\frac{\bm{\lambda}^2}{\xi}-\frac{(\bm{k}+\bm{\lambda})^2}{\eta}\,,
+\nonumber\\
+D_w&=E-\frac{\bm{\lambda}'^2}{\xi}-\frac{(\bm{l}-\bm{\lambda}')^2}{w}\,,&D_g&=E-\frac{\bm{k}^2}{z}-\frac{\bm{\lambda}'^2}{\xi}-\frac{(\bm{q}-\bm{\lambda}')^2}{\eta}\,.
+\end{align}
+$D_1$ and $D_3$ belong to the states $gq$ and $\gamma gq$ before the collision, $D_w$ and $D_g$ to the same states after it.
+
+\paragraph{A1.} Before: $gq$, $D_1$. After: $gq$ with $D_w$, then the quark $(1,\bm{l})$ with $E-\bm{l}^2$. The quark $w$ which crosses the shock wave gives $1/w$. The quark $(1,\bm{l})$ between the absorption and the photon has also an instantaneous part, $\sqrt{yw}\,\tau^{ij}_h$, without $E-\bm{l}^2$:
+\begin{equation}
+X_A^i=\frac{1}{w\,D_1D_w}\left[\frac{\mathcal{V}^i_h(y,\bm{q};1,\bm{l};z,\bm{k})\;\mathcal{V}^{j*}_h(w,\bm{l}-\bm{\lambda}';1,\bm{l};\xi,\bm{\lambda}')\,e^j}{E-\bm{l}^2}+\sqrt{yw}\;\tau^{ij}_h\,e^j\right]\,.
+\label{eq:XA}
+\end{equation}
+\paragraph{C2, B2 and B1.} C2: photon first, denominator $-\bm{k}^2/(zy)$ and factor $1/y$, hence $-z/\bm{k}^2$; then $D_3$; after the collision $D_g$. The quark $\eta$ crosses the shock wave and gives $1/\eta$. The quark between $\gamma$ and $e$ has the instantaneous part $\frac{\sqrt\eta}{y}\tau^{ji}_h$.
+B2: gluon first, $D_1$ and $1/w$, then the photon, $D_3$. The instantaneous part of the quark between $e$ and $\gamma$ is $\frac{\sqrt\eta}{w}\tau^{ij}_h$. B1: $D_1$ before the collision, $D_w$ and $D_g$ after it, with the instantaneous part of the quark between $\gamma$ and $a$, for which $D_g$ is absent:
+\begin{align}
+X_C^i={}&\frac{1}{\eta\,D_3D_g}\bigg[-\frac{z}{\bm{k}^2}\,\mathcal{V}^i_h(y,-\bm{k};1,\bm{0};z,\bm{k})\;\mathcal{V}^j_h(\eta,-\bm{k}-\bm{\lambda};y,-\bm{k};\xi,\bm{\lambda})\,a^j
++\frac{\sqrt\eta}{y}\,\tau^{ji}_h\,a^j\bigg]\,,
+\nonumber\\
+X_{B2}^i={}&\frac{1}{\eta\,D_3D_g}\bigg[\frac{1}{wD_1}\,\mathcal{V}^i_h(\eta,-\bm{k}-\bm{\lambda};w,-\bm{\lambda};z,\bm{k})\;e^ja^j+\frac{\sqrt\eta}{w}\,\tau^{ij}_h\,a^j\bigg]\,,
+\nonumber\\
+X_{B1}^i={}&\frac{1}{w\,D_1D_w}\bigg[\frac{1}{\eta D_g}\,\mathcal{V}^i_h(\eta,\bm{q}-\bm{\lambda}';w,\bm{l}-\bm{\lambda}';z,\bm{k})\;e^ja^j+\frac{\sqrt{yw}}{\eta}\,\tau^{ji}_h\,e^j\bigg]\,.
+\label{eq:XBC}
+\end{align}
+\paragraph{D1 and D2.} With eq.~\eqref{eq:anti} the antiquark line gives $-1/a$ and $-\gamma^+/2a$. D1: before the collision $gq$ with $D_1$, after it $gq$ with $D_w$, then $qq\bar q$ with the denominator
+\begin{equation}
+E-\frac{(\bm{l}-\bm\lambda')^2}{w}-\frac{\bm{q}^2}{y}-\frac{(\bm\lambda'-\bm{q})^2}{a}=\frac{\bm{k}^2}{z}-\frac{(\bm{l}-\bm\lambda')^2}{w}-\frac{(\bm\lambda'-\bm{q})^2}{a}\,.
+\end{equation}
+D2: before the collision $gq$ and $qq\bar q$, after it $qq\bar q$. The three partons receive $\bm{l}_f$ (final quark), $\bm{l}_a$ (antiquark) and $\bm{l}-\bm{l}_f-\bm{l}_a$. The antiquark has $\bm{r}=\bm\lambda-\bm{q}+\bm{l}_f$ before and $\bm{r}+\bm{l}_a$ after the collision. The instantaneous gluon
+replaces $\sum\epsilon\epsilon^*/(\xi D_1)$ by $\gamma^+\otimes\gamma^+/\xi^2$, and by eq.~\eqref{eq:gplus} each $\gamma^+$ gives twice the square root of the fractions, in total $4\sqrt{yaw}/\xi$ relative to the common factor $1/\xi$:
+\begin{align}
+X_{D1}^i={}&-\frac{1}{w\,D_1D_w}\Bigg[\frac{\mathcal{C}^j_h(y,\bm{q};a,\bm{\lambda}'-\bm{q};\xi,\bm{\lambda}')\,e^j\;\mathcal{A}^i_h(a,\bm{\lambda}'-\bm{q};w,\bm{l}-\bm{\lambda}';z,\bm{k})}
+{a\Big(\frac{\bm{k}^2}{z}-\frac{(\bm{l}-\bm{\lambda}')^2}{w}-\frac{(\bm{\lambda}'-\bm{q})^2}{a}\Big)}+\frac{\sqrt{yw}}{a}\,\tau^{ji}_h\,e^j\Bigg]\,,
+\nonumber\\
+X_{D2}^i={}&\frac{\mathcal{A}^i_h(a,\bm{r}+\bm{l}_a;w,\bm{k}-\bm{r}-\bm{l}_a;z,\bm{k})}{a\,w}
+\nonumber\\
+&\times\frac{\frac{1}{D_1}\,\mathcal{C}^j_h(y,\bm{q}-\bm{l}_f;a,\bm{r};\xi,\bm{\lambda})\,e^j+\frac{4}{\xi}\sqrt{yaw}}
+{\Big(\frac{\bm{\lambda}^2}{w}+\frac{(\bm{q}-\bm{l}_f)^2}{y}+\frac{\bm{r}^2}{a}\Big)
+\Big(\frac{\bm{k}^2}{z}-\frac{(\bm{k}-\bm{r}-\bm{l}_a)^2}{w}-\frac{(\bm{r}+\bm{l}_a)^2}{a}\Big)}\,,
+\label{eq:XD}
+\end{align}
+The colour operators follow from eq.~\eqref{eq:Fierz}. For a gluon which crosses, $t^cU^{cd}(\bm{x}_g)V(\bm{x}_q)t^d=V(\bm{x}_g)\,t^d\,V^\dagger(\bm{x}_g)V(\bm{x}_q)\,t^d$, and for the three quarks $V(\bm{x}_f)\,t^d\,V^\dagger(\bm{x}_a)V(\bm{x}_q)\,t^d$. Both are of the form $V\,t^dAt^d$. The
+interference with the LO amplitude is, with eqs.~\eqref{eq:normLO} and \eqref{eq:gluonfactor},
+\begin{align}
+\frac{{\rm d}\sigma_{V2}}{{\rm d}z\,{\rm d}^2\bm{k}\,{\rm d}^2\bm{q}}={}&\frac{\alpha_{\rm em}e_f^2}{4\pi^2z(1-z)}\,\frac{\alpha_s}{4\pi^2}\sum_{h}\sum_i{\rm Re}\int_\alpha^1\frac{{\rm d}\xi}{\xi}\int{\rm d}^2\bm{\lambda}\;
+\big(\psi_b^i+\psi_v^i\big)^*
+\nonumber\\
+&\times\bigg\{\int{\rm d}^2\bm{l}_g\,\mathcal{G}(\bm{l}-\bm{l}_g,\bm{l}_g)\big[X_A^i+X_C^i+X_{B1}^i+X_{B2}^i+X_{D1}^i\big]
+\nonumber\\
+&\qquad+\int{\rm d}^2\bm{l}_f{\rm d}^2\bm{l}_a\,\mathcal{G}_4(\bm{l}_f,\bm{l}_a)\,X_{D2}^i
+\nonumber\\
+&\qquad-C_F\,\mathcal{F}(\bm{l})\Big[X_A^i\big|_{\bm{l}_g=\xi\bm{l}}+X_C^i\big|_{\bm{l}_g=\frac{\xi}{1-z}\bm{l}}\Big]\bigg\}\,,
+\label{eq:Vxs}
+\end{align}
+\paragraph{Large $\bm\lambda$.} For $|\bm\lambda|\to\infty$, $e^ja^j\sim\bm\lambda^2$ and all the denominators which contain the gluon are of order $\bm\lambda^2$. $X_A$ and $X_C$ contain two of them and decrease as $1/\bm\lambda^2$. The leading term does not depend on $\bm{l}_g$, so that it cancels against the
+coincidence limit. $X_B$ and $X_D$ contain three denominators and converge.
+
+\section{The one-loop vertex}
+\label{sec:vertex}
+This section contains the calculation of the graphs B3 and D3, which correct $\psi_b$, and of B0 and D0, which correct $\psi_v$. We first treat the emission before the collision.
+
+\subsection{Setting up}
+The three states are $gq$, then $\gamma gq$ or $qq\bar q$, then $\gamma q$. The last one gives the same denominator as in $\psi_b$ and cancels in the ratio to the LO amplitude. We write this ratio as
+\begin{equation}
+\frac{\text{vertex}}{\psi_b}=\frac{\alpha_sC_F}{2\pi}\,f_\lambda\,,\qquad f_\lambda=\frac12\int_\alpha^1\frac{{\rm d}\xi}{\xi}\int\frac{{\rm d}^2\bm\lambda}{\pi}\,\frac{N(\bm\lambda)}{D_1D_3}\,.
+\label{eq:fdef}
+\end{equation}
+In $d$ transverse dimensions $\sigma^i\sigma^j$ cannot be reduced to $\delta^{ij}$ and $\varepsilon^{ij}$. We therefore use matrices with $\{\sigma^i,\sigma^j\}=2\delta^{ij}$ and write, with the common factor $\sqrt y$ removed, for $\xi<y$
+\begin{align}
+e^j&=\frac{2\lambda^j}{\xi}+\frac{\bm\sigma\cdot\bm\lambda\,\sigma^j}{w}\,,\qquad
+a^j=\frac{2\lambda^j}{\xi}+\frac{\sigma^j\,\bm\sigma\cdot(\bm{k}+\bm\lambda)}{\eta}+\frac{\bm\sigma\cdot\bm{k}\,\sigma^j}{y}\,,
+\nonumber\\
+V^i&=\frac{2k^i}{z}+\frac{\bm\sigma\cdot(\bm{k}+\bm\lambda)\,\sigma^i}{\eta}+\frac{\sigma^i\,\bm\sigma\cdot\bm\lambda}{w}\,,
+\nonumber\\
+N&=\frac{\sum_{j=1}^d\Big[a^jV^ie^j+\frac{D_1}{w}\,a^j\sigma^i\sigma^j+\frac{D_3}{\eta}\,\sigma^j\sigma^ie^j\Big]}{\frac{2k^i}{z}+\frac{\bm\sigma\cdot\bm{k}\,\sigma^i}{y}}\,.
+\label{eq:NB}
+\end{align}
+These are the spinor structures of section~\ref{sec:vert} before the projection on helicity states, and the ratio is understood between states of helicity $h$ and for a photon of helicity $\lambda$. The last two terms in the numerator are the instantaneous quark lines. For $\xi>y$, with $a=\xi-y$,
+\begin{align}
+C^j&=\frac{2\lambda^j}{\xi}+\frac{\bm\sigma\cdot\bm{k}\,\sigma^j}{y}-\frac{\sigma^j\,\bm\sigma\cdot(\bm{k}+\bm\lambda)}{a}\,,\qquad
+A^i=\frac{2k^i}{z}-\frac{\bm\sigma\cdot(\bm{k}+\bm\lambda)\,\sigma^i}{a}+\frac{\sigma^i\,\bm\sigma\cdot\bm\lambda}{w}\,,
+\nonumber\\
+N&=-\,\frac{\sum_{j=1}^d\Big[C^jA^ie^j+\frac{D_3}{a}\,\sigma^j\sigma^ie^j\Big]+\frac{4D_1}{\xi}\,A^i}{\frac{2k^i}{z}+\frac{\bm\sigma\cdot\bm{k}\,\sigma^i}{y}}\,,
+\label{eq:ND}
+\end{align}
+where $D_3$ is now the denominator of $qq\bar q$ and the last term is the instantaneous gluon.
+
+\subsection{Denominators and Feynman parameter}
+We complete the squares. For $\xi<y$
+\begin{equation}
+\frac{\bm\lambda^2}{\xi}+\frac{(\bm{k}+\bm\lambda)^2}{y-\xi}+\frac{\bm{k}^2}{z}=\frac{y}{\xi(y-\xi)}\left[(\bm\lambda-\bm{c})^2+m^2\right]\,,\qquad\bm{c}=-\frac{\xi}{y}\bm{k}\,,\qquad m^2=\frac{\xi(y-\xi)}{y^2z}\,\bm{k}^2\,,
+\end{equation}
+and for $\xi>y$
+\begin{equation}
+\frac{\bm\lambda^2}{w}+\frac{(\bm{k}+\bm\lambda)^2}{a}+\frac{\bm{k}^2}{y}=\frac{z}{wa}\left[(\bm\lambda-\bm{c})^2+m^2\right]\,,\qquad\bm{c}=-\frac{w}{z}\bm{k}\,,\qquad m^2=\frac{w\,a}{z^2y}\,\bm{k}^2\,,
+\end{equation}
+where we used $a+y=\xi$ and $z\xi-yw=\xi-y=a$. Then
+\begin{equation}
+\frac{1}{\bm\lambda^2\,[(\bm\lambda-\bm{c})^2+m^2]}=\int_0^1\frac{{\rm d}\beta}{[\bm{L}^2+\Delta]^2}\,,\qquad\bm{L}=\bm\lambda-\beta\bm{c}\,,\qquad\Delta=\beta(1-\beta)\bm{c}^2+\beta m^2\,.
+\end{equation}
+Inserting $\bm{c}^2$ and $m^2$,
+\begin{align}
+\xi<y:\quad&\Delta=\frac{\beta\,\xi\,\bm{k}^2}{y^2z}\,\big[(1-\beta)z\xi+y-\xi\big]\,,
+&\xi>y:\quad&\Delta=\frac{\beta\,w\,\bm{k}^2}{z^2y}\,\big[(1-\beta)wy+\xi-y\big]\,.
+\label{eq:Delta}
+\end{align}
+The first square bracket is equal to $yw$ at $\beta=0$ and to $y-\xi$ at $\beta=1$. The second one is equal to $z\xi$ at $\beta=0$ and to $\xi-y$ at $\beta=1$. These four values are the arguments of the logarithms below.
+
+\subsection{Integral over the transverse momentum}
+$N(\bm\lambda)$ is a polynomial of degree three. We expand around $\bm\lambda=\beta\bm{c}$. The odd terms in $\bm{L}$ vanish and the quadratic term is
+\begin{equation}
+\frac12L^mL^n\partial_m\partial_nN\to\frac{\bm{L}^2}{2d}\,\bm\nabla^2N\,,
+\end{equation}
+with the $d$-dimensional Laplacian at $\bm\lambda=\beta\bm{c}$. With
+\begin{equation}
+\mu^{2\epsilon}\int\frac{{\rm d}^d\bm{L}}{\pi}\,\frac{\bm{L}^2}{[\bm{L}^2+\Delta]^2}=\frac d2\left[\frac1\epsilon-\ln\frac{\Delta}{\mu^2}\right]\,,\qquad\int\frac{{\rm d}^2\bm{L}}{\pi}\,\frac{1}{[\bm{L}^2+\Delta]^2}=\frac1\Delta
+\end{equation}
+in the $\overline{\rm MS}$ scheme, the explicit factors of $d$ cancel. The Laplacian depends on $d$ through the sum over the gluon polarisations and through the Laplacian itself. With $d=2-2\epsilon$,
+\begin{equation}
+\int\frac{{\rm d}^d\bm\lambda}{\pi}\,\frac{N}{\bm\lambda^2[(\bm\lambda-\bm{c})^2+m^2]}=\int_0^1{\rm d}\beta\left\{\frac{\bm\nabla^2N}{4}\bigg|_{d=2}\left[\frac1\epsilon-\ln\frac{\Delta}{\mu^2}\right]-2\,\frac{\partial}{\partial d}\frac{\bm\nabla^2N}{4}\bigg|_{d=2}+\frac{N(\beta\bm{c})}{\Delta}\right\}\,.
+\label{eq:Lint}
+\end{equation}
+There is no pole in the last term, because $N(\bm\lambda)$ vanishes at $\bm\lambda=\bm{0}$ and thus $N(\beta\bm{c})\propto\beta$.
+
+\subsection{Integrands in $\beta$}
+Let us include the prefactors of eq.~\eqref{eq:fdef} and of the denominators, i.e.\ $\frac{1}{2\xi}\cdot\frac{\xi^2w(y-\xi)}{y}$ for $\xi<y$ and $\frac1{2\xi}\cdot\frac{\xi w^2a}{z}$ for $\xi>y$. We write
+\begin{equation}
+f_\lambda=\int_\alpha^1{\rm d}\xi\int_0^1{\rm d}\beta\left\{p_\lambda\left[\frac1\epsilon-\ln\frac{\Delta}{\mu^2}\right]-2r_\lambda+n_\lambda\right\}\,.
+\label{eq:pqn}
+\end{equation}
+The algebra of the matrices in eqs.~\eqref{eq:NB} and \eqref{eq:ND} was done with a computer algebra program, for $d=2,3,4$, which determines the quadratic dependence on $d$. With $\sigma_1=(1-\beta)z\xi+y-\xi$ and $\sigma_2=(1-\beta)wy+\xi-y$, the results are:
+
+\noindent for $\xi<y$ and $\lambda=h$
+\begin{align}
+p&=\frac{1}{\xi y}\big[2\beta\xi^2z-2\beta\xi z-2\xi^2z+\xi^2+3\xi z-2\xi-2z+2\big]\,,
+\nonumber\\
+r&=\frac{1}{2\xi y}\big[3\beta\xi^2z-\beta\xi z-3\xi^2z+2\xi^2+3\xi z-2\xi-2z+2\big]\,,
+\nonumber\\
+n&=\frac{z}{y\,\sigma_1}\big[\beta^2\xi^2z-\beta^2\xi z-2\beta\xi^2z+\beta\xi^2+3\beta\xi z-2\beta\xi-2\beta z+2\beta
+\nonumber\\
+&\qquad\qquad+\xi^2z-\xi^2-2\xi z+2\xi+z-1\big]\,;
+\end{align}
+for $\xi<y$ and $\lambda=-h$
+\begin{align}
+p&=\frac{1}{\xi y^2}\big[2\beta\xi^2z+2\beta\xi z^2-2\beta\xi z-\xi^2z+\xi^2-\xi z^2+3\xi z-2\xi+2y^2\big]\,,
+\nonumber\\
+r&=\frac{1}{2\xi y^2}\big[3\beta\xi^2z+\beta\xi z^2-\beta\xi z-2\xi^2z+2\xi^2+2\xi z-2\xi+2y^2\big]\,,
+\nonumber\\
+n&=-\frac{z(1-\beta)}{y^2\,\sigma_1}\big[\beta\xi^2z+\beta\xi z^2-\beta\xi z-\xi^2z+\xi^2-\xi z^2+3\xi z-2\xi+2y^2\big]\,;
+\end{align}
+for $\xi>y$ and $\lambda=h$
+\begin{align}
+p&=\frac{w}{z\xi}\big[2\beta\xi z-2\beta\xi-2\xi z+\xi+z\big]\,,
+\nonumber\\
+r&=-\frac{1}{2z\xi}\big[3\beta\xi^2z-3\beta\xi^2-3\beta\xi z+3\beta\xi-3\xi^2z+2\xi^2+3\xi z-2\xi-z\big]\,,
+\nonumber\\
+n&=-\frac{wy}{\xi z\,\sigma_2}\big[\beta^2\xi^2z-\beta^2\xi^2-\beta^2\xi z+\beta^2\xi-2\beta\xi^2z+\beta\xi^2+3\beta\xi z-\beta\xi-\beta z
+\nonumber\\
+&\qquad\qquad+\xi^2z-2\xi z+2z\big]\,;
+\end{align}
+and for $\xi>y$ and $\lambda=-h$
+\begin{align}
+p&=\frac{1}{z\xi}\big[2\beta\xi^2+2\beta\xi z-2\beta\xi-2\beta z-\xi^2-\xi z+\xi+2z\big]\,,
+\nonumber\\
+r&=\frac{1}{2z\xi}\big[3\beta\xi^2+\beta\xi z-3\beta\xi-\beta z-2\xi^2+2\xi+z\big]\,,
+\nonumber\\
+n&=\frac{w(1-\beta)}{\xi z\,\sigma_2}\big[\beta\xi^2z-\beta\xi^2+\beta\xi z^2-2\beta\xi z+\beta\xi-\beta z^2+\beta z-\xi^2z-\xi z^2+2\xi z+2z^2-2z\big]\,.
+\end{align}
+
+\subsection{Integral over $\beta$: the pole}
+The coefficient of $1/\epsilon$ is $\int_0^1{\rm d}\beta\,p_\lambda$. The dependence on $z$ simplifies:
+\begin{align}
+\lambda=h:\quad&\frac2\xi-2+\xi=\frac{1+(1-\xi)^2}{\xi}\quad(\xi<y)\,,&&\frac1\xi-2+\xi=\frac{(1-\xi)^2}{\xi}\quad(\xi>y)\,,
+\nonumber\\
+\lambda=-h:\quad&\frac2\xi-\frac2y+\frac{\xi}{y^2}=\frac{1+(1-\xi/y)^2}{\xi}\quad(\xi<y)\,,&&\frac1\xi\quad(\xi>y)\,.
+\label{eq:poles}
+\end{align}
+The integrals over $\xi$ are
+\begin{align}
+\lambda=h:\quad&2\ln\frac y\alpha+\int_0^1(\xi-2)\,{\rm d}\xi-\ln y=2\ln\frac1\alpha+\ln y-\frac32\,,
+\nonumber\\
+\lambda=-h:\quad&2\ln\frac y\alpha-2+\frac12-\ln y=2\ln\frac1\alpha+\ln y-\frac32\,.
+\label{eq:cint}
+\end{align}
+Both are equal to $c(z)=2\ln\frac1\alpha-\frac32+\ln(1-z)$.
+
+\paragraph{Cancellation of the ultraviolet divergences.} From eq.~\eqref{eq:leg}, the ultraviolet poles of the two external legs, with $X>\alpha$ for the incoming quark and $X>\alpha/y$ for the final one, are
+\begin{equation}
+-\frac{1}{2\epsilon}\left[\Big(2\ln\frac1\alpha-\frac32\Big)+\Big(2\ln\frac y\alpha-\frac32\Big)\right]=-\frac{c(z)}{\epsilon}\,.
+\end{equation}
+They cancel the poles of the vertex. Without the graph (D) there would be a remainder $-\int_y^1\frac{{\rm d}\xi}{\xi}(1-\xi)^2$. The total pole of the virtual corrections is therefore the infrared pole of the external legs, which is $+c(z)/\epsilon$ in the amplitude, and which numerically is given by
+the vertex alone, since the external legs vanish.
+
+\subsection{Integral over $\beta$: the finite part}
+The logarithm in eq.~\eqref{eq:pqn} is split with eq.~\eqref{eq:Delta} into $\ln\beta$, the logarithm of the prefactor, and $\ln\sigma_{1,2}$. All the integrals are of the types
+\begin{align}
+\int_0^1{\rm d}\beta\,\beta^m\ln\beta&=-\frac{1}{(m+1)^2}\,,\qquad
+\int_0^1\frac{{\rm d}\beta}{A+(B-A)\beta}=\frac{\ln B-\ln A}{B-A}\,,
+\nonumber\\
+\int_0^1{\rm d}\beta\,\beta^m\ln\big[A+(B-A)\beta\big]&=\frac{\ln B}{m+1}-\frac{B-A}{m+1}\int_0^1\frac{{\rm d}\beta\,\beta^{m+1}}{A+(B-A)\beta}\,,
+\end{align}
+with $(A,B)=(yw,\,y-\xi)$ for $\xi<y$ and $(A,B)=(z\xi,\,\xi-y)$ for $\xi>y$. Again, all the complicated denominators cancel in the sum of the three terms of eq.~\eqref{eq:pqn}. For $\bm{k}^2=\mu^2$ the integrand in $\xi$ is, for $\lambda=h$,
+\begin{align}
+\xi<y:\quad&-\frac{\ln(y-\xi)}{\xi}+\Big(2-\xi-\frac1\xi\Big)\ln(1-\xi)+\Big(2-\xi-\frac2\xi\Big)\ln\xi+\Big(\xi-2+\frac3\xi\Big)\ln y
+\nonumber\\
+&+\Big(\xi-2+\frac2\xi\Big)\ln z-\frac\xi y\,,
+\nonumber\\
+\xi>y:\quad&\phantom{-}\frac{\ln(\xi-y)}{\xi}+\Big(2-\xi-\frac1\xi\Big)\ln(1-\xi)+\Big(2-\xi-\frac2\xi\Big)\ln\xi+\Big(\xi-2+\frac1\xi\Big)\ln y
+\nonumber\\
+&+(\xi-2)\ln z-1\,,
+\label{eq:Gsame}
+\end{align}
+and for $\lambda=-h$
+\begin{align}
+\xi<y:\quad&\Big(\frac2y-\frac{\xi}{y^2}-\frac1\xi\Big)\ln(y-\xi)-\frac{\ln(1-\xi)}{\xi}+\Big(\frac2y-\frac{\xi}{y^2}-\frac2\xi\Big)\ln\xi
+\nonumber\\
+&+\Big(\frac{2\xi}{y^2}-\frac4y+\frac3\xi\Big)\ln y+\Big(\frac{\xi}{y^2}-\frac2y+\frac2\xi\Big)\ln z-\frac\xi y\,,
+\nonumber\\
+\xi>y:\quad&\Big(\frac{\xi}{y^2}-\frac2y+\frac1\xi\Big)\ln(\xi-y)-\frac{\ln(1-\xi)}{\xi}+\Big(\frac2y-\frac{\xi}{y^2}-\frac2\xi\Big)\ln\xi
+\nonumber\\
+&+\frac{\ln y}{\xi}+\Big(\frac2y-\frac{\xi}{y^2}\Big)\ln z+\frac{1-\xi}{y}\,.
+\label{eq:Gopp}
+\end{align}
+The dependence on $\bm{k}^2/\mu^2$ is restored by adding $-c(z)\ln(\bm{k}^2/\mu^2)$.
+
+\subsection{Integral over $\xi$ for $\lambda=h$}
+Let $\ell=\ln\frac1\alpha$. Terms which vanish for $\alpha\to0$ are dropped. We need
+\begin{align}
+I_1&=\int_0^1{\rm d}\xi\Big(2-\xi-\frac1\xi\Big)\ln(1-\xi)=-2+\frac34+\frac{\pi^2}{6}=-\frac54+\frac{\pi^2}{6}\,,
+\nonumber\\
+I_2&=\int_\alpha^1{\rm d}\xi\Big(2-\xi-\frac2\xi\Big)\ln\xi=-2+\frac14+\ell^2=-\frac74+\ell^2\,,
+\nonumber\\
+I_3&=-\int_\alpha^y\frac{{\rm d}\xi}{\xi}\ln(y-\xi)=-\ln y\,(\ell+\ln y)+\frac{\pi^2}{6}\,,
+\nonumber\\
+I_4&=\int_y^1\frac{{\rm d}\xi}{\xi}\ln(\xi-y)=\int_y^1\frac{{\rm d}\xi}{\xi}\ln\xi+\int_y^1\frac{{\rm d}t}{t}\ln(1-t)=-\frac12\ln^2y-\frac{\pi^2}{6}+{\rm Li}_2(y)\,.
+\label{eq:I1234}
+\end{align}
+In $I_3$ we set $\xi=yt$ and used $\int_0^1\frac{{\rm d}t}{t}\ln(1-t)=-\frac{\pi^2}6$. In $I_4$ we set $t=y/\xi$ in the second integral. The terms with $\ln y$ and $\ln z$ are
+\begin{align}
+\ln y\left[\int_\alpha^1{\rm d}\xi\Big(\xi-2+\frac1\xi\Big)+2\int_\alpha^y\frac{{\rm d}\xi}{\xi}\right]&=\ln y\left[3\ell+2\ln y-\frac32\right]\,,
+\nonumber\\
+\ln z\left[\int_0^1{\rm d}\xi(\xi-2)+2\int_\alpha^y\frac{{\rm d}\xi}{\xi}\right]&=\ln z\left[2\ell+2\ln y-\frac32\right]\,,
+\end{align}
+and the rational terms are $-\frac{1}{y}\int_0^y\xi\,{\rm d}\xi-\int_y^1{\rm d}\xi=-\frac y2-z=-\frac12-\frac z2$. The sum is
+\begin{align}
+&\ell^2+\Big(2\ell-\frac32\Big)\ln y+\frac12\ln^2y+\Big(2\ell-\frac32+2\ln y\Big)\ln z
+\nonumber\\
+&\qquad+\frac{\pi^2}{6}+{\rm Li}_2(y)-\frac54-\frac74-\frac12-\frac z2\,.
+\end{align}
+With ${\rm Li}_2(y)=\frac{\pi^2}{6}-\ln y\ln z-{\rm Li}_2(z)$ and $c(z)=2\ell-\frac32+\ln y$,
+\begin{equation}
+f_h\big|_{\bm{k}^2=\mu^2}=c(z)\ln\big[z(1-z)\big]+\ln^2\alpha-\frac12\ln^2(1-z)-{\rm Li}_2(z)+\frac{\pi^2}{3}-\frac72-\frac z2\,.
+\end{equation}
+
+\subsection{Integral over $\xi$ for $\lambda=-h$}
+In the range $\xi<y$ we set $\xi=yt$. The terms are
+\begin{align}
+\ln(y-\xi):\quad&-\int_{\alpha/y}^1{\rm d}t\Big(t-2+\frac1t\Big)\big[\ln y+\ln(1-t)\big]=-\Big(\ell+\ln y-\frac32\Big)\ln y-\frac54+\frac{\pi^2}{6}\,,
+\nonumber\\
+\ln\xi:\quad&-\int_{\alpha/y}^1{\rm d}t\Big(t-2+\frac2t\Big)\big[\ln y+\ln t\big]=-\Big(2\ell+2\ln y-\frac32\Big)\ln y-\frac74+(\ell+\ln y)^2\,,
+\nonumber\\
+\ln y:\quad&\Big(3\ell+3\ln y-3\Big)\ln y\,,\qquad\quad\ln z:\quad\Big(2\ell+2\ln y-\frac32\Big)\ln z\,,
+\end{align}
+and the rational term is $-\frac y2$. The term $-\ln(1-\xi)/\xi$ gives $\frac{\pi^2}{6}$ for the whole range $0<\xi<1$. In the range $\xi>y$ we integrate by parts with the primitive $\frac{(\xi-y)(\xi-3y)}{2y^2}$ of $\frac{\xi-2y}{y^2}$:
+\begin{equation}
+\int_y^1{\rm d}\xi\,\frac{\xi-2y}{y^2}\,\ln\frac{\xi-y}{\xi}=\frac{z(1-3y)}{2y^2}\ln z-\frac{z}{2y}-\frac32\ln y\,.
+\end{equation}
+The first term cancels against $-\ln z\int_y^1{\rm d}\xi\,\frac{\xi-2y}{y^2}=-\frac{z(1-3y)}{2y^2}\ln z$. The remaining terms are
+\begin{align}
+\int_y^1\frac{{\rm d}\xi}{\xi}\big[\ln(\xi-y)-2\ln\xi+\ln y\big]&=\Big[-\frac12\ln^2y-\frac{\pi^2}6+{\rm Li}_2(y)\Big]+\ln^2y-\ln^2y\,,
+\nonumber\\
+\int_y^1{\rm d}\xi\,\frac{1-\xi}{y}&=\frac{z^2}{2y}\,.
+\end{align}
+The coefficients of $\ln y$ from the first range cancel among each other. The rational terms give $-\frac54-\frac74-\frac y2-\frac{z}{2y}+\frac{z^2}{2y}=-3-\frac y2-\frac z2=-\frac72$. The sum is the same as for $\lambda=h$ without the term $-\frac z2$. This completes the proof of
+\begin{align}
+f_\lambda(\bm{P}^2)={}&c(z)\left[\frac1\epsilon-\ln\frac{\bm{P}^2}{z(1-z)\mu^2}\right]+\ln^2\alpha-\frac12\ln^2(1-z)
+\nonumber\\
+&-{\rm Li}_2(z)+\frac{\pi^2}{3}-\frac72-\frac z2\,\delta_{\lambda,h}\,,
+\label{eq:f}
+\end{align}
+
+\subsection{Emission after the collision}
+For B0 and D0 all the denominators refer to the energy $E$ of the final state. By a transverse boost we set $\bm{l}=\bm{0}$, so that the photon has $\bm{P}$, and the energy is $W=\bm{P}^2/(zy)+i0$. The states are the same as before, but $D\to W+D$ for each of them:
+\begin{equation}
+D_1=W-\frac{\bm\lambda^2}{\xi w}\,,\qquad D_3=-\frac{y}{\xi(y-\xi)}(\bm\lambda-\bm{c})^2\quad(\xi<y)\,,\qquad D_3=-\frac{z}{wa}(\bm\lambda-\bm{c})^2\quad(\xi>y)\,.
+\end{equation}
+Now the first denominator has the negative mass $-\xi wW$, and the second one is massless, because the quark--photon state is on the energy shell. The Feynman parametrisation gives
+\begin{equation}
+\Delta=\beta(1-\beta)\bm{c}^2-(1-\beta)\xi wW=
+\begin{cases}
+-(1-\beta)\,\frac{\xi\bm{P}^2}{y^2z}\,[yw-\beta z\xi]&(\xi<y)\\[1mm]
+-(1-\beta)\,\frac{w\bm{P}^2}{z^2y}\,[z\xi-\beta wy]&(\xi>y)\,.
+\end{cases}
+\end{equation}
+The square brackets take the same values as before at $\beta=0$ and $\beta=1$. The numerators are different. After the integration over $\beta$, however, the integrand in $\xi$ is given again by eqs.~\eqref{eq:Gsame} and \eqref{eq:Gopp}, with $\ln\Delta\to\ln|\Delta|-i\pi$. (This was
+verified for both ranges and both helicities with computer algebra.) Therefore the correction to $\psi_v$ is $\frac{\alpha_sC_F}{2\pi}[f_\lambda(\bm{P}^2)+i\pi c(z)]$.
+
+\paragraph{Contribution to the cross-section.} The amplitudes $\psi_b$ and $\psi_v$ of a given helicity are proportional to $\bm\epsilon^*_\lambda\cdot\bm{k}$ and $\bm\epsilon^*_\lambda\cdot\bm{P}$. In the interference with the LO amplitude the products are
+$2{\rm Re}\big[(\bm\epsilon^*_\lambda\cdot\bm{a})(\bm\epsilon_\lambda\cdot\bm{b})F\big]=\bm{a}\cdot\bm{b}\,{\rm Re}F+\lambda\,(\bm{a}\times\bm{b})\,{\rm Im}F$ up to the sign of the last term. The coefficient ${\rm Im}F$ depends on $\lambda$ and $h$ only through $\lambda h$, so that the terms with $\bm{a}\times\bm{b}$ cancel in the sum over
+$h$. With the weights of eq.~\eqref{eq:LOhel} one finds
+\begin{align}
+\frac{{\rm d}\sigma_{V1}}{{\rm d}z\,{\rm d}^2\bm{k}\,{\rm d}^2\bm{q}}={}&\frac{\alpha_{\rm em}e_f^2}{2\pi^2z}\,\frac{\alpha_sC_F}{\pi}\,\mathcal{F}(\bm{l})
+\left(\frac{\bm{k}}{\bm{k}^2}-\frac{\bm{P}}{\bm{P}^2}\right)\cdot\bigg[\frac{\bm{k}}{\bm{k}^2}\Big(f_{h}(\bm{k}^2)+(1-z)^2f_{-h}(\bm{k}^2)\Big)
+\nonumber\\
+&\hspace{4.5cm}-\frac{\bm{P}}{\bm{P}^2}\Big(f_{h}(\bm{P}^2)+(1-z)^2f_{-h}(\bm{P}^2)\Big)\bigg]\,,
+\label{eq:V1}
+\end{align}
+
+\section{Rapidity divergence}
+\label{sec:rap}
+\subsection{Fixed transverse momenta}
+For $\xi\to0$, eq.~\eqref{eq:Vrel} gives for the emission of a soft gluon by a quark of fraction $p_1$ the vertex $\frac{2p_1}{\xi}\kappa^j$, and $\bm\kappa\to\bm{g}$. The energies are dominated by the gluon, $\bm{g}^2/\xi$. In $R_1$, for instance,
+\begin{equation}
+R_1^{ij}\to-\frac{\xi}{\bm{G}^2}\left[-\frac{\xi}{\bm{G}^2}\,\mathcal{V}^i\,\frac{2G^j}{\xi}-\frac{z}{\bm{k}^2}\,\mathcal{V}^i\,\frac{2yG^j}{\xi}\right]\to\psi_b^i\Big(-\frac{2G^j}{\bm{G}^2}\Big)\,,
+\end{equation}
+where the first term in the bracket is suppressed by $\xi$. In the same way
+\begin{align}
+&R_1^{ij}\to-\psi_b^i\,\frac{2G^j}{\bm{G}^2}\,,\qquad R_2^{ij}\to-\psi_v^i\,\frac{2G^j}{\bm{G}^2}\,,\qquad
+R_3^{ij}\to\psi_b^i\,\frac{2g^j}{\bm{g}^2}\,,\qquad R_4^{ij}\to\psi_v^i\,\frac{2g^j}{\bm{g}^2}\,,
+\nonumber\\
+&X_C^i\to\psi_b^i\,\frac{4\,\bm{\lambda}\cdot\bm{\lambda}'}{\bm{\lambda}^2\bm{\lambda}'^2}\,,\qquad
+X_A^i\to\psi_v^i\,\frac{4\,\bm{\lambda}\cdot\bm{\lambda}'}{\bm{\lambda}^2\bm{\lambda}'^2}\,,\qquad
+X_{B1},\,X_{B2}\to0\,.
+\label{eq:softfixed}
+\end{align}
+
+\subsection{The soft region and the double logarithm}
+The vertex \eqref{eq:f} contains $\ln^2\alpha$. We show that it cancels. Let $M^2=\frac{\xi\bm{k}^2}{z(1-z)}$ and $M_P^2=\frac{\xi\bm{P}^2}{z(1-z)}$, and let $\bm\lambda^2$, $\bm\lambda'^2$ be of order $\xi$. The energy of the gluon is then comparable with that of the quark--photon state,
+\begin{align}
+D_1&\to-\frac{\bm\lambda^2}\xi\,,&D_3&\to-\frac{\bm{k}^2}{zy}-\frac{\bm\lambda^2}{\xi}=-\frac{\bm\lambda^2+M^2}{\xi}\,,
+\nonumber\\
+D_g&\to-\frac{\bm\lambda'^2}{\xi}\,,&D_w&\to\frac{\bm{P}^2}{zy}-\frac{\bm\lambda'^2}{\xi}=-\frac{\bm\lambda'^2-M_P^2}{\xi}\,,
+\end{align}
+and $e^ja^j\to4\bm\lambda\cdot\bm\lambda'/\xi^2$, apart from the square roots of the fractions which cancel with the factors $1/k^+$. The instantaneous terms are smaller by $\sqrt\xi$. The photon vertices become those of the LO amplitude,
+$\mathcal{V}^i\to-\frac{\bm{k}^2}{zy}\psi_b^i$ before the collision and $\frac{\bm{P}^2}{zy}\psi_v^i$ after it. Then
+\begin{align}
+X_C^i&\to\psi_b^i\,\frac{e\cdot a}{D_3D_g}=\psi_b^i\,\frac{4\bm\lambda\cdot\bm\lambda'}{(\bm\lambda^2+M^2)\bm\lambda'^2}\,,
+&X_{B2}^i&\to-\frac{\bm{k}^2}{zy}\psi_b^i\,\frac{e\cdot a}{D_1D_3D_g}=\psi_b^i\,\frac{4\bm\lambda\cdot\bm\lambda'\,M^2}{\bm\lambda^2(\bm\lambda^2+M^2)\bm\lambda'^2}\,,
+\nonumber\\
+X_A^i&\to\psi_v^i\,\frac{e\cdot a}{D_1D_w}=\psi_v^i\,\frac{4\bm\lambda\cdot\bm\lambda'}{\bm\lambda^2(\bm\lambda'^2-M_P^2)}\,,
+&X_{B1}^i&\to\frac{\bm{P}^2}{zy}\psi_v^i\,\frac{e\cdot a}{D_1D_wD_g}=-\psi_v^i\,\frac{4\bm\lambda\cdot\bm\lambda'\,M_P^2}{\bm\lambda^2(\bm\lambda'^2-M_P^2)\bm\lambda'^2}\,.
+\end{align}
+The sums are independent of $M^2$ and $M_P^2$:
+\begin{align}
+X_C^i+X_{B2}^i&\to\psi_b^i\,\frac{4\bm{\lambda}\cdot\bm{\lambda}'}{\bm{\lambda}'^2}\left[\frac{1}{\bm{\lambda}^2+M^2}+\frac{M^2}{\bm{\lambda}^2(\bm{\lambda}^2+M^2)}\right]
+=\psi_b^i\,\frac{4\bm{\lambda}\cdot\bm{\lambda}'}{\bm{\lambda}^2\bm{\lambda}'^2}\,,
+\nonumber\\
+X_A^i+X_{B1}^i&\to\psi_v^i\,\frac{4\bm{\lambda}\cdot\bm{\lambda}'}{\bm{\lambda}^2}\left[\frac{1}{\bm{\lambda}'^2-M_P^2}-\frac{M_P^2}{\bm{\lambda}'^2(\bm{\lambda}'^2-M_P^2)}\right]
+=\psi_v^i\,\frac{4\bm{\lambda}\cdot\bm{\lambda}'}{\bm{\lambda}^2\bm{\lambda}'^2}\,.
+\label{eq:uniform}
+\end{align}
+For the loops which do not cross the shock wave we differentiate eq.~\eqref{eq:f} with respect to $\ln\frac1\alpha$. With $\partial c/\partial\ln\frac1\alpha=2$ and $\partial\ln^2\alpha/\partial\ln\frac1\alpha=2\ln\frac1\alpha$,
+\begin{equation}
+\frac{\partial f_\lambda(\bm{k}^2)}{\partial\ln(1/\alpha)}=2\left[\frac1\epsilon-\ln\frac{\bm{k}^2}{z(1-z)\mu^2}+\ln\frac1\alpha\right]=2\left[\frac1\epsilon-\ln\frac{M^2}{\mu^2}\right]_{\xi=\alpha}\,.
+\end{equation}
+The subtraction term of $X_C$ in eq.~\eqref{eq:Vxs} is, in the units $\frac{\alpha_sC_F}{2\pi}\psi_b$,
+\begin{equation}
+-\frac{1}{2\pi}\int{\rm d}^2\bm{\lambda}\,\frac{4}{\bm{\lambda}^2+M^2}=-2\left[\frac1\epsilon-\ln\frac{M^2}{\mu^2}\right]\,,
+\label{eq:coinc}
+\end{equation}
+The two cancel. For $\psi_v$ one replaces $M^2$ by $-M_P^2-i0$. In $R_1$ the two orderings give $\frac{1}{\bm{G}^2+M^2}\big[\frac{M^2}{\bm{G}^2}+1\big]=\frac{1}{\bm{G}^2}$, and in $R_4$ $\frac{1}{\bm{g}^2+M_P^2}\big[1+\frac{M_P^2}{\bm{g}^2}\big]=\frac1{\bm{g}^2}$. In $R_2$ and $R_3$ the photon and the gluon are on
+different sides of the shock wave, and for $\xi\to0$ the denominators of one do not depend on the other. We conclude that the integral over the transverse momentum of the gluon has a finite limit for $\xi\to0$, and that the integral over $\xi$ gives a single logarithm.
+
+\subsection{Coordinate space and evolution equation}
+The Fourier transform of the emission amplitude is
+\begin{equation}
+\int\frac{{\rm d}^2\bm{g}}{2\pi}\,e^{i\bm{g}\cdot\bm{r}}\,\frac{g^j}{\bm{g}^2}=\frac{i\,r^j}{\bm{r}^2}\,.
+\end{equation}
+Consider the term of the LO cross-section with the dipole $S(\bm{b},\bar{\bm{b}})$, where each of $\bm{b}$ and $\bar{\bm{b}}$ is the position of the final quark or of the parent quark. Let $\bm{x}_g$ be the position of the gluon, the same in the amplitude and in its conjugate, because the gluon is not
+measured, and $\bm{A}=\frac{\bm{b}-\bm{x}_g}{(\bm{b}-\bm{x}_g)^2}$, $\bar{\bm{A}}=\frac{\bar{\bm{b}}-\bm{x}_g}{(\bar{\bm{b}}-\bm{x}_g)^2}$. From eq.~\eqref{eq:gluonfactor} and the factors $2\cdot2$ in eq.~\eqref{eq:softfixed} the weight is $\frac{\alpha_s}{\pi^2}\frac{{\rm d}\xi}{\xi}{\rm d}^2\bm{x}_g$.
+
+\noindent\emph{Real terms.} The colour factors of eq.~\eqref{eq:colours} at $\bar{\bm{x}}_g=\bm{x}_g$, and the signs of eq.~\eqref{eq:softfixed}:
+\begin{align}
+\text{before, before:}\quad&+\bm{A}\cdot\bar{\bm{A}}\;C_F\,S(\bm{b},\bar{\bm{b}})\,,\qquad\text{after, after:}\quad+\bm{A}\cdot\bar{\bm{A}}\;C_F\,S(\bm{b},\bar{\bm{b}})\,,
+\nonumber\\
+\text{before, after (twice):}\quad&-2\,\bm{A}\cdot\bar{\bm{A}}\left[\frac{N_c}2S(\bm{b},\bm{x}_g)S(\bm{x}_g,\bar{\bm{b}})-\frac{1}{2N_c}S(\bm{b},\bar{\bm{b}})\right]\,.
+\end{align}
+Since $2C_F+\frac1{N_c}=N_c$, the sum is $-N_c\bm{A}\cdot\bar{\bm{A}}\,[S(\bm{b},\bm{x}_g)S(\bm{x}_g,\bar{\bm{b}})-S(\bm{b},\bar{\bm{b}})]$.
+
+\noindent\emph{Virtual terms.} The crossing graphs give $+\bm{A}^2$ times the same square bracket, and the external legs $-C_F\bm{A}^2S(\bm{b},\bar{\bm{b}})$, which is the coordinate form of eq.~\eqref{eq:leg} for the two legs of the quark which goes through the shock wave. The sum is
+\begin{equation}
+\bm{A}^2\left[\frac{N_c}{2}S(\bm{b},\bm{x}_g)S(\bm{x}_g,\bar{\bm{b}})-\Big(\frac1{2N_c}+C_F\Big)S(\bm{b},\bar{\bm{b}})\right]=\frac{N_c}{2}\bm{A}^2\big[S(\bm{b},\bm{x}_g)S(\bm{x}_g,\bar{\bm{b}})-S(\bm{b},\bar{\bm{b}})\big]\,,
+\end{equation}
+and the conjugate graphs give the same with $\bar{\bm{A}}^2$.
+
+\noindent\emph{Sum.} With $\bm{A}^2+\bar{\bm{A}}^2-2\bm{A}\cdot\bar{\bm{A}}=(\bm{A}-\bar{\bm{A}})^2=\frac{(\bm{b}-\bar{\bm{b}})^2}{(\bm{b}-\bm{x}_g)^2(\bar{\bm{b}}-\bm{x}_g)^2}$ we obtain
+\begin{align}
+{\rm d}\sigma_{\rm NLO}&\ni\ln\frac{\xi_f}{\alpha}\;{\rm d}\sigma_{\rm LO}\Big|_{S\to\partial_YS}\,,
+\nonumber\\
+\partial_YS(\bm{b},\bar{\bm{b}})&=\frac{\alpha_sN_c}{2\pi^2}\int{\rm d}^2\bm{x}_g\frac{(\bm{b}-\bar{\bm{b}})^2}{(\bm{b}-\bm{x}_g)^2(\bar{\bm{b}}-\bm{x}_g)^2}
+\big[S(\bm{b},\bm{x}_g)S(\bm{x}_g,\bar{\bm{b}})-S(\bm{b},\bar{\bm{b}})\big]\,.
+\label{eq:BK}
+\end{align}
+The ultraviolet divergences at $\bm{x}_g\to\bm{b}$ and $\bm{x}_g\to\bar{\bm{b}}$ cancel between the two terms in the square bracket, and the integral converges at large $\bm{x}_g$, where the kernel decreases as $1/\bm{x}_g^4$.
+
+\section{Collinear divergences}
+\label{sec:coll}
+\subsection{Gluon collinear to the incoming quark}
+For $\bm{G}\to\bm{0}$ in $R_1$ and $R_2$ the terms with $-\xi/\bm{G}^2$ dominate. By eq.~\eqref{eq:Vrel}
+\begin{equation}
+\mathcal{V}^j_h(w,-\bm{G};1,\bm{0};\xi,\bm{G})=\frac{1}{\xi\sqrt w}\big[(2-\xi)G^j-ih\xi\varepsilon^{jm}G^m\big]\,,
+\end{equation}
+whose square summed over $j$ is $\frac{2\bm{G}^2}{\xi^2w}[1+(1-\xi)^2]$. The other factors are, with
+$z'=z/w$, $1-z'=\eta/w$,
+\begin{equation}
+-\frac{\mathcal{V}^i_h(\eta,-\bm{k};w,\bm{0};z,\bm{k})}{\bm{k}^2/z+\bm{k}^2/\eta}=-w\,\frac{z'(1-z')}{\bm{k}^2}\,\mathcal{V}^i_h(1-z',-\bm{k};1,\bm{0};z',\bm{k})=w\,\psi_b^i(z')\,,
+\end{equation}
+because $\mathcal{V}$ does not change if all the fractions are multiplied by the same number, and $\frac{\bm{k}^2}{z}+\frac{\bm{k}^2}\eta=\frac{\bm{k}^2}{w\,z'(1-z')}$. In the same way $R_2$ gives $w\,\psi_v^i(z')$. Hence
+\begin{equation}
+\sum_j\big|R_1^{ij}+R_2^{ij}\big|^2\to\frac{2w\,[1+(1-\xi)^2]}{\bm{G}^2}\,\big|\psi_b^i(z')+\psi_v^i(z')\big|^2\,.
+\end{equation}
+Inserting this in eq.~\eqref{eq:realint} and using $\frac{1}{z\eta}=\frac{1}{w^2z'(1-z')}$,
+\begin{equation}
+\frac{{\rm d}\sigma_R}{{\rm d}z\,{\rm d}\xi\,{\rm d}^2\bm{k}\,{\rm d}^2\bm{q}}\to\frac{1}{1-\xi}\;\frac{\alpha_sC_F}{2\pi^2}\,\frac{1+(1-\xi)^2}{\xi}\int\frac{{\rm d}^2\bm{G}}{\bm{G}^2}\;\widehat\sigma_{\rm LO}(z',\bm{k},\bm{q})\,.
+\label{eq:Icoll}
+\end{equation}
+The factor $1/(1-\xi)$ is the Jacobian ${\rm d}z'/{\rm d}z$.
+
+\subsection{Gluon collinear to the final quark}
+In $R_3+R_4$ the denominator of the last splitting is
+\begin{equation}
+\frac{\bm{g}^2}\xi+\frac{\bm{q}^2}{\eta}-\frac{\bm{K}^2}{y}=\frac{\bm\kappa^2}{yX(1-X)}\,,\qquad\bm{K}=\bm{g}+\bm{q}\,,\quad X=\frac\xi y\,,\quad\bm\kappa=\bm{g}-X\bm{K}\,.
+\end{equation}
+The splitting $q(y)\to q(\eta)\,g(\xi)$ gives the vertex $\mathcal{V}^j_h\equiv\mathcal{V}^j_h(\eta,\bm{q};y,\bm{K};\xi,\bm{g})$, the inverse of this denominator and the factor $1/y$ of the internal quark. The remaining factors are the LO
+amplitudes for a final quark with the momentum $\bm{K}$, since for example $-\frac{z}{\bm{k}^2}\mathcal{V}^i=\frac{1}{y}\psi_b^i$ in $R_3$. Thus
+\begin{align}
+R_3^{ij}+R_4^{ij}&\to\frac{\mathcal{V}^j_h}{y}\,\frac{yX(1-X)}{\bm\kappa^2}\,\big[\psi_b^i(\bm{K})+\psi_v^i(\bm{K})\big]\,,
+\nonumber\\
+\sum_{ij}|R_3+R_4|^2&\to\frac{2(1-X)[1+(1-X)^2]}{\bm\kappa^2}\,|\psi_b+\psi_v|^2\,,
+\end{align}
+where we used eq.~\eqref{eq:V2} with $p_1=y$, $p_2=y(1-X)$. With $\frac{1}{\eta}=\frac{1}{y(1-X)}$, $\frac{{\rm d}\xi}{\xi}=\frac{{\rm d}X}{X}$ and ${\rm d}^2\bm{g}\,{\rm d}^2\bm{q}={\rm d}^2\bm{K}\,{\rm d}^2\bm\kappa$,
+\begin{equation}
+{\rm d}\sigma_R\to\widehat\sigma_{\rm LO}(z,\bm{k},\bm{K})\,{\rm d}z\,{\rm d}^2\bm{k}\,{\rm d}^2\bm{K}\;\frac{\alpha_sC_F}{2\pi^2}\,\frac{1+(1-X)^2}{X}\,{\rm d}X\,\frac{{\rm d}^2\bm\kappa}{\bm\kappa^2}\,.
+\label{eq:Fcoll}
+\end{equation}
+
+\subsection{Dimensional regularisation and the finite terms}
+In $d=2-2\epsilon$ dimensions the infrared region of the collinear integral is
+\begin{equation}
+\mu^{2\epsilon}\int\frac{{\rm d}^{2-2\epsilon}\bm\kappa}{\pi\bm\kappa^2}\,\Theta(\mu^2-\bm\kappa^2)=-\frac1\epsilon
+\end{equation}
+in the $\overline{\rm MS}$ scheme, and the splitting functions, summed over the $d$ polarisations of the gluon or averaged over them for an incoming gluon, are
+\begin{align}
+P_{qq}(x,\epsilon)&=C_F\left[\frac{1+x^2}{1-x}-\epsilon(1-x)\right]\,,\qquad
+P_{gq}(x,\epsilon)=C_F\left[\frac{1+(1-x)^2}{x}-\epsilon x\right]\,,
+\nonumber\\
+P_{qg}(x,\epsilon)&=\frac12\left[1-\frac{2x(1-x)}{1-\epsilon}\right]=\frac12\big[x^2+(1-x)^2\big]-\epsilon\,x(1-x)+\mathcal{O}(\epsilon^2)\,.
+\label{eq:Peps}
+\end{align}
+The term of order $\epsilon$ in $P_{qq}$ comes from eq.~\eqref{eq:V2}, where the sum over the polarisations of $\sigma^j\,\bm\sigma\cdot\bm\kappa$ gives $d$ instead of 2. The product of $-\frac1\epsilon$ with the terms of order $\epsilon$ leaves the finite contributions
+\begin{equation}
+\frac{\alpha_s}{2\pi}\,C_F(1-x)\quad(qq)\,,\qquad\frac{\alpha_s}{2\pi}\,C_F\,x\quad(gq)\,,\qquad\frac{\alpha_s}{2\pi}\,x(1-x)\quad(qg)\,.
+\end{equation}
+The real cross-section minus the collinear limits, restricted to $\bm\kappa^2<\mu^2$, is finite in two dimensions. What has been subtracted is added back as $-\frac1\epsilon P$ plus these constants. The poles multiply $\widehat\sigma_{\rm LO}$ at $\bm\kappa=\bm{0}$. For an observed final quark $\bm{q}=(1-X)\bm{K}-\bm\kappa$,
+so that in the subtraction term $\bm{K}=\bm{q}/(1-X)$, and ${\rm d}^2\bm{g}={\rm d}^2\bm\kappa/(1-X)^2$ at fixed $\bm{q}$.
+
+\subsection{Cancellation of the dependence on $\alpha$ in the poles}
+For the initial state $x=1-\xi$ and $1-x>\alpha$; for the final state $x=1-X$ and $1-x>\alpha/y$. The virtual pole \eqref{eq:cint} appears twice in the cross-section:
+\begin{equation}
+\frac{2c(z)}{\epsilon}=\frac1\epsilon\left[2\ln\frac1\alpha-\frac32\right]+\frac1\epsilon\left[2\ln\frac{y}\alpha-\frac32\right]=\sum_{\rm legs}\frac1\epsilon\int_0^{1-\alpha_i}{\rm d}x\,\frac{1+x^2}{1-x}\,.
+\end{equation}
+Together with the real poles, for a test function $\phi(x)$ which stands for the LO cross-section and the parton distribution,
+\begin{equation}
+-\frac1\epsilon\int_0^{1-\alpha_i}{\rm d}x\,\frac{1+x^2}{1-x}\,\big[\phi(x)-\phi(1)\big]=-\frac1\epsilon\int_0^1{\rm d}x\,\phi(x)\left[\frac{1+x^2}{(1-x)_+}+\frac32\delta(1-x)\right]\,.
+\end{equation}
+These poles are absorbed in
+\begin{align}
+q_f(x_0,\mu^2)&=q_f^{(0)}(x_0)-\frac1\epsilon\,\frac{\alpha_s}{2\pi}\int_{x_0}^1\frac{{\rm d}x}{x}\,P_{qq}(x)\,q_f^{(0)}\Big(\frac{x_0}{x}\Big)\,,
+\nonumber\\
+D_{h/q}(z_h,\mu^2)&=D^{(0)}_{h/q}(z_h)-\frac1\epsilon\,\frac{\alpha_s}{2\pi}\int_{z_h}^1\frac{{\rm d}x}{x}\,P_{qq}(x)\,D^{(0)}_{h/q}\Big(\frac{z_h}{x}\Big)\,,
+\end{align}
+together with the mixing terms with $P_{qg}$ (section~\ref{sec:gluon}) and $P_{gq}$ (observed gluon). For the parton distribution this follows from eqs.~\eqref{eq:Icoll} and \eqref{eq:SigmaRcalc}: the measure $\frac{{\rm d}\xi}{1-\xi}\,x\,q_f(x)\,z\eta\,\frac1{1-\xi}$ is equal to
+${\rm d}\xi\,x\,q_f(x)\,z'(1-z')$, with $x\,q_f(x)=\frac{x_0}{1-\xi}q_f\big(\frac{x_0}{1-\xi}\big)$, which is the DGLAP convolution.
+
+\subsection{Observed gluon and double parton scattering}
+If the gluon is observed and the quark is not, the integration over $\bm{q}$ sets $\bar{\bm{x}}_q=\bm{x}_q$ in $R_1R_1^*$. The quadrupole ${\rm tr}[V(\bar{\bm{x}}_g)V^\dagger(\bm{x}_q)V(\bm{x}_q)V^\dagger(\bm{x}_g)]$ becomes a dipole which does not depend on $\bm{x}_q$, and the integral over $\bm{x}_q$ sets
+$\bm{G}=\bar{\bm{G}}$. The integral $\int{\rm d}^2\bm{G}/\bm{G}^2$ then diverges logarithmically for $\bm{G}\to\bm{0}$. Physically the gluon is emitted at a large distance from the quark, and the two partons scatter independently. The gluon gets its momentum $\bm{g}$ from the target with the probability
+$F_A(\bm{g})$, and the quark radiates the photon as at LO. The limit follows from eq.~\eqref{eq:Icoll}:
+\begin{align}
+\mathcal{C}_g^{\rm DPS}&=\frac{1}{1-\xi}\,\frac{\alpha_sC_F}{2\pi^2}\,\frac{1+(1-\xi)^2}{\xi}\int\!{\rm d}^2\bm{G}\,\frac{\Theta(\mu^2-\bm{G}^2)}{\bm{G}^2}\;F_A(\bm{g})\int\!{\rm d}^2\bm{q}'\,\widehat\sigma_{\rm LO}\Big(\frac{z}{1-\xi},\bm{k},\bm{q}'\Big)\,,
+\nonumber\\
+\mathcal{C}_q^{\rm DPS}&=\frac{1}{1-\zeta}\,\frac{\alpha_s}{2\pi^2}\,P_{qg}(\zeta)\int\!{\rm d}^2\bm{\kappa}\,\frac{\Theta(\mu^2-\bm{\kappa}^2)}{\bm{\kappa}^2}\;F(\bm{q})\int\!{\rm d}^2\bm{q}'\,\widehat\sigma_{\rm LO}\Big(\frac{\xi}{1-\zeta},\bm{k},\bm{q}'\Big)\,,
+\label{eq:dps}
+\end{align}
+For the same reason it appears in the gluon channel if the observed quark does not radiate the photon. The divergence is related to the splitting contribution to the double parton distributions.
+
+\section{The gluon channel}
+\label{sec:gluon}
+\subsection{Amplitude}
+In $g(1,\bm{0})\to q(\zeta,\bm{k}_1)\,\bar q(\eta,\bm{k}_2)\,\gamma(\xi,\bm{k}_3)$ the incoming gluon plays the role of the virtual photon in $\gamma^*\to q\bar q\gamma$ with $Q^2=0$. If the antiquark radiates, before the collision the quark has $\bm\kappa=\bm{k}_1-\bm{l}_1$, and the denominators are
+\begin{align}
+E_{q\bar q}&=\frac{\bm\kappa^2}{\zeta(1-\zeta)}\,,\qquad
+E_{q\bar q\gamma}=\frac{\zeta(1-\zeta)^2\bm\rho^2+\xi\eta\bm\kappa^2}{\zeta(1-\zeta)\xi\eta}\,,\qquad\bm\rho=\bm{k}_3+\frac{\xi}{1-\zeta}\bm\kappa\,,
+\end{align}
+and after the collision the denominator is $\frac{(1-\zeta)\widetilde{\bm{p}}^{\,2}}{\xi\eta}$ with $\widetilde{\bm{p}}=\frac{\eta\bm{k}_3-\xi\bm{k}_2}{1-\zeta}$. The product of the two vertices is $\kappa^j\rho^n$ or $\kappa^j\widetilde p^{\,n}$ times the tensors
+\begin{equation}
+\varphi^{ij}_h(\zeta)=(2\zeta-1)\delta^{ij}+ih\,\varepsilon^{ij}\,,\qquad\tau^{mn}_h(\xi,\eta)=\big(2(1-\zeta)-\xi\big)\delta^{mn}+ih\,\xi\,\varepsilon^{mn}\,,
+\end{equation}
+which follow from eqs.~\eqref{eq:Vrel} and \eqref{eq:V}. The combinations of the denominators before and after the collision are the functions $\bm{T}$ and $T_I$ (instantaneous quark) of the paper. The sums over the helicities use
+\begin{align}
+\sum_i\varphi^{ij}_h\varphi^{im*}_h&=2\big[\zeta^2+(1-\zeta)^2\big]\delta^{jm}+2ih(2\zeta-1)\varepsilon^{jm}\,,
+\nonumber\\
+\sum_m\tau_h^{mn}\tau_h^{ml*}&=2\big[\eta^2+(1-\zeta)^2\big]\delta^{nl}+2ih\,\xi\,\big(2(1-\zeta)-\xi\big)\varepsilon^{nl}\,,
+\end{align}
+up to the common sign of the antisymmetric terms, and $\sum_h$ removes the terms linear in $h$. This gives
+\begin{align}
+H[\bm{l}_1;\bar{\bm{l}}_1]={}&\zeta^2\Big\{8\big[\zeta^2+(1-\zeta)^2\big]\big[\eta^2+(1-\zeta)^2\big](\bm{\kappa}\cdot\bar{\bm{\kappa}})(\bm{T}\cdot\bar{\bm{T}})
+\nonumber\\
+&\qquad-8\xi(2\zeta-1)\big(2(1-\zeta)-\xi\big)(\bm{\kappa}\times\bar{\bm{\kappa}})(\bm{T}\times\bar{\bm{T}})
+\nonumber\\
+&\qquad-8\zeta\xi\eta^2\big[(\bm{\kappa}\cdot\bm{T})\bar T_I+(\bar{\bm{\kappa}}\cdot\bar{\bm{T}})T_I\big]+8\xi^2\eta^2T_I\bar T_I\Big\}+\big(\text{quark}\leftrightarrow\text{antiquark}\big)
+\nonumber\\
+&-\zeta\eta\Big\{8\big[1-\xi-2\zeta\eta\big]\big[\xi(1-\xi)+2\zeta\eta\big](\bm{\kappa}_q\cdot\bar{\bm{\kappa}})(\widetilde{\bm{T}}\cdot\bar{\bm{T}})
+\nonumber\\
+&\qquad-8\xi\big[1-2\zeta-\xi\big]^2(\bm{\kappa}_q\times\bar{\bm{\kappa}})(\widetilde{\bm{T}}\times\bar{\bm{T}})-8\xi\eta(\zeta+\xi)^2(\bm{\kappa}_q\cdot\widetilde{\bm{T}})\bar T_I
+\nonumber\\
+&\qquad+8\xi\zeta(1-\zeta)^2(\bar{\bm{\kappa}}\cdot\bar{\bm{T}})\widetilde T_I+(\bm{l}_1\leftrightarrow\bar{\bm{l}}_1)\Big\}\,,
+\label{eq:Hg}
+\end{align}
+
+\subsection{The gluon scatters first}
+Let $\mathcal{B}(\bm{k}_i;\bm{l}_1,\bm{l}_2)$ be the sum of the graphs in which the pair scatters. The graphs in which the gluon scatters and then splits cannot be neglected. They are related to $\mathcal{B}$ by two properties.\\
+(i) Without scattering the sum over all the positions of the shock wave is zero. Thus for $\bm{k}_1+\bm{k}_2+\bm{k}_3=\bm{0}$ the graphs in which the gluon scatters first give $-\mathcal{B}(\bm{k}_i;\bm{0},\bm{0})$.\\
+(ii) After the collision the gluon has the momentum $\bm{l}$, and the subsequent splitting depends only on the relative momenta $\bm{k}_i-x_i\bm{l}$, with $x_i=(\zeta,\eta,\xi)$.\\
+The amplitude is therefore
+\begin{equation}
+-\,\mathcal{B}\big(\bm{k}_1-\zeta\bm{l},\,\bm{k}_2-\eta\bm{l},\,\bm{k}_3-\xi\bm{l};\,\bm{0},\bm{0}\big)\,,
+\label{eq:first}
+\end{equation}
+
+\subsection{Colour}
+The operators are $V(\bm{a})t^cV^\dagger(\bm{b})$ and $U^{dc}(\bm{w})t^d=V(\bm{w})t^cV^\dagger(\bm{w})$, which is the first operator at $\bm{a}=\bm{b}=\bm{w}$. All the products follow from
+\begin{align}
+&\sum_c{\rm tr}\big[V(\bm{a})t^cV^\dagger(\bm{b})\,V(\bar{\bm{b}})t^cV^\dagger(\bar{\bm{a}})\big]
+\nonumber\\
+&\qquad=\frac12{\rm tr}\big[V(\bm{a})V^\dagger(\bar{\bm{a}})\big]{\rm tr}\big[V(\bar{\bm{b}})V^\dagger(\bm{b})\big]-\frac{1}{2N_c}{\rm tr}\big[V(\bm{a})V^\dagger(\bm{b})V(\bar{\bm{b}})V^\dagger(\bar{\bm{a}})\big]\,,
+\end{align}
+whose average is $K(\bm{a},\bm{b};\bar{\bm{a}},\bar{\bm{b}})$. The average over the colour of the gluon gives $1/(N_c^2-1)$. This leads to
+\begin{align}
+&\alpha_{\rm em}^2N_ce_f^4\big[\mathcal{Q}(\bm{a},\bm{b},\bar{\bm{b}},\bar{\bm{a}})-S(\bm{a},\bm{b})-S(\bar{\bm{b}},\bar{\bm{a}})+1\big]
+\nonumber\\
+&\quad\longrightarrow\;\frac{\alpha_{\rm em}\alpha_se_f^2}{N_c^2-1}\big[K(\bm{a},\bm{b};\bar{\bm{a}},\bar{\bm{b}})-K(\bm{a},\bm{b};\bar{\bm{w}},\bar{\bm{w}})-K(\bm{w},\bm{w};\bar{\bm{a}},\bar{\bm{b}})+K(\bm{w},\bm{w};\bar{\bm{w}},\bar{\bm{w}})\big]\,,
+\nonumber\\
+&K(\bm{a},\bm{b};\bar{\bm{a}},\bar{\bm{b}})=\Big\langle\frac12{\rm tr}\big[V(\bm{a})V^\dagger(\bar{\bm{a}})\big]{\rm tr}\big[V(\bar{\bm{b}})V^\dagger(\bm{b})\big]
+-\frac{1}{2N_c}{\rm tr}\big[V(\bm{a})V^\dagger(\bm{b})V(\bar{\bm{b}})V^\dagger(\bar{\bm{a}})\big]\Big\rangle\,.
+\label{eq:gchannel}
+\end{align}
+\begin{align}
+\frac{{\rm d}\sigma_g}{{\rm d}\zeta\,{\rm d}\xi\,{\rm d}^2\bm{k}_1{\rm d}^2\bm{k}_2{\rm d}^2\bm{k}_3}={}&\frac{\alpha_{\rm em}\alpha_se_f^2}{2(2\pi)^{10}\,\xi}\bigg\{
+\int{\rm d}^2\bm{l}_1{\rm d}^2\bar{\bm{l}}_1\,\widetilde K(\bm{l}_1;\bar{\bm{l}}_1)\,H[\bm{l}_1;\bar{\bm{l}}_1]
+\nonumber\\
+&-2(2\pi)^2\,{\rm Re}\int{\rm d}^2\bm{l}_1\,\widetilde K_w(\bm{l}_1)\,H[\bm{l}_1;w]+(2\pi)^4\,\widetilde K_{ww}\,H[w;w]\bigg\}\,,
+\label{eq:gmom}
+\end{align}
+
+\subsection{Collinear limits}
+\paragraph{Unobserved antiquark collinear to the gluon.} For $\bm{p}_2\to\bm{0}$ the splitting $g\to q\bar q$ takes place first and the quark, with the fraction $x=1-\eta$, radiates the photon. From eq.~\eqref{eq:CA2} below and the calculation which led to eq.~\eqref{eq:Icoll},
+\begin{equation}
+{\rm d}\sigma_g\to{\rm d}\sigma_{\rm LO}\Big(\frac{\xi}{x},\bm{k}_3,\bm{k}_1\Big)\;\frac{\alpha_s}{2\pi^2}\,P_{qg}(x)\,{\rm d}x\,\frac{{\rm d}^2\bm{p}_2}{\bm{p}_2^2}\,,
+\qquad P_{qg}(x)=\frac12\big[x^2+(1-x)^2\big]\,,
+\label{eq:gcoll}
+\end{equation}
+The splitting function follows from the pair-creation vertex: for $g\to q(x,\bm\kappa)\,\bar q(1-x,-\bm\kappa)$
+\begin{equation}
+\mathcal{C}^i_h=\frac{1}{\sqrt{x(1-x)}}\Big[(2x-1)\kappa^i+ih\,\varepsilon^{ij}\kappa^j\Big]\,,\qquad\frac12\sum_{h,i}|\mathcal{C}_h^i|^2=\frac{2\bm\kappa^2\,[x^2+(1-x)^2]}{x(1-x)}\,,
+\label{eq:CA2}
+\end{equation}
+up to an overall sign. When the antiquark is integrated over, its Wilson lines cancel, and $\frac{1}{N_c^2-1}K\to\frac{1}{N_c^2-1}\big[\frac{N_c}{2}N_cS-\frac12S\big]=\frac12S$.
+\paragraph{Observed quark collinear to the gluon.} For $\bm\kappa\to\bm{0}$ the antiquark radiates the photon, and the limit is given by the second line of eq.~\eqref{eq:dps}.
+
+\paragraph{Soft fermions.} For $\eta\to0$ or $\zeta\to0$ the squared amplitude tends to a constant. The measure is ${\rm d}\eta$, and there is no rapidity divergence.
+
+\section{The hadronic cross-section}
+\label{sec:final}
+\subsection{Variables}
+The photon and the fragmenting parton carry the fractions $x_\gamma$ and $x_q$ of the momentum of the proton. For the real process the incoming parton has the fraction $x$, and $x_\gamma=zx$, $x_q=\eta x$. At fixed $x$, ${\rm d}z\,{\rm d}\eta={\rm d}x_\gamma{\rm d}x_q/x^2=z\eta\,{\rm d}y_\gamma{\rm d}y_h$. Since
+$z+\eta=1-\xi$, $x=\frac{x_\gamma+x_q}{1-\xi}=\frac{x_0}{1-\xi}$ and ${\rm d}x=\frac{x\,{\rm d}\xi}{1-\xi}$. Hence
+\begin{equation}
+\int{\rm d}x\,q_f(x)\,{\rm d}z\,{\rm d}\eta=\,{\rm d}y_\gamma{\rm d}y_h\int_0^{1-x_0}\frac{{\rm d}\xi}{1-\xi}\,x\,q_f(x)\,z\,\eta\,.
+\label{eq:SigmaRcalc}
+\end{equation}
+For $\xi\to0$ this is the factor $x_0q_f(x_0)z(1-z)$ of the LO cross-section. The fragmentation gives $\int\frac{{\rm d}z_h}{z_h^2}D(z_h)$, with $\bm{q}=\bm{p}_h/z_h$ and the same rapidity.
+
+\subsection{Subtractions}
+\paragraph{Rapidity.} The dependence of $f_\lambda$ on $\alpha$ can be written as an integral over $\xi$. From eq.~\eqref{eq:f}
+\begin{equation}
+f_\lambda\big|_\alpha-f_\lambda\big|_{\xi_f}=-2\ln\frac{\xi_f}\alpha\,\ln\frac{\bm{P}^2}{z(1-z)\mu^2}+\ln^2\alpha-\ln^2\xi_f=-2\int_\alpha^{\xi_f}\frac{{\rm d}\xi}{\xi}\ln\frac{\xi\bm{P}^2}{z(1-z)\mu^2}\,,
+\end{equation}
+where the pole has been removed. The integrand is combined with eq.~\eqref{eq:Vxs}. By section~\ref{sec:rap} the sum with the real terms has a finite limit for $\xi\to0$, the BK term. After the subtraction of this limit for $\xi<\xi_f$ the integral converges for $\alpha\to0$, and the
+subtracted term is absorbed in the dipoles at the scale $\xi_f$.
+
+\paragraph{Collinear terms.} The subtraction terms for the initial and the final state follow from eqs.~\eqref{eq:Icoll} and \eqref{eq:Fcoll}:
+\begin{align}
+\mathcal{C}_F&=\frac{1}{1-z}\int\frac{{\rm d}^2\bm{\kappa}}{(1-X)^2}\,\frac{\Theta(\mu^2-\bm{\kappa}^2)}{\bm{\kappa}^2}\;\frac{\alpha_sC_F}{2\pi^2}\,\frac{1+(1-X)^2}{X}\;\widehat\sigma_{\rm LO}\Big(z,\bm{k},\frac{\bm{q}}{1-X}\Big)\,,
+\nonumber\\
+\mathcal{C}_I&=\frac{1}{1-\xi}\int{\rm d}^2\bm{G}\,\frac{\Theta(\mu^2-\bm{G}^2)}{\bm{G}^2}\;\frac{\alpha_sC_F}{2\pi^2}\,\frac{1+(1-\xi)^2}{\xi}\;\widehat\sigma_{\rm LO}\Big(\frac{z}{1-\xi},\bm{k},\bm{q}\Big)\,,
+\label{eq:CT}
+\end{align}
+The quark channel with an observed quark is
+\begin{align}
+\frac{{\rm d}\sigma^{(q)}}{{\rm d}y_\gamma{\rm d}y_h{\rm d}^2\bm{k}\,{\rm d}^2\bm{p}_h}=\sum_f\int\frac{{\rm d}z_h}{z_h^2}\,D_{h/q}(z_h,\mu^2)\,&\Big\{x_0q_f(x_0,\mu^2)\,z_0(1-z_0)\Big[\widehat\sigma_{\rm LO}\big|_{S(\xi_f)}+\widehat\sigma_{V}\Big]
+\nonumber\\
+&\quad+\Sigma_R+\Sigma_C\Big\}\,.
+\label{eq:finalq}
+\end{align}
+\begin{align}
+\int_0^{1}\frac{{\rm d}\xi}{\xi}\bigg\{&\xi\,\frac{{\rm d}\widehat\sigma_{V2}}{{\rm d}\xi}
+-\Theta(\xi_f-\xi)\,\frac{\alpha_{\rm em}e_f^2}{2\pi^2}\,\frac{1+(1-z)^2}{z}\,\frac{2\alpha_sC_F}{\pi}\,\mathcal{F}(\bm{l})
+\nonumber\\
+&\times\left(\frac{\bm{k}}{\bm{k}^2}-\frac{\bm{P}}{\bm{P}^2}\right)\cdot\left[\frac{\bm{k}}{\bm{k}^2}\ln\frac{\xi\bm{k}^2}{z(1-z)\mu^2}-\frac{\bm{P}}{\bm{P}^2}\ln\frac{\xi\bm{P}^2}{z(1-z)\mu^2}\right]\bigg\}\,,
+\label{eq:Vfin}
+\end{align}
+\begin{align}
+\Sigma_R=\int_0^{1-x_0}\frac{{\rm d}\xi}{1-\xi}\,x\,q_f(x,\mu^2)\,z\,\eta\,\bigg\{\frac{{\rm d}\sigma_R}{{\rm d}z\,{\rm d}\xi\,{\rm d}^2\bm{k}\,{\rm d}^2\bm{q}}-\mathcal{C}_F-\mathcal{C}_I\bigg\}\,,
+\label{eq:SigmaR}
+\end{align}
+The other channels are obtained in the same way,
+\begin{align}
+\sum_f\int\frac{{\rm d}z_h}{z_h^2}&D_{h/g}(z_h,\mu^2)\int_0^{1-x_\gamma-x_g}\frac{{\rm d}\eta}{1-\eta}\,x\,q_f(x,\mu^2)\,z\,\xi
+\nonumber\\
+&\times\bigg\{\int{\rm d}^2\bm{q}\,\frac{{\rm d}\sigma_R}{{\rm d}z\,{\rm d}^2\bm{k}\,{\rm d}\xi\,{\rm d}^2\bm{g}\,{\rm d}^2\bm{q}}-\mathcal{C}_g-\mathcal{C}_g^{\rm DPS}
+\nonumber\\
+&\qquad+\frac{\alpha_sC_F}{2\pi}\,\frac{X}{(1-z)X^2}\,\widehat\sigma_{\rm LO}\Big(z,\bm{k},\frac{\bm{g}}{X}\Big)\bigg\}\,,
+\nonumber\\
+\mathcal{C}_g={}&\frac{1}{1-z}\int\frac{{\rm d}^2\bm{\kappa}}{X^2}\,\frac{\Theta(\mu^2-\bm{\kappa}^2)}{\bm{\kappa}^2}\,\frac{\alpha_sC_F}{2\pi^2}\,\frac{1+(1-X)^2}{X}\,\widehat\sigma_{\rm LO}\Big(z,\bm{k},\frac{\bm{g}}{X}\Big)\,,
+\label{eq:finalg}
+\end{align}
+\begin{align}
+\sum_f\int\frac{{\rm d}z_h}{z_h^2}D_{h/q}(z_h,\mu^2)&\int_0^{1-x_0}\frac{{\rm d}\eta}{1-\eta}\,x\,g(x,\mu^2)\,\xi\,\zeta\,\bigg\{-\mathcal{C}_q^{\rm DPS}+\int{\rm d}^2\bm{k}_2\,\frac{{\rm d}\sigma_g}{{\rm d}\zeta\,{\rm d}\xi\,{\rm d}^2\bm{k}_1{\rm d}^2\bm{k}_2{\rm d}^2\bm{k}_3}
+\nonumber\\
+&-\frac{1}{X_1}\left[\int{\rm d}^2\bm{p}_2\frac{\Theta(\mu^2-\bm{p}_2^2)}{\bm{p}_2^2}\,\frac{\alpha_s}{2\pi^2}P_{qg}(X_1)-\frac{\alpha_s}{2\pi}X_1(1-X_1)\right]
+\nonumber\\
+&\qquad\times\widehat\sigma_{\rm LO}\Big(\frac{\xi}{X_1},\bm{k},\bm{q}\Big)\bigg\}\,,
+\label{eq:finalgl}
+\end{align}
+
+\subsection{Correlators at large $N_c$}
+If the average of a product of traces factorises, and for a homogeneous target, the integrals over the coordinates in $\mathcal{G}$ can be done. With $\bm{l}_1\cdot\bm{x}_q+\bm{l}_2\cdot\bm{x}_g-(\bm{l}_1+\bm{l}_2)\cdot\bar{\bm{x}}=\bm{l}_1\cdot(\bm{x}_q-\bm{x}_g)+(\bm{l}_1+\bm{l}_2)\cdot(\bm{x}_g-\bar{\bm{x}})$,
+\begin{equation}
+\mathcal{G}=\frac{N_c}{2}\,S_\perp\int\frac{{\rm d}^2\bm{r}\,{\rm d}^2\bm{r}'}{(2\pi)^4}\,e^{-i\bm{l}_1\cdot\bm{r}-i(\bm{l}_1+\bm{l}_2)\cdot\bm{r}'}S(\bm{r})S(\bm{r}')=\frac{N_c}2\,S_\perp\,F(\bm{l}_1)F(\bm{l}_1+\bm{l}_2)\,.
+\end{equation}
+In $\mathcal{G}_4$ the dipoles $S(\bm{x}_f-\bar{\bm{x}})$ and $S(\bm{x}_q-\bm{x}_a)$ are independent of each other, and each integral over a centre of mass gives a $\delta$-function or $S_\perp$:
+\begin{align}
+\mathcal{G}(\bm{l}_1,\bm{l}_2)&=\frac{N_c}{2}\,S_\perp\,F(\bm{l}_1)\,F(\bm{l}_1+\bm{l}_2)\,,
+\nonumber\\
+\mathcal{G}_4(\bm{l}_f,\bm{l}_a)&=\frac{N_c}{2}\,S_\perp\,F(\bm{l}_f)\,F(\bm{l}_a)\,\delta^{(2)}(\bm{l}-\bm{l}_f)\,,
+\label{eq:largeN}
+\end{align}
+In D2 the original quark and the antiquark are then in a colour singlet and receive no net momentum from the target.
+
+\section{Numerical checks}
+\label{sec:checks}
+Table~\ref{tab:checks} lists the scripts in the directory \texttt{checks/}. The engine \texttt{lcpt.py} evaluates every time ordering with the four-component spinors \eqref{eq:spinor} and the propagators \eqref{eq:prop}, without using the formulas of this note.
+\begin{table}[t]
+\centering\small
+\begin{tabular}{p{4.8cm}p{9.4cm}}
+\toprule
+script & what is tested\\
+\midrule
+\texttt{check\_no\_scattering.py} & normalisation of eq.~\eqref{eq:LO}; the sum over the positions of the shock wave vanishes without scattering, for the real amplitude and for (A)--(D)\\
+\texttt{check\_formulas.py} & eqs.~\eqref{eq:LOamp}, \eqref{eq:R}, \eqref{eq:XA}, \eqref{eq:XBC}, \eqref{eq:XD} against the engine (relative accuracy $10^{-13}$); soft limit of $X_A$, $X_C$\\
+\texttt{check\_uv.py} & eq.~\eqref{eq:poles}, cancellation of the poles, cancellation of the self-energies against the coincident crossing graphs\\
+\texttt{check\_vertex\_analytic.py} & eqs.~\eqref{eq:NB}--\eqref{eq:Gopp} with computer algebra, before and after the collision; eq.~\eqref{eq:f} with an accuracy of $10^{-7}$ at $\alpha=10^{-9}$\\
+\texttt{check\_beta\_integrand.py} & the functions $p$, $r$, $n$ of eq.~\eqref{eq:pqn} as printed\\
+\texttt{check\_vertex.py} & eq.~\eqref{eq:f} against an independent numerical integration, before and after the collision\\
+\texttt{check\_ln2.py} & eq.~\eqref{eq:uniform}, eq.~\eqref{eq:coinc}, and the cancellation of $\ln^2\alpha$ in the correction to $\psi_b$ integrated with a Gaussian dipole\\
+\texttt{check\_soft\_coll.py} & eqs.~\eqref{eq:softfixed}, \eqref{eq:Icoll}, \eqref{eq:Fcoll}, including the normalisation\\
+\texttt{check\_gluon.py} & gluon channel: amplitudes, eq.~\eqref{eq:first}, colour with random ${\rm SU}(3)$ matrices, both collinear limits, soft fermions, eq.~\eqref{eq:Peps}\\
+\bottomrule
+\end{tabular}
+\caption{The numerical checks.}
+\label{tab:checks}
+\end{table}
+The following points are not covered by the scripts: the cancellation of $\ln^2\alpha$ was tested at the integrated level only for the correction to $\psi_b$, the factorisation of the double-parton-scattering limit was tested at the level of the amplitude and not for the correlators, and the final hadronic
+cross-section has not been evaluated numerically.
+
+\begin{thebibliography}{9}
+\bibitem{Lepage:1980fj}
+G.~P. Lepage and S.~J. Brodsky, ``{Exclusive Processes in Perturbative Quantum Chromodynamics},'' {\em Phys. Rev. D} {\bf 22} (1980) 2157.
+\bibitem{Dominguez:2011wm}
+F.~Dominguez, C.~Marquet, B.-W. Xiao, and F.~Yuan, ``{Universality of Unintegrated Gluon Distributions at small x},'' {\em Phys. Rev. D} {\bf 83} (2011) 105005, \href{http://arxiv.org/abs/1101.0715}{{\tt arXiv:1101.0715 [hep-ph]}}.
+\bibitem{Roy:2018jxq}
+K.~Roy and R.~Venugopalan, ``{Inclusive prompt photon production in electron-nucleus scattering at small $x$},'' {\em JHEP} {\bf 05} (2018) 013, \href{http://arxiv.org/abs/1802.09550}{{\tt arXiv:1802.09550}}.
+\end{thebibliography}
+\end{document}

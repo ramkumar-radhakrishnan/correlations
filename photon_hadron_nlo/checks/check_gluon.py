@@ -73,3 +73,10 @@ for kind,P0,P1 in(('qq',lambda x:(1+x*x)/(1-x),lambda x:-(1-x)),('qg',lambda x:.
         ex=[P0(xx)+P1(xx)*(2-d)/2 if kind=='qq' else .5*(1-4*xx*(1-xx)/d) for d in(2,3,4,5)]
         dev.append(max(abs(a/b-1) for a,b in zip(f,ex)))
     print('(5) P_%s in d=2-2eps vs P0+eps*P1 form (qg: exact 1/2[1-2x(1-x)/(1-eps)]): %.0e'%(kind,max(dev)))
+# (6) second collinear region: OBSERVED quark || incoming gluon, the antiquark emits the photon (double-parton-scattering topology)
+print('(6) observed quark || incoming gluon, photon from the antiquark: kappa^2 sum|A|^2 / [2 P_qg(zeta) x |psi|^2 normalisation]')
+z,x=.3,.25; e=1-z-x; zz=x/(1-z); k3,k2=rng.normal(size=(2,2)); n=np.array([.6,-.8])
+for d_ in(1e-2,1e-3,1e-4):
+    ka=d_*n; k1=ka+np.array([.5,.2]); K=kin(z,x,0.,0.,k1,k2,k3,k1-ka)
+    S=sum(abs(sum(two(z,x,0.,K,a/2,-b/2,l,r,p) for p in('ab','aa')))**2 for a,b,l,r in hel); Kq=k2+k3; P=k3-zz*Kq; t=k3/(k3@k3)-P/(P@P)
+    print('   |kappa|=%.0e: %.6f'%(d_,.5*S/(2*(2*pi)**4*x)/(1/(2*pi**2)*.5*(z*z+(1-z)**2)/(ka@ka)/(1-z)*(1/(2*pi**2))*(1+(1-zz)**2)/zz*(t@t))))
