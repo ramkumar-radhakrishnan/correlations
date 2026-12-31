@@ -1,0 +1,399 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,bm,booktabs,tikz,microtype,cite,xcolor}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[colorlinks,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\newcommand{\p}{\bm p}\newcommand{\q}{\bm q}\newcommand{\kk}{\bm k}\newcommand{\x}{\bm x}\newcommand{\y}{\bm y}
+\newcommand{\z}{\bm z}\newcommand{\rr}{\bm r}\newcommand{\R}{\bm R}\newcommand{\X}{\bm X}\newcommand{\PP}{\bm P}\newcommand{\KK}{\bm K}\newcommand{\m}{\bm l}
+\newcommand{\as}{\alpha_s}\newcommand{\xb}{\bar\xi}\newcommand{\rt}{\tilde\rho}\newcommand{\Sh}{\hat S}
+\newcommand{\cM}{\mathcal M}\newcommand{\cA}{\mathcal A}\newcommand{\cN}{\mathcal N}\newcommand{\cT}{\mathcal T}
+\newcommand{\LO}{{\rm LO}}\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\vev}[1]{\big\langle #1\big\rangle}\newcommand{\tr}{{\rm tr}}
+\newcommand{\dz}{\frac{d\zeta}{\zeta}}
+\title{\bf Single inclusive gluon production at midrapidity\\ at next-to-leading order in the CGC:\\ a light-cone wave function calculation}
+\author{[Authors to be added]}\date{Draft}
+\begin{document}\maketitle
+\begin{abstract}\noindent
+We compute single inclusive gluon production at midrapidity in dilute--dense scattering at next-to-leading order, using light-cone perturbation theory in the gauge $A^+=0$ with an eikonal shock wave. The production amplitude is $\Omega_{\rm out}^\dagger\,\Sh\,\Omega_{\rm in}\ket v$, where $\Omega$ dresses the valence state with soft gluons. We give the complete $O(g^2)$ two-parton amplitudes in closed form in coordinate space, and the $O(g^3)$ one-gluon amplitude as explicit one-loop integrals. We then separate the logarithms: soft partons with $p^+\ll k^+$ generate JIMWLK evolution of the target, those with $p^+\gg k^+$ generate BFKL (KLWMIJ) evolution of the projectile, final-state collinear splittings generate DGLAP evolution of the fragmentation function, the collinear region of the projectile generates DGLAP evolution of its gluon distribution, and the ultraviolet pole renormalises the coupling with coefficient $b=\frac{11N_c-2N_f}{3}$. What remains is finite and is listed term by term; the collinear remainder is in closed form and the others are explicit integrals with the logarithms subtracted. The ingredients are checked against the known order-$g^3$ wave function and by independent numerical tests.
+\end{abstract}
+\tableofcontents
+
+\section{Introduction and summary}
+At leading order, gluon production at midrapidity in the scattering of a dilute projectile on a dense target is the emission of one Weizs\"acker--Williams gluon and its eikonal scattering \cite{KovchegovTuchin,KL06}. The next order requires three things: the two-parton component of the scattered wave function, the one-loop correction to the one-gluon component, and an organisation of the logarithms these produce. The soft light-cone wave function (LCWF) of a fast hadron is known to $O(g^3)$ \cite{LM} (``LM'' below), where it was used to derive the NLO JIMWLK Hamiltonian, and the unitary dressing operator $\Omega$ is known to $O(g^2)$ on general soft states in pure Yang--Mills theory \cite{Omega}. The scattering formalism for inclusive gluons is that of \cite{KL06}. Here we combine them.
+
+Related results are the NLO forward (``hybrid'') hadron production of \cite{CXY}, the NLO jet vertex at central rapidity in $k_T$-factorisation \cite{BSS}, running-coupling corrections to gluon production \cite{HK}, and the first saturation correction in the projectile \cite{CKW,LiSkokov}. Our setting differs from the hybrid one because the measured gluon is soft with respect to the projectile, so both sides evolve in rapidity.
+
+\paragraph{Result.} For a gluon of transverse momentum $\kk$ and rapidity $\eta$,
+\begin{equation}\label{eq:master}
+\begin{aligned}
+\frac{dN_h}{d\eta\,d^2P_h}={}&\int_0^1\!\frac{dz}{z^2}\,D_{h/g}(z,\mu_F^2)\Big\{\cN_\LO\big[W^P_{\eta},W^T_{\eta};\as(\mu_R^2)\big](\kk)\\
+&+\frac{\as}{2\pi}\Big[\tfrac b2\ln\tfrac{\mu_R^2}{\mu_F^2}\,\cN_\LO+\mathcal F_{\rm coll}+\mathcal F_{\rm real}+\mathcal F_{1\rho}+\mathcal F_{\rm v}\Big]\Big\}_{\kk=\bm P_h/z}\\
+&+(q\bar q\ \text{channel}) .
+\end{aligned}
+\end{equation}
+$W^T_\eta$ obeys JIMWLK, the projectile average obeys BFKL/KLWMIJ, and $D_{h/g}$ obeys DGLAP. The finite terms are Eq.~\eqref{eq:Fcoll} ($\mathcal F_{\rm coll}$), \eqref{eq:Freal} ($\mathcal F_{\rm real}$), \eqref{eq:F1} ($\mathcal F_{1\rho}$) and \eqref{eq:Fv} ($\mathcal F_{\rm v}$). Section~\ref{sec:checks} states what has been checked and what has not.
+
+\section{Setup}
+\subsection{Hamiltonian, charges and matrix elements}
+We follow the conventions of LM: $x^\pm=x^0\pm x^3$, $A^+=0$, $E_k=\kk^2/2k^+$, and gluon states $\ket{g^a_i(k)}$ normalised to $\delta(k^+-p^+)\delta^{(2)}(\kk-\p)$. Soft modes live in $\Lambda<k^+<\Lambda e^{\delta Y}$. Valence modes enter through the charge density
+\begin{equation}
+[\rho^a(\x),\rho^b(\y)]=if^{abc}\rho^c(\x)\delta^{(2)}(\x-\y),\qquad \rho^a(-\kk)=\int_{\x}e^{-i\kk\cdot\x}\rho^a(\x).
+\end{equation}
+With $K_i(\rr)\equiv r_i/\rr^2$, $\kappa\equiv ig/2\pi^{3/2}$, $w_i(\kk)\equiv\frac{g}{2\pi^{3/2}}\frac{k_i}{\kk^2}$ and $v_i(k)=\frac{g\,k_i}{4\pi^{3/2}(k^+)^{3/2}}$, so that $v_i/E_k=w_i/\sqrt{k^+}$, the elements we need are
+\begin{align}
+\bra{g^a_i(k)}H_g\ket0&=v_i(k)\rho^a(-\kk),\qquad \bra0H_g\ket{g_i^a(k)}=v_i(k)\rho^a(\kk),\\
+\bra{g^b_n(\xi)\,g^c_l(\xb)}H_{ggg}\ket{g_m^a(k)}&=\frac{igf^{abc}}{4\pi^{3/2}(k^+)^{3/2}\sqrt{\xi\xb}}\;T_{m;nl}(\PP,\xi),\label{eq:Vggg}\\
+T_{m;nl}(\PP,\xi)&=P_m\delta_{nl}-\tfrac1\xi P_n\delta_{ml}-\tfrac1{\xb}P_l\delta_{mn},\qquad \PP=\p-\xi\kk,\ \ \xb=1-\xi ,\label{eq:T}\\
+\bra{g^b_n g^c_l}H_{\rm inst}\ket0&=\frac{ig^2f^{abc}(1-2\xi)\delta_{nl}}{16\pi^3K^{+2}\sqrt{\xi\xb}}\rho^a(-\KK),\\
+\bra{g_i^e(k)}H_{\rm inst}\ket{g_n^b(p)}&=\frac{ig^2f^{bec}(p^++k^+)\delta_{in}}{16\pi^3\sqrt{p^+k^+}(p^+-k^+)^2}\rho^c(\p-\kk),\\
+\bra{q(\xi)\bar q(\xb)}H_{gqq}\ket{g_m^a(k)}&=\frac{g\,t^a}{8\pi^{3/2}(k^+)^{3/2}\xi\xb}\,\chi^\dagger U_m(\PP)\chi,\quad U_m=-(1-2\xi)P_m+i\epsilon^{mj}P_j\sigma^3,\label{eq:Vq}\\
+\bra{q\bar q}H_{\rm inst}\ket0&=\frac{g^2t^a\rho^a(-\KK)}{8\pi^3K^{+2}}\chi^\dagger\chi .
+\end{align}
+The momentum-conserving $\delta^{(3)}$ is understood in \eqref{eq:Vggg} and \eqref{eq:Vq}. Below, amplitudes are normalised in rapidity, that is multiplied by $\sqrt{k^+}$ per parton, so that phase space is $d\eta\,d^2z$ for each parton.
+
+\subsection{Observable and the final-state dressing}
+Eikonal scattering multiplies a gluon at $\z$ by $S^{ab}(\z)$ (row: incoming colour) and a quark by $V(\z)$. On the valence state,
+\begin{equation}
+\rho^b(\x)\,\Sh=\Sh\,\rt^b(\x),\qquad \rt^b(\x)\equiv S^{ab}(\x)\rho^a(\x),\qquad [\rt^b,\rt^c]=if^{bcd}\rt^d .
+\end{equation}
+Charges acting after the shock are therefore $\rt$, and $\Sh$ on the valence state drops out of any observable inclusive over the projectile fragments. The gluon number at asymptotic times is
+\begin{equation}\label{eq:obs}
+\frac{dN}{d\eta\,d^2k}=\vev{\cM^\dagger\,\hat n(\eta,\kk)\,\cM}_{P,T},\qquad \cM=\Omega^\dagger_{\rm out}\,\Sh\,\Omega_{\rm in}\ket{v},
+\end{equation}
+where the time-ordered factors are
+\begin{equation}\label{eq:pt}
+\Omega_{\rm in}=U(0,-\infty):\ \prod\frac{1}{E_i-E_n+i\epsilon},\qquad
+\bra f\Omega_{\rm out}^\dagger\ket i=\bra f U(\infty,0)\ket i:\ \prod\frac1{E_f-E_n+i\epsilon}.
+\end{equation}
+In the second product $n$ runs over the state at $x^+=0^+$ and all later intermediate states.
+
+\emph{Remark on $i\epsilon$.} The operator constructed in \cite{Omega} is the adiabatic $U(0,-\infty)$. Its Hermitian conjugate carries $1/(E_f-E_n-i\epsilon)$. The two prescriptions agree for the vacuum-to-gluon coefficients and for the principal values, but have opposite signs of $i\pi\delta(E_f-E_i)$ in the $g\to g$ coefficient $\mathbb B_3$. The asymptotic gluon number requires $\Omega_{\rm out}$, so the absorptive part of $\mathbb B_3$ must be conjugated.
+
+\emph{Vanishing at $S\to$ const.} Because $\Omega^\dagger\Omega=1$, $\cM$ has no soft partons if $S(\z)$ is a constant colour rotation. This fixes all contributions in which no soft parton crosses the shock from those in which one does.
+
+\subsection{Leading order}
+First-order perturbation theory gives $-w_i(\kk)\rho$ before and $+w_i(\kk)\rt$ after the shock, or
+\begin{equation}\label{eq:M1}
+\cM^b_{1,i}(\z)=\kappa\int_{\x}K_i(\x-\z)\big[S(\z)-S(\x)\big]^{ab}\rho^a(\x),
+\end{equation}
+\begin{equation}\label{eq:LO}
+\begin{aligned}
+\cN_\LO(\kk)=\frac{\as}{4\pi^4}\int_{\z\z'\x\x'}&e^{-i\kk\cdot(\z-\z')}K(\x-\z)\!\cdot\!K(\x'-\z')\vev{\rho^{a'}(\x')\rho^a(\x)}\\
+&\times\vev{[S(\z)-S(\x)]^{ab}[S(\z')-S(\x')]^{a'b}} .
+\end{aligned}
+\end{equation}
+This is the result of \cite{KovchegovTuchin,KL06}. For a dilute target, $S-1\to$ linear in the target field, it reduces to $k_T$-factorisation with the squared Lipatov vertex $\big(\frac{\m}{\m^2}-\frac{\kk}{\kk^2}\big)^2=\frac{(\kk-\m)^2}{\m^2\kk^2}$.
+
+\section{Two-parton amplitudes}\label{sec:real}
+\subsection{Gluon pair}
+Let gluon 1 $(b,n)$ be at $\z_1$ with fraction $\xi$ and gluon 2 $(c,l)$ at $\z_2$ with $\xb$ of the pair momentum $K^+$. Define
+\begin{equation}
+\X_{1,2}=\x-\z_{1,2},\quad \rr=\z_1-\z_2,\quad \z_0=\xi\z_1+\xb\z_2,\quad \R_0=\x-\z_0,\quad D=\xi\X_1^2+\xb\X_2^2 ,
+\end{equation}
+where $D=\R_0^2+\xi\xb\,\rr^2$. The time orderings are: both gluons emitted before the shock; one gluon crosses and splits afterwards; one gluon is emitted on each side; both emitted after. In momentum space the first is
+\begin{equation}\label{eq:Psimom}
+\begin{aligned}
+&\frac{ig^2f^{abc}\xi\xb}{4\pi^3(\xi\xb\KK^2+\PP^2)}\Big[\frac{T_{m;nl}(\PP)K_m}{\KK^2}-\frac{1-2\xi}2\delta_{nl}\Big]\rho^a(-\KK)\\
+&\qquad+w_n(\p)w_l(\q)\,\frac{E_q\,\rho^c(-\q)\rho^b(-\p)+E_p\,\rho^b(-\p)\rho^c(-\q)}{E_p+E_q} .
+\end{aligned}
+\end{equation}
+Ordered products are written as $\frac12\{\,,\}+\frac12[\,,]$, and the Fourier transforms follow from
+\begin{equation}\label{eq:FT}
+\int\!\frac{d^2K\,d^2P}{(2\pi)^2}\frac{e^{-i\KK\cdot\R_0+i\PP\cdot\rr}}{\xi\xb\KK^2+\PP^2}\Big\{1,\ \frac{K_mP_j}{\KK^2}\Big\}=\frac1D\Big\{1,\ \frac{R_{0m}r_j}{\rr^2}\Big\}.
+\end{equation}
+With $F(\bm u,\bm v)^{a;bc}\equiv f^{ab'c'}S^{b'b}(\bm u)S^{c'c}(\bm v)$, the complete amplitude is
+\begin{equation}\label{eq:A2}
+\cM_{gg}=\tfrac12\big\{\cM_1(1),\cM_1(2)\big\}+\cA,
+\end{equation}
+\begin{equation}\label{eq:A}
+\boxed{\ \begin{aligned}
+\cA^{bc}_{nl}=\frac{ig^2}{4\pi^3}\int_{\x}\rho^a(\x)\Big\{&\frac{\xi\xb\,\cT_{nl}}{D}\big[F(\z_1,\z_2)-F(\x,\x)\big]
+-\xi\xb\,\frac{T_{m;nl}(\rr)R_{0m}}{\rr^2\R_0^2}\big[F(\z_0,\z_0)-F(\x,\x)\big]\\
+&-\tfrac12K_n(\X_1)K_l(\X_2)\big[F(\z_1,\x)-F(\x,\z_2)\big]\Big\},
+\end{aligned}\ }
+\end{equation}
+\begin{equation}\label{eq:Tcal}
+\cT_{nl}=\frac1{\rr^2}\Big[\tfrac12(\X_2^2-\X_1^2)\delta_{nl}-\frac{r_nX_{2l}}{\xi}-\frac{X_{1n}r_l}{\xb}\Big]+\frac{X_{1n}X_{2l}}2\Big(\frac1{\xb\X_2^2}-\frac1{\xi\X_1^2}\Big).
+\end{equation}
+The first bracket in \eqref{eq:A} is the pair crossing the shock (its coefficient is the one-$\rho$ two-gluon LCWF, LM (3.94)). The second is splitting after the shock. The third comes from the colour commutator of one emission before and one after. The amplitude vanishes for constant $S$, is Bose symmetric, and transforms covariantly under independent left and right colour rotations.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[scale=.82,>=stealth]
+\foreach \i in {0,1,2,3}{\begin{scope}[xshift=\i*4.6cm]
+\draw[line width=1.2pt,gray](0,2)--(3.6,2);\draw[red,line width=3pt](1.8,-.3)--(1.8,2.4);\end{scope}}
+\draw(.3,2)..controls(.5,1.4)..(.9,1.2);\draw(.9,1.2)--(3.6,1.4)node[right]{\small1};\draw(.9,1.2)--(3.6,.2)node[right]{\small2};
+\begin{scope}[xshift=4.6cm]\draw(.3,2)..controls(.6,1.1)..(2.5,1);\draw(2.5,1)--(3.6,1.4)node[right]{\small1};\draw(2.5,1)--(3.6,.2)node[right]{\small2};\end{scope}
+\begin{scope}[xshift=9.2cm]\draw(.3,2)..controls(.8,.7)..(3.6,.3)node[right]{\small1};\draw(2.3,2)..controls(2.6,1.5)..(3.6,1.3)node[right]{\small2};\end{scope}
+\begin{scope}[xshift=13.8cm]\draw(2.1,2)..controls(2.2,1.4)..(2.7,1.1);\draw(2.7,1.1)--(3.5,1.4)node[right]{\small1};\draw(2.7,1.1)--(3.5,.3)node[right]{\small2};\end{scope}
+\foreach \i/\t in {0/{$F(\z_1,\z_2)$},1/{$F(\z_0,\z_0)$},2/{$F(\z_1,\x)$},3/{$F(\x,\x)$}}\node at(\i*4.6+1.8,-.8){\t};
+\end{tikzpicture}
+\caption{Colour structures in \eqref{eq:A}. The vertical bar is the shock wave and the upper line the valence charge. Independent emissions, instantaneous terms and the $1\leftrightarrow2$ graph are not drawn.}\label{fig:real}
+\end{figure}
+
+\subsection{Quark pair}
+With the quark at $\z_1$ and antiquark at $\z_2$, the same steps give
+\begin{equation}\label{eq:Aq}
+\begin{aligned}
+\cA_{q\bar q}=\frac{g^2\sqrt{\xi\xb}}{8\pi^3}\int_{\x}\rho^a(\x)\,\chi^\dagger\Big\{&\frac1D\Big[\frac{U_m(\rr)R_{0m}}{\rr^2}-2\xi\xb\Big]\big(V(\z_1)t^aV^\dagger(\z_2)-S^{ae}(\x)t^e\big)\\
+&-\frac{U_m(\rr)R_{0m}}{\rr^2\R_0^2}\big(S^{ae}(\z_0)-S^{ae}(\x)\big)t^e\Big\}\chi .
+\end{aligned}
+\end{equation}
+It enters the inclusive gluon spectrum only through its virtual counterpart, and inclusive hadrons also through $D_{h/q}$.
+
+\subsection{Real contribution to the spectrum}
+Let gluon 1 be measured, $p^+=\zeta k^+$ for gluon 2 and $\xi=1/(1+\zeta)$, so $d\zeta/\zeta=d\xi/\xi\xb$. Then
+\begin{equation}\label{eq:Nreal}
+\cN_{\rm real}(\kk)=\int_{\Lambda/k^+}^{\Lambda e^{\delta Y}/k^+}\dz\int_{\z_1\z_1'\z_2}\frac{e^{-i\kk\cdot(\z_1-\z_1')}}{4\pi^2}\vev{\cM_{gg}^\dagger(\z_1',\z_2)\,\cM_{gg}(\z_1,\z_2)} .
+\end{equation}
+
+\section{One-gluon amplitude at order $g^3$}\label{sec:virt}
+Unitarity organises the calculation. If $\mathfrak B[S]$ denotes all contributions other than third-order emission entirely after the shock, then
+\begin{equation}\label{eq:unit}
+\boxed{\ \cM_3=\mathfrak B[S;\rho,\rt]-\mathfrak B[1;\rt,\rt],\qquad \mathfrak B=\mathfrak B^{(2)}+\mathfrak B^{(1)}+\mathfrak B^{(0)}\ }
+\end{equation}
+where the superscript counts the soft partons crossing the shock.
+
+\subsection{Two partons crossing}
+Let $\bm\Psi^{bc}_{nl}(\z_1,\z_2)$ be the part of $\cM_{gg}$ in which both gluons cross, that is the $F(\z_1,\z_2)$ term of \eqref{eq:A} plus $\frac{\kappa^2}{2}\int_{\x\y}K_n(\x-\z_1)K_l(\y-\z_2)S^{b'b}(\z_1)S^{c'c}(\z_2)\{\rho^{b'}(\x),\rho^{c'}(\y)\}$. After the shock the pair fuses, or one gluon is absorbed by the valence charge:
+\begin{equation}\label{eq:B2}
+\mathfrak B^{(2)e}_{\ \ \ i}(\z)=\frac{-i\kappa}{2}f^{ebc}\!\int_0^1\!d\xi\!\int\!d^2r\,\frac{T_{i;nl}(\rr)}{\rr^2}\bm\Psi^{bc}_{nl}(\z+\xb\rr,\z-\xi\rr)
+-\kappa\!\int\!\dz\!\int_{\y\z_2}\!K_l(\y-\z_2)\rt^c(\y)\bm\Psi^{ec}_{il}(\z,\z_2).
+\end{equation}
+In the second term $\xi=1/(1+\zeta)$. The quark loop is added in \eqref{eq:V1}.
+
+\subsection{One gluon crossing}
+\begin{equation}\label{eq:B1}
+\begin{aligned}
+\mathfrak B^{(1)}={}&\Big[\tfrac12\delta Z-\tfrac12\!\int\!\dz d^2p\,w^2(\p)\,\rt^d(\p)\rt^d(-\p)\Big]\cM_1^{\rm cross}
++\cM_1^{\rm before}\!\big|_{g^3}\\
+&-\int\!\dz d^2p\,\Big[W_{in}^{eb}(k,p)-w_i(\kk)w_n(\p)\,\rt^e(-\kk)\rt^b(\p)\Big]\!\int\! d^2p'\,\widetilde S^{ab}(\p-\p')\,w_n(\p')\rho^a(-\p').
+\end{aligned}
+\end{equation}
+This is written for the momentum-space amplitude; the Fourier transform of $\cM_1^{\rm cross}$ and of the before-shock terms to $\kk$ is understood. Here $\cM_1^{\rm cross}$ is the $S(\z)$ term of \eqref{eq:M1} and $\widetilde S(\m)=\int_{\z}e^{-i\m\cdot\z}S(\z)/(2\pi)^2$. $\delta Z$ is the gluon wave-function renormalisation,
+\begin{equation}\label{eq:Z}
+\delta Z=-\int_0^1\!d\xi\Big[\tfrac12\hat P_{gg}(\xi)+N_f\hat P_{qg}(\xi)\Big]\frac{\as}{2\pi}\int\frac{dP^2}{P^2}=\frac{\as}{2\pi}\Big(\frac b2-2N_c\ln\frac{k^+}{\Lambda}\Big)\Big(\frac1{\epsilon_{UV}}-\frac1{\epsilon_{IR}}\Big),
+\end{equation}
+with $\hat P_{gg}=2N_c\frac{(1-\xi\xb)^2}{\xi\xb}$ and $\hat P_{qg}=\frac12(\xi^2+\xb^2)$, obtained from $\frac12T_{m;nl}T_{m;nl}=\PP^2\frac{(1-\xi\xb)^2}{(\xi\xb)^2}$ and \eqref{eq:Vq}.
+
+\paragraph{Rescattering kernel $W$.} The second-order transition $g_n^b(p)\to g_i^e(k)$ after the shock, with colour charge $\rt^c(\p-\kk)$, contains: splitting followed by absorption ($p^+>k^+$), emission followed by fusion ($p^+<k^+$), the instantaneous exchange, and the commutator of emission and absorption. Their sum is
+\begin{align}
+W^{eb}_{in}&=\frac{ig^2f^{bec}}{16\pi^3}\,\rt^c(\p-\kk)\;\frac{2\zeta\,\omega_{in}(\kk,\p;\zeta)}{\zeta\kk^2-\p^2+i\epsilon},\qquad \q=\p-\kk,\label{eq:W}\\
+\omega_{in}&=\frac{(1+\zeta)\delta_{in}}{(1-\zeta)^2}-\frac{2k_ip_n}{\p^2}-\theta(\zeta>1)\frac{2\,q_l\,T_{n;il}(\kk-\p/\zeta,\,1/\zeta)}{(\zeta-1)\,\q^2}+\theta(\zeta<1)\frac{2\zeta\,q_l\,T_{i;nl}(\p-\zeta\kk,\,\zeta)}{(1-\zeta)(\p-\zeta\kk)^2}.\nonumber
+\end{align}
+The double pole at $\zeta=1$ cancels between the instantaneous and the other terms. The residual simple pole is proportional to $\zeta\kk^2-\p^2$, so the singular denominator cancels as well:
+\begin{equation}\label{eq:Wsoft}
+W^{eb}_{in}\xrightarrow[\zeta\to1]{}-\frac{ig^2f^{bec}\delta_{in}}{8\pi^3}\frac{\rt^c(\q)}{|\zeta-1|\,\q^2} ,
+\end{equation}
+which is eikonal exchange with a soft gluon. The remaining singularity at $\zeta=\p^2/\kk^2$ is a genuine rescattering phase.
+
+\paragraph{Emission entirely before the shock.} $\cM_1^{\rm before}|_{g^3}$ is $S(\z)$ times the $O(g^3)$ one-gluon LCWF. Its one-$\rho$ part is the self-energy used in the next subsection. The part from emissions only is
+\begin{equation}\label{eq:3rho}
+w_i(\kk)\int\!\dz d^2p\,w^2(\p)\Big\{\tfrac12\rho^a(-\kk)\rho^d(\p)\rho^d(-\p)+\frac{\p^2}{\p^2+\zeta\kk^2}\,\rho^d(\p)\,[\rho^d(-\p),\rho^a(-\kk)]\Big\},
+\end{equation}
+and the part with one triple-gluon or instantaneous vertex is, with $\q=\kk-\p$,
+\begin{equation}\label{eq:2rho}
+\begin{aligned}
+\frac{ig^3f^{abc}}{32\pi^{9/2}\kk^2}\int\!d^2p\,&\Big\{2\int_0^1\!\frac{d\xi}{\xi\xb}\,\frac{T_{i;nl}(\p-\xi\kk,\xi)\,p_nq_l}{\p^2\q^2}\,\tfrac12\{\rho^b(-\p),\rho^c(-\q)\}
+-\int_{|\zeta-1|>\Lambda/k^+}\!d\zeta\,\Big[\frac{2(\zeta+1)p_i}{\zeta(\zeta-1)^2\p^2}\\
+&+\theta(\zeta>1)\frac{4\zeta\,q_l\,T_{m;il}(\kk-\frac{\p}{\zeta},\frac1\zeta)p_m-2(\zeta-2)\,\p^2q_i}{(\zeta-1)^2\zeta^2\,\p^2\big(\kk^2+\q^2/(\zeta-1)\big)}\Big]\rho^c(-\q)\rho^b(-\p)\Big\}.
+\end{aligned}
+\end{equation}
+The first integral must also contain the commutator piece of \eqref{eq:Psimom}, i.e.\ $\tfrac12\{\,,\}\to(E_q\rho^c\rho^b+E_p\rho^b\rho^c)/(E_p+E_q)$. After integration over $\zeta$ and symmetrisation, the sum of \eqref{eq:2rho} and the commutator in \eqref{eq:3rho} reproduces LM (3.101) numerically, including its non-logarithmic terms.
+
+\paragraph{Operator ordering.} The first term of \eqref{eq:3rho} has the order $\rho_{\rm emit}\,\rho\rho$. LM (3.17) and (3.82) have $\rho\rho\,\rho_{\rm emit}$. The two differ by $\frac12w^2[\rho^d\rho^d,\rho^a]\ne0$, which is proportional to $\delta Y$. We find ours from the Bloch equation, in which the operator-valued energy shift and the normalisation act on the valence state first, and we confirmed it by exact diagonalisation of a finite model (Sec.~\ref{sec:checks}). The Bloch equation also produces a term $\frac{E_p}{E_k}[\rho^a,\rho^d\rho^d]$, power divergent as $\Lambda\to0$. It cancels against the instantaneous valence--valence exchange contained in $H_V$: the latter is $+\int\!\frac{d^3p}{(2\pi)^3}\frac{g^2}{p^{+2}}\rho\rho$, the opposite of the background-field energy found in \cite{Omega}, Eq.~(6.10). Our ordering is also the one needed for $p^+\gg k^+$, where the cloud $p$ is emitted first and $k$ is then radiated from the total charge.
+
+\subsection{No parton crossing}
+$\mathfrak B^{(0)}=-\frac12\,w_i(\kk)\,\rt^e(-\kk)\int\dz d^2p\,w^2(\p)\rho^d(\p)\rho^d(-\p)$ is LO emission after the shock multiplying the initial-state norm. Together with \eqref{eq:unit} this completes $\cM_3$.
+
+\subsection{Closed form of the one-charge sector}\label{sec:1rho}
+Consider the diagrams with one charge and a parton loop: the self-energy before the shock, the pair created by splitting or instantaneously before the shock and fused after it, and $\frac12\delta Z$. At $S=1$ the fused loop has denominators $\frac1{E_{gg}(E_{gg}-E_k)}=\frac1{E_k}\big[\frac1{E_{gg}-E_k}-\frac1{E_{gg}}\big]$. The first term is scaleless and the second is minus the self-energy. The self-energy therefore cancels identically against the fused loop at coincident points, leaving
+\begin{equation}\label{eq:V1}
+\boxed{\ \begin{aligned}
+\cM_{3}^{1\rho}={}&\tfrac12\delta Z\,\cM_1+\kappa\frac{\as}{2\pi^2}\int_{\x}\rho^a(\x)\int_0^1\!d\xi\int\!\frac{d^2r}{\rr^2(\X^2+\xi\xb\rr^2)}\\
+&\times\Big\{\mathfrak g_i\big[f^{ab'c'}f^{ebc}S^{b'b}(\z_1)S^{c'c}(\z_2)-N_cS^{ae}(\z)\big]+N_f\,\mathfrak q_i\big[\tr\big(t^eV(\z_1)t^aV^\dagger(\z_2)\big)-\tfrac12S^{ae}(\z)\big]\Big\}
+\end{aligned}\ }
+\end{equation}
+with $\X=\x-\z$, $\z_1=\z+\xb\rr$, $\z_2=\z-\xi\rr$ and
+\begin{align}
+\mathfrak g_i&=\frac{\xi^2+\xb^2}{\xi\xb}X_i+2\xi\xb\frac{r_i\,\rr\cdot\X}{\rr^2}+\tfrac12(1-2\xi)(1-2\xi\xb)r_i,\\
+\mathfrak q_i&=X_i-4\xi\xb\frac{r_i\,\rr\cdot\X}{\rr^2}+2\xi\xb(1-2\xi)r_i .
+\end{align}
+The brackets vanish at $\rr\to0$, so the $\rr$ integral is ultraviolet finite at fixed $\xi$ and the only pole is in $\delta Z$. The end-points $\xi\to0,1$ give rapidity logarithms, treated in Sec.~\ref{sec:logs}; taken alone this sector also gives double logarithms from $\rr^2>\X^2/\xi\xb$, which cancel against the sectors with more charges, as in LM. If instead one evaluates the coincident-point term, using $\int\frac{d^2r}{\rr^2(\X^2+\xi\xb\rr^2)}\to\frac{\pi}{\X^2}\big[\ln\frac{\X^2}{r_0^2}-\ln\xi\xb\big]$, one finds
+\begin{equation}
+\int_0^1\!\!d\xi\Big[N_c\tfrac{(1-\xi\xb)^2}{\xi\xb}+\tfrac{N_f}2(1-2\xi\xb)\Big]=2N_c\ln\tfrac{k^+}{\Lambda}-\tfrac b2,\qquad
+\int_0^1\!\!d\xi\,(2-\xi\xb)\ln\xi\xb=-\tfrac{67}{18},
+\end{equation}
+and $\frac{13}9-\frac13=\frac{10}9$ for quarks, where $-\frac13$ is the $O(\epsilon)$ part of the $d$-dimensional angular average. These are the constants $\frac{67}{9}N_c-\frac{10}9N_f$ of the self-energy in LM (3.50) and (3.52).
+
+\section{Extraction of the logarithms}\label{sec:logs}
+Every contribution has the form $\int\frac{d\zeta}{\zeta}G(\zeta)$ with $\zeta=p^+/k^+$. We define the finite part by
+\begin{equation}\label{eq:pm}
+\int\!\dz\,G\Big|_{\rm fin}\equiv\int_0^\infty\!\dz\big[G(\zeta)-\theta(\zeta<1)G(0)-\theta(\zeta>1)G(\infty)\big],
+\end{equation}
+so that, up to powers of the cutoffs,
+\begin{equation}\label{eq:split}
+\int_{\Lambda/k^+}^{\Lambda e^{\delta Y}/k^+}\!\dz\,G=\underbrace{G(0)\ln\frac{k^+}\Lambda}_{\text{target evolution}}+\underbrace{G(\infty)\ln\frac{\Lambda e^{\delta Y}}{k^+}}_{\text{projectile evolution}}+\int\!\dz\,G\Big|_{\rm fin}.
+\end{equation}
+For $W$ and \eqref{eq:2rho} the soft region is $\zeta\to1$, because there the soft gluon is the one exchanged with momentum $|p^+-k^+|$. For fusion loops it is $\xi\to0,1$. In these cases the subtraction is made in the corresponding variable, for example $G\to G-\frac{\zeta}{|\zeta-1|}\theta(|\zeta-1|<1)\,\lim_{\zeta\to1}|\zeta-1|G$. This is a cutoff in $p^+$; its implications are discussed in Sec.~\ref{sec:disc}.
+
+\subsection{JIMWLK: $p^+\ll k^+$}
+As $\xb\to0$ the amplitude \eqref{eq:A} becomes
+\begin{equation}\label{eq:soft}
+\begin{aligned}
+\cA\to\frac{ig^2}{4\pi^3}\int_{\x}\rho^aK_n(\x-\z_1)\Big\{&K_l(\z_1-\z_2)\big[F(\z_1,\z_1)-F(\z_1,\z_2)\big]\\
+&+\tfrac12K_l(\x-\z_2)\big[F(\z_1,\z_2)-F(\x,\x)-F(\z_1,\x)+F(\x,\z_2)\big]\Big\}.
+\end{aligned}
+\end{equation}
+This is eikonal emission of the soft gluon from the valence charge at $\x$ and from the measured gluon at $\z_1$, before and after the shock. The same holds for the virtual terms, by \eqref{eq:Wsoft}. In operator form $\Omega=\Omega_p[\rho+T_k]\,\Omega_k[\rho]$, where $T_k$ is the colour charge of the gluon $k$. Summing real and virtual terms gives the operator $H_3$ of \cite{KL06}, which at equal Wilson lines in the amplitude and conjugate reduces to
+\begin{gather}\label{eq:JIMWLK}
+\cN\supset-\ln\frac{k^+}\Lambda\vev{H_{\rm JIMWLK}\,\cN_\LO[S]},\\
+H_{\rm JIMWLK}=\frac{\as}{2\pi^2}\!\int_{\x\y\z}\!\!K(\x-\z)\!\cdot\!K(\y-\z)\big[J^a_LJ^a_L+J^a_RJ^a_R-2J_L^a(\x)S^{ab}(\z)J_R^b(\y)\big],\nonumber
+\end{gather}
+which is absorbed by $\partial_\eta W^T_\eta=-H_{\rm JIMWLK}W^T_\eta$. For $\cN_\LO$ only the adjoint dipole is needed:
+\begin{equation}\label{eq:Bal}
+\partial_\eta\vev{\tr S_{\bm u}S_{\bm v}^\dagger}=\frac{\as}{\pi^2}\int_{\z}\frac{(\bm u-\bm v)^2}{(\bm u-\z)^2(\bm v-\z)^2}\vev{S^{ab}(\z)\,\tr\big(T^aS_{\bm u}T^bS_{\bm v}^\dagger\big)-N_c\tr S_{\bm u}S_{\bm v}^\dagger}.
+\end{equation}
+At large $N_c$ this closes on the BK equation, and its linearisation is BFKL.
+
+\subsection{BFKL: $p^+\gg k^+$}
+Now the unmeasured gluon is emitted first and $\Omega=\Omega_k[\rho+T_p]\,\Omega_p[\rho]$. The limit $\xi\to0$ of \eqref{eq:A} is \eqref{eq:soft} with $1\leftrightarrow2$: the measured gluon is radiated from the valence charge and from the hard gluon. The kernel \eqref{eq:W} tends to
+\begin{equation}
+W\to\frac{ig^2f^{bec}}{4\pi^3}\rt^c(\p-\kk)\,\frac{k_i}{\kk^2}\Big[\frac{(\p-\kk)_n}{(\p-\kk)^2}-\frac{p_n}{\p^2}\Big].
+\end{equation}
+The hard gluon is part of the projectile charge density seen by $k$, so the logarithm acts on the projectile weight functional through the KLWMIJ Hamiltonian. Since \eqref{eq:LO} depends on the projectile only via $\varphi(\m)\propto\vev{\rho^a(-\m)\rho^a(\m)}$, it reduces to
+\begin{equation}\label{eq:BFKL}
+\cN\supset\ln\frac{\Lambda e^{\delta Y}}{k^+}\;\partial_{Y}\cN_\LO,\qquad
+\partial_Y\varphi(\m)=\frac{\as N_c}{\pi^2}\int d^2l'\,\frac{\m^2}{\m'^2(\m-\m')^2}\Big[\varphi(\m')-\frac{\m'^2}{\m'^2+(\m-\m')^2}\varphi(\m)\Big],
+\end{equation}
+which is the BFKL equation, written for $\varphi=\m^2f$ with $f$ the unintegrated gluon distribution \cite{KL06}.
+
+\subsection{DGLAP in the final state}\label{sec:coll}
+At large $\rr$ and fixed $\z_0$ only the second term of \eqref{eq:A} falls as slowly as $1/r$. Its square is logarithmically divergent, and it factorises exactly. With $\z_1-\z_1'=\R$ one has $\z_0-\z_0'=\xi\R\equiv\R_0$, where from here on $\R_0$ denotes this separation, and
+\begin{equation}\label{eq:J}
+\int d^2r\,K_i(\rr)K_j(\rr-\R)=\tfrac12\delta_{ij}\,\mathcal J-\pi\Big(\hat R_i\hat R_j-\tfrac12\delta_{ij}\Big),\qquad \mathcal J=\pi\Big[-\frac1{\epsilon_{IR}}+\ln\frac{c_0^2}{\mu^2\R^2}\Big],\ c_0=2e^{-\gamma_E},
+\end{equation}
+together with
+\begin{equation}
+T_{m;nl}(\PP)T_{m';nl}(\PP')=2P_mP'_{m'}-\frac2{\xi\xb}(P_mP'_{m'}-P_{m'}P'_m)+\delta_{mm'}\PP\!\cdot\!\PP'\Big(\frac1{\xi^2}+\frac1{\xb^2}\Big).
+\end{equation}
+Adding the virtual $2\cdot\frac12\delta Z\,\cN_\LO$, in which $-2N_c\ln\frac{k^+}\Lambda$ turns $\frac1{1-\xi}$ into a plus distribution, the collinear pole is
+\begin{equation}
+-\frac1{\epsilon_{IR}}\frac{\as}{2\pi}\int_0^1\frac{d\xi}{\xi^2}P_{gg}(\xi)\,\cN_\LO(\kk/\xi),\qquad
+P_{gg}=2N_c\Big[\frac{\xi}{(1-\xi)_+}+\frac{1-\xi}\xi+\xi(1-\xi)\Big]+\frac b2\delta(1-\xi).
+\end{equation}
+It is absorbed into the $\overline{\rm MS}$ fragmentation function, giving
+\begin{equation}
+\mu_F^2\frac{\partial}{\partial\mu_F^2}D_{h/g}(z,\mu_F^2)=\frac{\as}{2\pi}\int_z^1\frac{d\xi}\xi\Big[P_{gg}(\xi)D_{h/g}\big(\tfrac z\xi\big)+\sum_{q,\bar q}P_{qg}(\xi)D_{h/q}\big(\tfrac z\xi\big)\Big].
+\end{equation}
+The quark term is supplied by the square of the second term of \eqref{eq:Aq}. For an identified gluon jet the same pole cancels inside the jet cone instead.
+
+\subsection{DGLAP in the projectile}
+No initial-state pole appears, because the emission is off the full charge density: the region $|\z_1-\z_1'|\ll|\rr|\ll|\x-\z_i|$ is cut off by the projectile size. It is nevertheless logarithmic. There the first term of \eqref{eq:A} reduces to WW emission of a parent gluon at $\z_0$ times a splitting, with both daughters crossing. The unmeasured daughter cancels between amplitude and conjugate, so
+\begin{equation}\label{eq:ini}
+\cN\supset\frac{\as}{2\pi}\int_0^1\!d\xi\,\hat P_{gg}(\xi)\,\Big[x_0G^{(0)}(x_0)\Big]_{x_0=x_p/\xi}\!\int\!\frac{d^2R}{4\pi^2}\,e^{-i\kk\cdot\R}\,\vev{D_A(\R)}\,\ln\frac{\X^2}{\R^2},
+\end{equation}
+with $x_0G^{(0)}=\int d^2K\,\frac{g^2}{4\pi^3}\frac{\vev{\rho^a(-\KK)\rho^a(\KK)}}{\KK^2}$, $D_A=\frac{\tr S(\R)S^\dagger(0)}{N_c^2-1}$ and $\X^2$ the typical projectile size. The logarithm $\ln\frac{\X^2}{\R^2}=\ln(\X^2\mu_F^2)+\ln\frac1{\mu_F^2\R^2}$ is one step of DGLAP evolution of the projectile gluon distribution. It becomes large only for $\kk^2$ well above the projectile's own scale, where \eqref{eq:master} goes over to the hybrid formula of \cite{CXY}. In general it is contained in $\mathcal F_{\rm real}$ and should not be subtracted a second time.
+
+\subsection{Coupling renormalisation and running-coupling terms}
+Replacing the bare coupling in \eqref{eq:LO} by $\as(\mu_R^2)\big[1-\frac{\as b}{4\pi\epsilon}\big]$ removes the ultraviolet pole $\frac{\as}{2\pi}\frac b2\frac1{\epsilon_{UV}}$ of $\delta Z$. The remainder is $\frac{\as}{2\pi}\frac b2\ln\frac{\mu_R^2}{\mu_F^2}\cN_\LO$. The $\mu_R$ dependence cancels to this order because $\mu_R^2\partial\as/\partial\mu_R^2=-\frac{b\as^2}{4\pi}$.
+
+The terms that fix the \emph{scale} are in \eqref{eq:V1}. Following \cite{Balitsky,KW}, the running-coupling part is identified from the quark bubble by completing $N_f\to-\frac32b$:
+\begin{equation}\label{eq:rc}
+\cM_3^{\rm rc}=-\frac{3b}2\,\kappa\frac{\as}{2\pi^2}\int_{\x}\rho^a(\x)\int_0^1\!d\xi\int\!\frac{d^2r\;\mathfrak q_i}{\rr^2(\X^2+\xi\xb\rr^2)}\Big[\tr\big(t^eV(\z_1)t^aV^\dagger(\z_2)\big)-\tfrac12S^{ae}(\z)\Big].
+\end{equation}
+The bracket is negligible for $|\rr|$ below the correlation length $1/Q_s$ of the target and tends to $-\frac12S(\z)$ above it, while the weight cuts off at $|\rr|\sim|\X|$. For $|\X|Q_s\gg1$ this gives
+\begin{equation}\label{eq:rclog}
+\cM_3^{\rm rc}\simeq\frac{\as b}{4\pi}\ln(\X^2Q_s^2)\;\cM_1^{\rm cross}.
+\end{equation}
+The momentum-space constant attached to these logarithms is $-\frac{10}9/\frac23=-\frac53$, the usual $\overline{\rm MS}$ factor $e^{-5/3}$ found also in \cite{HK}. The separation into \eqref{eq:rc} and the conformal remainder is a convention; the sum is not.
+
+\section{Finite terms}\label{sec:fin}
+All integrals below are in two transverse dimensions with coupling $\as(\mu_R^2)$, and ``fin'' refers to \eqref{eq:pm}.
+
+\paragraph{(i) Collinear remainder.} Define
+\begin{equation}
+\mathsf n_{mm'}(\R_0)=\frac{\as}{4\pi^4}\int_{\z_0\x\x'}K_m(\x-\z_0)K_{m'}(\x'-\z_0')\vev{\rho^{a'}(\x')\rho^a(\x)}\vev{[S(\z_0)-S(\x)]^{ab}[S(\z_0')-S(\x')]^{a'b}}
+\end{equation}
+at fixed $\z_0-\z_0'=\R_0$, so that $\cN_\LO=\int d^2R_0\,e^{-i\kk\cdot\R_0}\,\mathsf n_{mm}$,
+\begin{equation}\label{eq:Fcoll}
+\boxed{\ \begin{aligned}
+\mathcal F_{\rm coll}=\int_0^1\!\frac{d\xi}{\xi^2}\int d^2R_0\,e^{-i\frac{\kk}\xi\cdot\R_0}\Big\{&P^{\,\rm reg}_{gg}(\xi)\,\ln\frac{c_0^2\,\xi^2}{\mu_F^2\R_0^2}\;\mathsf n_{mm}(\R_0)\\
+&-4N_c\,\xi(1-\xi)\Big(\hat R_{0m}\hat R_{0m'}-\tfrac12\delta_{mm'}\Big)\mathsf n_{mm'}(\R_0)\Big\}
+\end{aligned}\ }
+\end{equation}
+where $P^{\rm reg}_{gg}$ is $P_{gg}$ without its $\delta$-function. The second line comes from the linear polarisation of the parent gluon and has no counterpart at leading logarithm. The $\ln\xi^2$ follows from expanding the $d$-dimensional phase-space factor $\xi^{-2+2\epsilon}$ in $\overline{\rm MS}$. If the pole is subtracted with the two-dimensional factor $\xi^{-2}$ instead, the logarithm is $\ln\frac{c_0^2}{\mu_F^2\R_0^2}$ and the difference is moved into $D_{h/g}$.
+
+\paragraph{(ii) Remaining real terms.} Let $\cA_\Phi$ denote the second term of \eqref{eq:A}. Then
+\begin{equation}\label{eq:Freal}
+\frac{\as}{2\pi}\mathcal F_{\rm real}=\int\!\dz\int_{\z_1\z_1'\z_2}\!\frac{e^{-i\kk\cdot(\z_1-\z_1')}}{4\pi^2}\Big[\vev{\cA^\dagger\cA}-\vev{\cA_\Phi^\dagger\cA_\Phi}+\tfrac12\vev{\cA^\dagger\{\cM_1,\cM_1\}+{\rm h.c.}}\Big]\Big|_{\rm fin}.
+\end{equation}
+The square of $\frac12\{\cM_1,\cM_1\}$ is independent of $\zeta$. It contributes only to the evolution logarithms and has no finite part.
+
+\paragraph{(iii) One-charge virtual terms.}
+\begin{equation}\label{eq:F1}
+\frac{\as}{2\pi}\mathcal F_{1\rho}=\int_{\z\z'}\frac{e^{-i\kk\cdot(\z-\z')}}{4\pi^2}\,2\,{\rm Re}\vev{\cM_1^\dagger(\z')\big[\cM_3^{1\rho}-\tfrac12\delta Z\,\cM_1\big](\z)}\Big|_{\rm fin},
+\end{equation}
+with the explicit integrand \eqref{eq:V1}. It includes the running-coupling part \eqref{eq:rc}.
+
+\paragraph{(iv) Remaining virtual terms.}
+\begin{equation}\label{eq:Fv}
+\frac{\as}{2\pi}\mathcal F_{\rm v}=\int_{\z\z'}\frac{e^{-i\kk\cdot(\z-\z')}}{4\pi^2}\,2\,{\rm Re}\vev{\cM_1^\dagger(\z')\big[\cM_3-\cM_3^{1\rho}\big](\z)}\Big|_{\rm fin},
+\end{equation}
+with $\cM_3$ from \eqref{eq:unit}--\eqref{eq:2rho}. The contribution of emissions without soft-gluon self-interaction can be integrated in closed form, since
+\begin{equation}
+\int\!\dz\,\frac{\p^2}{\p^2+\zeta\kk^2}\Big|_{\rm fin}=\ln\frac{\p^2}{\kk^2},\qquad
+\int\!\dz\,\frac{\zeta\kk^2}{\zeta\kk^2-\p^2+i\epsilon}\Big|_{\rm fin}=-\ln\frac{\p^2}{\kk^2}-i\pi .
+\end{equation}
+It reads, with $\widehat S$ denoting insertion of the Wilson line of the crossing gluon,
+\begin{equation}\label{eq:3fin}
+\begin{aligned}
+w_i(\kk)\int\!d^2p\,w^2(\p)\Big\{&\ln\frac{\p^2}{\kk^2}\big(\rho_Q\widehat S_k-\rt_Q\widehat S_k\widehat S_p\big)[\rho_P,\rho_K]\\
+&+\Big(\ln\frac{\p^2}{\kk^2}+i\pi\Big)[\rt_K,\rt_Q]\big(\widehat S_p\rho_P-\rt_P\big)\Big\},
+\end{aligned}
+\end{equation}
+where $\rho_K=\rho^a(-\kk)$, $\rho_P=\rho^d(-\p)$, $\rho_Q=\rho^d(\p)$. For brevity \eqref{eq:3fin} suppresses the momentum transferred by the Wilson lines: each logarithm and each factor $w$ is evaluated at the momenta on the side of the shock where it arises, which is before the shock for $[\rho_P,\rho_K]$ and after it for $[\rt_K,\rt_Q]$. The commutator part of \eqref{eq:3fin} coming from the second-order kernel is already in $W$ through the $-2k_ip_n/\p^2$ term and must not be counted twice. The $i\pi$ is the phase from on-shell rescattering of the produced gluon on the valence charge.
+
+\section{Checks and their scope}\label{sec:checks}
+The scripts accompanying this draft evaluate the formulas above numerically.
+\begin{center}\small
+\begin{tabular}{p{.5\textwidth}p{.4\textwidth}}\toprule
+Check & Outcome\\\midrule
+\eqref{eq:A}: zero for constant $S$; left/right colour covariance; Bose symmetry (random SU(3) matrices) & exact to $10^{-15}$\\
+\eqref{eq:Tcal} against LM (3.94) & exact to $10^{-15}$\\
+\eqref{eq:A}$\to$\eqref{eq:soft} as $\xb\to0$ and as $\xi\to0$ & difference vanishes linearly\\
+Tensor sums, $\hat P_{gg}$; integrals \eqref{eq:FT}, \eqref{eq:J} & confirmed; traceless part $-\pi/2$ to $10^{-5}$\\
+$67/18$, $13/9$, $b/2$ in Sec.~\ref{sec:1rho} & exact\\
+\eqref{eq:2rho} plus commutator of \eqref{eq:3rho} against LM (3.101), three random kinematic points, two cutoffs & agree to $6\times10^{-5}$ or better\\
+\eqref{eq:Wsoft} and the hard limit of $W$ & confirmed\\
+Ordering in \eqref{eq:3rho}: two spin-$\frac12$ charges coupled to six oscillators, exact diagonalisation & order $\rho^a\rho^d\rho^d$: deviation $8\times10^{-7}$; order $\rho^d\rho^d\rho^a$: deviation $0.29$\\\bottomrule
+\end{tabular}
+\end{center}
+The following have \emph{not} been done and should be before the result is used:
+\begin{itemize}\setlength\itemsep{2pt}
+\item The finite terms (ii)--(iv) have not been evaluated numerically, and convergence of the full sum has been argued from its limits, not demonstrated. Individual sectors contain large-distance and contact ultraviolet pieces that cancel only in the sum and for a colour-neutral projectile, so the subtraction \eqref{eq:pm} should be applied to the combined integrand.
+\item The reduction of the soft and hard limits to $H_{\rm JIMWLK}$ and BFKL uses the operator identities of \cite{KL06}. We checked the limits of the real amplitude and of $W$, not the full real-plus-virtual sum independently.
+\item The dilute--dilute limit has not been compared with the NLO vertex of \cite{BSS}, nor the running-coupling part with \cite{HK}. These are the most stringent remaining tests.
+\end{itemize}
+
+\section{Discussion}\label{sec:disc}
+\paragraph{Accuracy.} Equation~\eqref{eq:master} supplies the $O(\as)$ correction to the production vertex. Full next-to-leading logarithmic accuracy also needs NLO evolution of both sides, for the target the NLO JIMWLK Hamiltonian, LM (2.56)--(2.68).
+\paragraph{Rapidity scheme.} The subtraction \eqref{eq:pm} cuts on $p^+$. Changing the subtraction point from $\zeta=1$ to $\zeta=\zeta_0$ moves $\ln\zeta_0\,[G(0)-G(\infty)]$ between $\cN_\LO$ and the finite terms. A choice such as $\zeta_0\sim\p^2/\kk^2$, which orders lifetimes, would generate the transverse logarithms $\ln\frac{\p^2}{\kk^2}$ seen in \eqref{eq:3fin}. As in NLO BK and in forward production, a fixed cutoff can leave large negative corrections at high $\kk$, and a kinematically constrained evolution is then advisable.
+\paragraph{Powers of the projectile density.} At fixed $\rho=O(1)$ all terms here are of the same order. If $\rho$ is large, the terms with four charges are the first saturation correction in the projectile \cite{CKW,LiSkokov}, and those with two and three charges are genuine $\as$ corrections.
+\paragraph{Outlook.} The natural next steps are the comparison with the known dilute limit and a numerical evaluation with a Gaussian projectile average and a BK-evolved adjoint dipole.
+
+\begin{thebibliography}{99}\small
+\bibitem{LM} M.~Lublinsky and Y.~Mulian, \emph{High energy QCD at NLO: from light-cone wave function to JIMWLK evolution}, arXiv:1610.03453.
+\bibitem{Omega} R.~Radhakrishnan, \emph{Soft gluon wave function and evolution operator in the CGC at next-to-leading order}, arXiv:2607.18373.
+\bibitem{KL06} A.~Kovner and M.~Lublinsky, \emph{One gluon, two gluon: multigluon production via high energy evolution}, arXiv:hep-ph/0609227.
+\bibitem{KovchegovTuchin} Y.~V.~Kovchegov and K.~Tuchin, \emph{Inclusive gluon production in DIS at high parton density}, arXiv:hep-ph/0111362.
+\bibitem{CXY} G.~A.~Chirilli, B.-W.~Xiao and F.~Yuan, \emph{Inclusive hadron productions in pA collisions}, arXiv:1203.6139.
+\bibitem{BSS} J.~Bartels, A.~Sabio~Vera and F.~Schwennsen, \emph{NLO inclusive jet production in $k_T$-factorization}, arXiv:hep-ph/0608154.
+\bibitem{HK} W.~A.~Horowitz and Y.~V.~Kovchegov, \emph{Running coupling corrections to high energy inclusive gluon production}, arXiv:1009.0545.
+\bibitem{CKW} G.~A.~Chirilli, Y.~V.~Kovchegov and D.~E.~Wertepny, \emph{Classical gluon production amplitude for nucleus--nucleus collisions: first saturation correction in the projectile}, arXiv:1501.03106.
+\bibitem{LiSkokov} M.~Li and V.~V.~Skokov, \emph{First saturation correction in high energy proton--nucleus collisions}, parts I--III, arXiv:2102.01594, 2104.01879, 2111.05304.
+\bibitem{Balitsky} I.~Balitsky, \emph{Quark contribution to the small-$x$ evolution of color dipole}, arXiv:hep-ph/0609105.
+\bibitem{KW} Y.~V.~Kovchegov and H.~Weigert, \emph{Triumvirate of running couplings in small-$x$ evolution}, arXiv:hep-ph/0609090.
+\end{thebibliography}
+\end{document}
