@@ -14,3 +14,4 @@ Checks (numpy, scipy, sympy; each runs in under a minute, from inside `checks/`)
 | `check_vertex.py`, `vertex.py` | one-loop vertex in 2-2eps dimensions vs the closed form |
 | `check_soft_coll.py` | soft and collinear limits of q -> q gamma g |
 | `check_ln2.py` | cancellation of ln^2(alpha): pointwise and integrated over the loop momentum |
+| `check_gluon.py` | gluon channel: amplitudes, colour, normalisation, soft fermions; O(eps) terms of the splitting functions (uses the amplitudes in `check_photon_dis.py`, a copy of the DIS check) |
