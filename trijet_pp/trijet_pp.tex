@@ -1,0 +1,537 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsfonts,mathtools,bm}
+\usepackage{booktabs,longtable,array,tikz,xcolor,enumitem}
+\usetikzlibrary{decorations.pathmorphing,decorations.markings}
+\usepackage[colorlinks=true,allcolors=blue!70!black]{hyperref}
+\numberwithin{equation}{section}\allowdisplaybreaks\setlength{\jot}{5pt}
+\setlength{\LTpre}{4pt}\setlength{\LTpost}{8pt}
+\newcommand{\bx}{\bm x}\newcommand{\by}{\bm y}\newcommand{\bz}{\bm z}\newcommand{\bw}{\bm w}
+\newcommand{\bR}{\bm R}\newcommand{\bY}{\bm Y}\newcommand{\bK}{\bm K}\newcommand{\bP}{\bm P}\newcommand{\bk}{\bm k}
+\newcommand{\xb}{\bar{\bm x}}\newcommand{\yb}{\bar{\bm y}}\newcommand{\zb}{\bar{\bm z}}\newcommand{\wb}{\bar{\bm w}}
+\newcommand{\eps}{\varepsilon}\newcommand{\dd}{\mathrm d}\newcommand{\tr}{\mathrm{tr}}\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\cG}{\mathcal G}\newcommand{\cA}{\mathcal A}\newcommand{\cH}{\mathcal H}\newcommand{\cW}{\mathcal W}\newcommand{\cS}{\mathcal S}
+\newcommand{\cQ}{\mathcal Q}\newcommand{\cV}{\mathcal V}\newcommand{\cD}{\mathcal D}\newcommand{\cC}{\mathcal C}\newcommand{\cN}{\mathcal N}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\cas}[2]{(#1|#2)}
+\newcommand{\hsums}[1]{{\small\setlength{\extrarowheight}{4pt}\input{#1}}\addtocounter{table}{-1}}
+\tikzset{gl/.style={decorate,decoration={coil,aspect=0.6,segment length=3pt,amplitude=2pt}},shock/.style={gray!70,line width=4pt}}
+\title{\bfseries Forward trijet production in $pp$ and $pA$ collisions\\ at small $x$ with massive quarks:\\ all partonic channels at leading order}
+\author{[Author list to be completed]}\date{}
+\begin{document}\maketitle
+\begin{abstract}\noindent
+We compute the leading-order cross-section for the production of three partons at forward rapidities in dilute--dense collisions ($pp$ or $pA$ in the hybrid factorisation), for \emph{all} partonic channels: $q\to qgg$, $q\to q\,Q\bar Q$ (including identical flavours), $g\to Q\bar Q g$ and $g\to ggg$, together with their charge conjugates. We follow the method previously used for $\gamma^*_T\to Q\bar Qg$ in DIS: light-cone perturbation theory for the projectile and eikonal scattering off a shock wave, with the full dependence on the quark masses, the longitudinal fractions and the transverse momenta. All channels are written in terms of a single object, the two-step cascade $i\to a+n$, $n\to b+c$, for which the four radial functions of the DIS calculation, with redefined scales, are sufficient; the initial-state scattering of the coloured projectile requires no new function. We perform all helicity and polarisation sums, in closed and factorised form, give the colour correlators at finite and at large $N_c$, and present the cross-section for each channel and for the hadronic collision. In the soft limit we recover the structure of the production JIMWLK evolution, and in the collinear limits the (quasi-)collinear splitting functions of both the initial and the final state. The amplitudes have been verified, including normalisation, against an independent covariant calculation for all channels, masses and colours, and the cross-section against the known $2\to3$ matrix elements.
+\end{abstract}
+\tableofcontents
+\bigskip\hrule
+
+\section{Introduction}\label{sec:intro}
+In a previous work we computed the leading-order (LO) cross-section for $\gamma_T^*+A\to Q\bar Q g+X$ with massive quarks, in the colour glass condensate (CGC) effective theory \cite{DIS}; we refer to it as ``the DIS paper''. Here we carry out the analogous calculation for hadronic collisions. A parton of the dilute projectile proton, with a relatively large longitudinal fraction $x_p$, splits into three partons and scatters off the small-$x$ gluons of the dense target (a proton or a nucleus),
+\begin{equation}
+ p + A \;\to\; j(k_1)+j(k_2)+j(k_3)+X ,
+\end{equation}
+in the hybrid factorisation \cite{DHJ}, via the partonic subprocesses
+\begin{equation}\label{channels}
+\begin{aligned}
+&\text{(I)} & g &\to Q(k_1)\,\bar Q(k_2)\,g(k_3), &\qquad &\text{(II)} & q &\to q(k_1)\,g(k_2)\,g(k_3),\\
+&\text{(III)} & q &\to q(k_1)\,Q(k_2)\,\bar Q(k_3), & &\text{(IV)} & g &\to g(k_1)\,g(k_2)\,g(k_3),
+\end{aligned}
+\end{equation}
+and the channels $\bar q\to\bar qgg$ and $\bar q\to\bar q\,Q\bar Q$, which follow by charge conjugation.
+
+\paragraph{Relation to previous work.} For \emph{massless} quarks, the quark-initiated channels (II) and (III) were computed at large $N_c$ by Iancu and Mulian \cite{IM18,IM20}, and the gluon-initiated channels (I) and (IV) by Caucal, Guerrero Morales and Salazar \cite{CGS} with covariant perturbation theory. The new elements here are: the quark masses, in all the channels where they can appear; a common treatment of all the channels with the light-cone wave function method; the helicity sums, with the instantaneous terms, in a fully explicit and factorised form; the colour correlators at finite $N_c$, including those of the identical-flavour interference; and a direct check against a covariant calculation and against the on-shell $2\to3$ matrix elements. In the massless limit we agree with ref.~\cite{CGS} for each regular and each instantaneous amplitude; the comparison with refs.~\cite{IM18,IM20} is discussed in section~\ref{sec:massless}.
+
+\paragraph{What changes with respect to DIS.} (i) The projectile carries colour and scatters even if it does not split: the ``$-1$'' of the photon problem is replaced by the Wilson line of the incoming parton. (ii) There are new topologies, with a triple-gluon vertex, instantaneous gluon exchange and the four-gluon vertex. (iii) An intermediate gluon carries linear polarisation, which generates a new tensor structure in the cross-section. (iv) The virtuality is absent, $Q^2\to0$, which simplifies the radial functions: many of them become elementary.
+
+\section{Setup}\label{sec:setup}
+\subsection{Hybrid factorisation and kinematics}
+We use $v^\pm=(v^0\pm v^3)/\sqrt2$ and the light-cone gauge $A^+=0$. The projectile parton is a right-mover with momentum $p^+=x_pP^+$ and $\bm p=0$; the target is a shock wave at $x^+=0$. The outgoing partons have
+\begin{equation}
+ k_i^+=z_i\,p^+,\qquad z_1+z_2+z_3=1,\qquad s_i\equiv1-z_i ,
+\end{equation}
+and transverse positions $\bx_1\equiv\bx$, $\bx_2\equiv\by$, $\bx_3\equiv\bz$ in the direct amplitude (DA), with a bar in the complex-conjugate amplitude (CCA). In the notation of the DIS paper, $(z_1,z_2,z_3)=(\zeta,\eta,\xi)$. The centre of energy of the system, which is the transverse position of the incoming parton, is
+\begin{equation}\label{w}
+ \bw=z_1\bx+z_2\by+z_3\bz .
+\end{equation}
+With $S$-matrix elements normalised in the standard way, the cross-section for a parton $i$ of colour representation $R$ ($d_q=N_c$, $d_g=N_c^2-1$) is
+\begin{equation}\label{xsecdef}
+\frac{\dd\sigma^{iA\to123+X}}{\dd^3k_1\dd^3k_2\dd^3k_3}=\frac{1}{2p^+}\,\frac{2\pi\,\delta(p^+-\sum_ik_i^+)}{\prod_{i}(2\pi)^3\,2k_i^+}\;\frac{1}{2d_R}\sum_{\rm hel,\,col}\avg{|\mathcal M|^2},\qquad \dd^3k\equiv\dd k^+\dd^2\bk .
+\end{equation}
+
+\subsection{The outgoing state: three positions of the shock wave}
+We use light-cone perturbation theory \cite{LB}. To the order of interest there are two successive splittings, $i\to n\to f$, and the collision may occur after both of them, between them, or before them. Evolving with the interaction Hamiltonian from $x^+=-\infty$ to $0$ and from $0$ to $+\infty$ gives, up to a common sign,
+\begin{align}\label{state}
+|i\rangle_{f}=\;&|f\rangle\bigg\{\frac{\langle f|\hat S|f'\rangle\,\langle f'|H|n\rangle\langle n|H|i\rangle}{(E_{f'}-E_i)(E_n-E_i)}
+-\frac{\langle f|H|n\rangle\,\langle n|\hat S|n'\rangle\,\langle n'|H|i\rangle}{(E_f-E_n)(E_{n'}-E_i)}
++\frac{\langle f|H|n\rangle\langle n|H|i'\rangle\,\langle i'|\hat S|i\rangle}{(E_f-E_n)(E_f-E_{i'})}\bigg\}\nonumber\\
+&-|f\rangle\bigg\{\frac{\langle f|\hat S|f'\rangle\langle f'|H_{\rm inst}|i\rangle}{E_{f'}-E_i}-\frac{\langle f|H_{\rm inst}|i'\rangle\langle i'|\hat S|i\rangle}{E_f-E_{i'}}\bigg\},
+\end{align}
+where $H_{\rm inst}$ contains the instantaneous quark and gluon exchanges and the four-gluon vertex. The three regular terms are not independent. With $\Delta_1=E_n-E_i$, $\Delta_2=E_f-E_n$ and $E_f-E_i=\Delta_1+\Delta_2$,
+\begin{equation}\label{identity}
+ \frac1{\Delta_1(\Delta_1+\Delta_2)}-\frac1{\Delta_1\Delta_2}+\frac1{\Delta_2(\Delta_1+\Delta_2)}=0 ,
+\end{equation}
+so that the outgoing state vanishes without scattering, and the coefficient of the initial-state scattering is fixed by the other two. If $S_3,S_2,S_1$ denote the Wilson-line operators for the scattering of the three, two and one-parton states, each cascade has the form
+\begin{equation}\label{master-structure}
+ \Psi[\cG]\,\bigl(S_3-S_1\bigr)-\Psi[\cA]\,\bigl(S_2-S_1\bigr),
+\end{equation}
+where $\cG$ and $\cA$ are the radial functions for an emission before and after the collision. This is the structure of the DIS calculation with the replacement $1\to S_1$: \emph{no new function is needed to describe the scattering of the incoming parton}.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[scale=0.92,>=stealth]
+\foreach \X/\sx/\lab in {0/2.6/{$S_3$, weight $\Psi[\mathcal G]$},5.6/1.45/{$S_2$, weight $-\Psi[\mathcal A]$},11.2/0.25/{$S_1$, weight $\Psi[\mathcal A]-\Psi[\mathcal G]$}}{
+\begin{scope}[shift={(\X,0)}]
+\draw[thick](-0.4,0)--(0.8,0) node[midway,above left=-1pt]{$i$};\draw[thick](0.8,0)--(3.4,1.1) node[right]{$a$};\draw[thick](0.8,0)--(2,-0.5) node[midway,below left=-2pt]{$n$};
+\draw[thick](2,-0.5)--(3.4,-0.1) node[right]{$b$};\draw[thick](2,-0.5)--(3.4,-1.1) node[right]{$c$};
+\draw[shock,opacity=.75](\sx,-1.35)--(\sx,1.35);\node at (1.5,-1.85){\lab};
+\end{scope}}
+\end{tikzpicture}
+\caption{The cascade $\cas{a}{bc}$: $i\to a+n$ followed by $n\to b+c$, and the three positions of the shock wave. The lines stand for quarks or gluons.}\label{fig:cascade}
+\end{figure}
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[scale=0.62,every node/.style={font=\scriptsize}]
+\newcommand{\topo}[8]{\begin{scope}[shift={(#1,#2)}]\draw[#3](-0.3,0)--(0.8,0);\draw[#4](0.8,0)--(3,1.1);\draw[#5](0.8,0)--(1.9,-0.5);\draw[#6](1.9,-0.5)--(3,-0.05);\draw[#7](1.9,-0.5)--(3,-1.1);\node at (1.3,-1.75){#8};\end{scope}}
+\topo{0}{0}{gl}{thick}{thick}{thick}{gl}{(I) $\cas1{23}$: $Q|\bar Qg$}
+\topo{4.6}{0}{gl}{thick}{thick}{thick}{gl}{(I) $\cas2{13}$: $\bar Q|Qg$}
+\topo{9.2}{0}{gl}{gl}{gl}{thick}{thick}{(I) $\cas3{12}$: $g|Q\bar Q$}
+\topo{13.8}{0}{thick}{thick}{gl}{thick}{thick}{(III) $\cas1{23}$: $q|Q\bar Q$}
+\topo{0}{-3.6}{thick}{gl}{thick}{thick}{gl}{(II) $\cas2{13}$: $g|qg$}
+\topo{4.6}{-3.6}{thick}{gl}{thick}{thick}{gl}{(II) $\cas3{12}$: $g|qg$}
+\topo{9.2}{-3.6}{thick}{thick}{gl}{gl}{gl}{(II) $\cas1{23}$: $q|gg$}
+\topo{13.8}{-3.6}{gl}{gl}{gl}{gl}{gl}{(IV) $\cas1{23}$ + cyclic}
+\end{tikzpicture}
+\caption{The cascades which contribute to the four channels. Each has three time orderings (figure~\ref{fig:cascade}) and an instantaneous counterpart; the four-gluon vertex of channel (IV) is included in the instantaneous terms.}\label{fig:topologies}
+\end{figure}
+
+\subsection{Elementary vertices}\label{sec:vertices}
+We use the two-component helicity notation of the DIS paper, $\lambda=\pm\frac12$, $\eps^{12}=1$, and
+\begin{equation}
+ \mu^i_{\lambda\lambda'}=\chi^\dagger_\lambda\sigma^3\sigma^i\chi_{\lambda'}=\delta_{\lambda',-\lambda}\bigl[2\lambda\,\delta^{i1}-i\,\delta^{i2}\bigr].
+\end{equation}
+For the splitting of a parton with fraction $b+c$ into partons with fractions $b$ and $c$, the vertices depend only on the relative momentum
+\begin{equation}
+ \bP=\frac{b\,\bk_c-c\,\bk_b}{b+c}.
+\end{equation}
+Stripping coupling, colour matrix and the spinor normalisation ($\sqrt{p^+p'^+}$ for a quark line), they are:
+\begin{align}
+q_\lambda\to q_{\lambda'}(b)\,g_m(c):\quad &\cV^{m}_{\lambda'\lambda}(\bP;b,c)=\delta_{\lambda'\lambda}\bigl[(2b+c)\,\delta^{nm}+2ic\,\eps^{nm}\lambda\bigr]P^n+\frac{c^2\,m}{b+c}\,\mu^m_{\lambda'\lambda},\label{Vq}\\
+\bar q_\lambda\to\bar q_{\lambda'}(b)\,g_m(c):\quad &\overline{\cV}^{m}_{\lambda\lambda'}(\bP;b,c)=\delta_{\lambda\lambda'}\bigl[(2b+c)\,\delta^{mn}+2ic\,\eps^{mn}\lambda\bigr]P^n+\frac{c^2\,m}{b+c}\,\mu^m_{\lambda\lambda'},\label{Va}\\
+g_i\to Q_{\lambda_1}(u)\,\bar Q_{\lambda_2}(1-u):\quad &\cV^{(Q)\,i}_{\lambda_1\lambda_2}(\bk;u)=\delta_{\lambda_1\lambda_2}\bigl[(2u-1)\,\delta^{ij}+2i\,\eps^{ij}\lambda_1\bigr]k^j+m\,\mu^i_{\lambda_1\lambda_2},\label{VQ}\\
+g_i\to g_j(b)\,g_l(c):\quad &\Gamma^{i;jl}(\bP;b,c)=\frac{b+c}{c}\,P^l\delta^{ij}+\frac{b+c}{b}\,P^j\delta^{il}-P^i\delta^{jl},\label{Vg}
+\end{align}
+where in \eqref{VQ} $\bk$ is the relative momentum of the \emph{quark} ($\bk=-\bP$ if $c$ is the antiquark). The first three are those of the DIS paper, with $e\,e_f\delta_{\alpha\beta}\to g\,t^a_{\alpha\beta}$ in \eqref{VQ}. The colour factors are $t^a$, $-t^a$ (acting on the antiquark line) and $if^{abc}$ for $g_a\to g_bg_c$. In the helicity basis every entry of eqs.~\eqref{Vq}--\eqref{Vg} is a monomial (appendix~\ref{app:hel}); this is the origin of the compact form of the final results.
+
+The instantaneous vertices follow from the components $\gamma^+/2k^+$ of the quark propagator and $n^\mu n^\nu/(k^+)^2$ of the gluon propagator, which do not depend on the masses. We include them, together with the four-gluon vertex, directly in the effective vertices of section~\ref{sec:states}.
+
+\subsection{Energy denominators}
+For the cascade $\cas{a}{bc}$ let $\bK=\bk_a-z_a\sum_j\bk_j$ be the relative momentum of the first splitting and $\bP$ that of the second one. Then
+\begin{align}
+ E_n-E_i&=\frac{\bK^2+\epsilon^2}{2z_as_a\,p^+}, & \epsilon^2&=s_a\,m_a^2+z_a\,m_n^2-z_as_a\,m_i^2,\label{eps}\\
+ E_f-E_n&=\frac{s_a\,(\bP^2+\omega^2)}{2z_bz_c\,p^+}, & \omega^2&=\frac{z_c\,m_b^2+z_b\,m_c^2}{s_a}-\frac{z_bz_c}{s_a^2}\,m_n^2,\label{om}
+\end{align}
+and $E_f-E_i$ is their sum. The DIS case is $m_i^2=-Q^2$. For the physical splittings $\epsilon^2,\omega^2\ge0$ always; the values are collected in table~\ref{tab:scales}. We also define
+\begin{equation}
+ a=\frac{z_bz_c}{z_as_a^2},\qquad \cD^2=\sum_{i<j}z_iz_j(\bx_i-\bx_j)^2=z_as_a\bR^2+\frac{z_bz_c}{s_a}\bY^2,\qquad E^2=\sum_j\frac{m_j^2}{z_j}-m_i^2=\frac{\epsilon^2+\omega^2/a}{z_as_a},
+\end{equation}
+where the last two quantities are the same for all the cascades of a given channel, and the transverse separations
+\begin{equation}\label{RY}
+ \bR_{\cas{a}{bc}}=\bx_a-\bx_{bc},\qquad \bY_{\cas{a}{bc}}=\bx_b-\bx_c,\qquad \bx_{bc}\equiv\frac{z_b\bx_b+z_c\bx_c}{z_b+z_c}.
+\end{equation}
+\begin{table}[t]\centering
+\begin{tabular}{llllll}\toprule
+channel & cascade & splittings & $\epsilon$ & $\omega$ & $E^2$\\\midrule
+(I) $g\to Q\bar Qg$ & $\cas1{23}$ & $g\to Q\bar Q$, $\bar Q\to\bar Qg$ & $m$ & $z_3m/s_1$ & $m^2(1/z_1+1/z_2)$\\
+ & $\cas2{13}$ & $g\to \bar QQ$, $Q\to Qg$ & $m$ & $z_3m/s_2$ & \\
+ & $\cas3{12}$ & $g\to gg$, $g\to Q\bar Q$ & $0$ & $m$ & \\\midrule
+(II) $q\to qgg$ & $\cas2{13}$ & $q\to gq$, $q\to qg$ & $z_2m$ & $z_3m/s_2$ & $m^2(1/z_1-1)$\\
+ & $\cas3{12}$ & $q\to gq$, $q\to qg$ & $z_3m$ & $z_2m/s_3$ & \\
+ & $\cas1{23}$ & $q\to qg$, $g\to gg$ & $s_1m$ & $0$ & \\\midrule
+(III) $q\to qQ\bar Q$ & $\cas1{23}$ & $q\to qg$, $g\to Q\bar Q$ & $s_1m$ & $M$ & $m^2(\frac1{z_1}-1)+M^2(\frac1{z_2}+\frac1{z_3})$\\\midrule
+(IV) $g\to ggg$ & all & $g\to gg$, $g\to gg$ & $0$ & $0$ & $0$\\\bottomrule
+\end{tabular}
+\caption{Mass scales of the cascades. In channels (II) and (III) $m$ is the mass of the projectile quark, to be set to zero for a light quark; $M$ is the mass of the produced pair.}\label{tab:scales}
+\end{table}
+
+\section{Radial functions}\label{sec:radial}
+The Fourier transform to coordinate space, $\int\frac{\dd^2\bK}{2\pi}\frac{\dd^2\bP}{2\pi}\,e^{i\bK\cdot\bR-i\bP\cdot\bY}$, is the same as in the DIS paper, with general scales $\epsilon$ and $\omega$. For an emission \emph{before} the collision,
+\begin{equation}\label{G}
+\boxed{\,\cG^{(\alpha\beta)}(\bR,\bY)=\frac{a^\beta}{2z_as_a}\int_0^1\frac{\dd u}{u^{1+\beta}}\left(\frac{A_u}{\Delta_u}\right)^{\!\frac{\alpha+\beta}2}K_{\alpha+\beta}\bigl(\sqrt{A_u\Delta_u}\bigr),\quad A_u=\epsilon^2+\frac{u\,\omega^2}a,\quad\Delta_u=\bR^2+\frac{a\bY^2}u}
+\end{equation}
+with $\alpha,\beta\in\{0,1\}$ the powers of $\bK$ and $\bP$ in the numerator; for an emission \emph{after} the collision,
+\begin{equation}\label{A}
+\cA^{(\alpha\beta)}=\frac1{z_as_a}\,\rho_\alpha(\epsilon,R)\,\rho_\beta(\omega,Y),\qquad \rho_1(\epsilon,R)=\frac{\epsilon K_1(\epsilon R)}{R},\quad\rho_0(\epsilon,R)=K_0(\epsilon R),
+\end{equation}
+and for the instantaneous terms
+\begin{equation}\label{GE}
+ \cG_E=\frac{E\,K_1(E\cD)}{\cD}\;\xrightarrow[E\to0]{}\;\frac1{\cD^2}.
+\end{equation}
+The scattering of the incoming parton involves $\cA^{(\alpha\beta)}-\cG^{(\alpha\beta)}$ and, for the instantaneous terms, $-\cG_E$, by eq.~\eqref{identity}.
+
+\paragraph{Closed forms.} In contrast to DIS, the integral \eqref{G} is elementary whenever one of the scales vanishes. For $\epsilon=0$, which covers the cascade $g|Q\bar Q$ of channel (I) and channel (III) with a massless projectile quark, with $\mathcal Y^2\equiv\bY^2+\bR^2/a=\cD^2/(z_as_a\,a)$,
+\begin{equation}\label{closed1}
+\cG^{(11)}=\frac1{z_as_a\bR^2}\left[\frac{\omega K_1(\omega Y)}Y-\frac{\omega K_1(\omega\mathcal Y)}{\mathcal Y}\right],\qquad
+\cG^{(10)}=\frac1{z_as_a\bR^2}\Bigl[K_0(\omega Y)-K_0(\omega\mathcal Y)\Bigr].
+\end{equation}
+The first term in each bracket is $\cA^{(11)}$, $\cA^{(10)}$ for $\epsilon=0$, so that the initial-state weight $\cA-\cG$ is just the second term. For $\omega=0$, which covers the cascade $q|gg$ of channel (II), with $\mathcal R^2=\bR^2+a\bY^2=\cD^2/(z_as_a)$,
+\begin{equation}\label{closed2}
+\cG^{(11)}=\frac1{z_as_a\bY^2}\,\frac{\epsilon K_1(\epsilon\mathcal R)}{\mathcal R},\qquad \cG^{(01)}=\frac1{z_as_a\bY^2}\,K_0(\epsilon\mathcal R).
+\end{equation}
+The functions $\cG^{(0\beta)}$ for $\epsilon=0$ and $\cG^{(\alpha0)}$ for $\omega=0$ are not needed: they multiply a mass which vanishes. For massless partons only
+\begin{equation}\label{massless}
+ \cG^{(11)}=\frac1{\bY^2\cD^2},\qquad \cA^{(11)}=\frac1{z_as_a\,\bR^2\bY^2},\qquad \cG_E=\frac1{\cD^2}
+\end{equation}
+survive: all Bessel functions disappear. The one-parameter integral \eqref{G} is only needed for the two cascades of channel (I) with a massive emitter, and in channels (II) and (III) for a massive projectile quark.
+
+\section{The three-parton component of the outgoing state}\label{sec:states}
+For each channel the outgoing state of a parton with quantum numbers $i$ is
+\begin{align}\label{outstate}
+|i(p^+,\bw)\rangle_{123}=\frac{g^2p^+}{2(2\pi)^4}&\int_{\bx,\by,\bz}\int\!\dd z_1\dd z_2\dd z_3\,\delta\Bigl(1-\sum_iz_i\Bigr)\sqrt{\kappa}\;\delta^{(2)}(\bw-z_1\bx-z_2\by-z_3\bz)\nonumber\\
+&\times\sum_{c}\Bigl\{\Psi_c[\cG]\bigl(S_3^{c}-S_1^{c}\bigr)-\Psi_c[\cA]\bigl(S_2^{c}-S_1^{c}\bigr)\Bigr\}\;|1(\bx)\,2(\by)\,3(\bz)\rangle ,
+\end{align}
+where $c$ runs over the cascades of figure~\ref{fig:topologies}, and
+\begin{equation}\label{kappa}
+ \kappa_{\rm I}=\frac1{z_3},\qquad\kappa_{\rm II}=\frac1{z_2z_3},\qquad\kappa_{\rm III}=1,\qquad\kappa_{\rm IV}=\frac1{z_1z_2z_3}.
+\end{equation}
+The effective vertices $\Psi_c[F]$ are linear functionals of $F=\{F^{(11)},F^{(10)},F^{(01)},F^{(00)},F_E\}$, with $F_E=\cG_E$ for $F=\cG$ and $F_E=0$ for $F=\cA$. They are obtained from a momentum-space numerator $N_c(\bK,\bP)$ and an instantaneous coefficient $I_c$ by the substitution
+\begin{equation}\label{subst}
+\bigl\{K^jP^n,\;K^j,\;P^n,\;1\bigr\}\;\to\;\bigl\{R^jY^nF^{(11)},\;iR^jF^{(10)},\;-iY^nF^{(01)},\;F^{(00)}\bigr\},\qquad \Psi_c=N_c\big|_{\eqref{subst}}+I_c\,F_E .
+\end{equation}
+We now list $N_c$, $I_c$ and the Wilson-line structures. $V$ and $U$ are Wilson lines in the fundamental and in the adjoint representation. $S_2^c$ and $S_1^c$ are \emph{always} the coincidence limits of $S_3^c$ for $\bx_b,\bx_c\to\bx_{bc}$ and $\bx,\by,\bz\to\bw$; we write them explicitly for clarity.
+
+\subsection{Channel (I): \texorpdfstring{$g\to Q\bar Qg$}{g -> Q Qbar g}}
+Incoming gluon: polarisation $i$, colour $a$; final gluon: polarisation $r$, colour $c$; quark and antiquark helicities $\lambda_1$, $\lambda_2$ (sum over $\lambda'$, $l$ understood).
+\begin{align}
+N_{\cas1{23}}&=-z_1\,\cV^{(Q)i}_{\lambda_1\lambda'}(\bK;z_1)\,\overline\cV^{r}_{\lambda'\lambda_2}(\bP;z_2,z_3), & I_{\cas1{23}}&=\frac{z_1z_2z_3}{s_1}\bigl(\delta^{ir}+2i\eps^{ir}\lambda_1\bigr)\delta_{\lambda_1\lambda_2},\nonumber\\
+N_{\cas2{13}}&=z_2\,\cV^{r}_{\lambda_1\lambda'}(\bP;z_1,z_3)\,\cV^{(Q)i}_{\lambda'\lambda_2}(-\bK;s_2), & I_{\cas2{13}}&=-\frac{z_1z_2z_3}{s_2}\bigl(\delta^{ir}-2i\eps^{ir}\lambda_1\bigr)\delta_{\lambda_1\lambda_2},\nonumber\\
+N_{\cas3{12}}&=2z_3^2s_3\,\Gamma^{i;rl}(-\bK;z_3,s_3)\,\cV^{(Q)l}_{\lambda_1\lambda_2}\bigl(-\bP;\tfrac{z_1}{s_3}\bigr), & I_{\cas3{12}}&=-\frac{2z_1z_2z_3(1+z_3)}{s_3^2}\,\delta^{ir}\delta_{\lambda_1\lambda_2}.\label{NI}
+\end{align}
+The first two are the antiquark and quark emissions of the DIS paper at $Q=0$. The Wilson-line structures are
+\begin{equation}\label{SI}
+\begin{array}{l@{\quad}l@{\quad}l@{\quad}l}
+ & S_3 & S_2 & S_1\\
+\cas1{23}: & U^{cb}(\bz)\,V(\bx)\,t^at^b\,V^\dagger(\by) & V(\bx)\,t^a\,V^\dagger(\bx_{23})\,t^c & U^{ba}(\bw)\,t^bt^c\\
+\cas2{13}: & U^{cb}(\bz)\,V(\bx)\,t^bt^a\,V^\dagger(\by) & t^c\,V(\bx_{13})\,t^a\,V^\dagger(\by) & U^{ba}(\bw)\,t^ct^b\\
+\cas3{12}: & U^{cb}(\bz)\,V(\bx)\,[t^a,t^b]\,V^\dagger(\by) & if^{abd}\,U^{cb}(\bz)\,U^{ed}(\bx_{12})\,t^e & U^{ba}(\bw)\,[t^b,t^c]
+\end{array}
+\end{equation}
+
+\subsection{Channel (II): \texorpdfstring{$q\to qgg$}{q -> q g g}}
+Final gluons: $(j,b)$ at $\by$ and $(r,c)$ at $\bz$; helicities $\lambda$ (incoming) and $\lambda_1$ (outgoing).
+\begin{align}
+N_{\cas2{13}}&=z_2\,\cV^{r}_{\lambda_1\lambda'}(\bP;z_1,z_3)\,\cV^{j}_{\lambda'\lambda}(\bK;s_2,z_2), & I_{\cas2{13}}&=-\frac{z_1z_2z_3}{s_2}\bigl(\delta^{jr}-2i\eps^{jr}\lambda_1\bigr)\delta_{\lambda_1\lambda},\nonumber\\
+N_{\cas3{12}}&=z_3\,\cV^{j}_{\lambda_1\lambda'}(\bP;z_1,z_2)\,\cV^{r}_{\lambda'\lambda}(\bK;s_3,z_3), & I_{\cas3{12}}&=-\frac{z_1z_2z_3}{s_3}\bigl(\delta^{jr}+2i\eps^{jr}\lambda_1\bigr)\delta_{\lambda_1\lambda},\nonumber\\
+N_{\cas1{23}}&=\frac{2z_1z_2z_3}{s_1}\,\cV^{i}_{\lambda_1\lambda}(-\bK;z_1,s_1)\,\Gamma^{i;jr}(\bP;z_2,z_3), & I_{\cas1{23}}&=-\frac{2z_1z_2z_3(z_3-z_2)}{s_1^2}\,\delta^{jr}\delta_{\lambda_1\lambda},\label{NII}
+\end{align}
+\begin{equation}\label{SII}
+\begin{array}{l@{\quad}l@{\quad}l@{\quad}l}
+ & S_3 & S_2 & S_1\\
+\cas2{13}: & U^{bb'}(\by)U^{cc'}(\bz)\,V(\bx)\,t^{c'}t^{b'} & U^{bb'}(\by)\,t^c\,V(\bx_{13})\,t^{b'} & t^ct^b\,V(\bw)\\
+\cas3{12}: & U^{bb'}(\by)U^{cc'}(\bz)\,V(\bx)\,t^{b'}t^{c'} & U^{cc'}(\bz)\,t^b\,V(\bx_{12})\,t^{c'} & t^bt^c\,V(\bw)\\
+\cas1{23}: & U^{bb'}(\by)U^{cc'}(\bz)\,V(\bx)\,[t^{b'},t^{c'}] & if^{dbc}\,U^{de}(\bx_{23})\,V(\bx)\,t^e & [t^b,t^c]\,V(\bw)
+\end{array}
+\end{equation}
+
+\subsection{Channel (III): \texorpdfstring{$q\to qQ\bar Q$}{q -> q Q Qbar}}
+There is one cascade, $\cas1{23}$, with the pair of mass $M$ at $\by$ (quark) and $\bz$ (antiquark):
+\begin{align}
+N&=z_1\,\cV^{i}_{\lambda_1\lambda}(-\bK;z_1,s_1)\big|_m\;\cV^{(Q)i}_{\lambda_2\lambda_3}\bigl(-\bP;\tfrac{z_2}{s_1}\bigr)\big|_M,\qquad I=-\frac{4z_1z_2z_3}{s_1^2}\,\delta_{\lambda_1\lambda}\delta_{\lambda_2\lambda_3},\label{NIII}\\
+S_3&=V(\bx)t^e\otimes V(\by)t^eV^\dagger(\bz),\qquad S_2=U^{de}(\bx_{23})\,V(\bx)t^e\otimes t^d,\qquad S_1=t^eV(\bw)\otimes t^e .\label{SIII}
+\end{align}
+If the pair has the flavour of the projectile, the amplitude must be antisymmetrised in the two final quarks: one subtracts the same expression with $(k_1,\lambda_1,\bx,\text{colour})\leftrightarrow(k_2,\lambda_2,\by,\text{colour})$, that is, the cascade $\cas2{13}$.
+
+\subsection{Channel (IV): \texorpdfstring{$g\to ggg$}{g -> g g g}}
+The cascades are $\cas1{23}$, $\cas2{31}$ and $\cas3{12}$. With $(a,b,c)$ cyclic, incoming polarisation and colour $(i,d)$ and final ones $(j_1,j_2,j_3)$, $(c_1,c_2,c_3)$,
+\begin{align}
+N_{\cas{a}{bc}}&=4z_a^2z_bz_c\,\Gamma^{i;j_al}(-\bK;z_a,s_a)\,\Gamma^{l;j_bj_c}(\bP;z_b,z_c),\nonumber\\
+I_{\cas{a}{bc}}&=-z_1z_2z_3\Bigl[\varkappa_a\,\delta^{ij_a}\delta^{j_bj_c}-\delta^{ij_b}\delta^{j_cj_a}+\delta^{ij_c}\delta^{j_aj_b}\Bigr],\qquad
+\varkappa_a\equiv\frac{(1+z_a)(z_c-z_b)}{s_a^2},\label{NIV}\\
+S_3^{\cas{a}{bc}}&=\prod_{k=1}^3U^{c_kc_k'}(\bx_k)\;(if^{dc_a'e})(if^{ec_b'c_c'}),\nonumber\\
+S_2^{\cas{a}{bc}}&=if^{gc_bc_c}\,U^{ge}(\bx_{bc})\,U^{c_ac_a'}(\bx_a)\,if^{dc_a'e},\qquad
+S_1^{\cas{a}{bc}}=(if^{ec_ag})(if^{gc_bc_c})\,U^{ed}(\bw).\label{SIV}
+\end{align}
+In $I$ the first term is the instantaneous gluon and the other two come from the four-gluon vertex, whose colour structure we have distributed over the three cascades; as in ref.~\cite{CGS}, the quartic vertex behaves as an instantaneous term.
+
+\section{Colour structure}\label{sec:colour}
+\subsection{Definitions}
+For two cascades $c$ (in the DA) and $c'$ (in the CCA) of the same channel we define the $S$-matrix, normalised to the number of colours of the projectile but not to unity, and the combination which enters the cross-section,
+\begin{align}
+\cS_{cc'}(\bx,\by,\bz;\xb,\yb,\zb)&\equiv\frac1{d_R}\avg{\Tr\bigl[S_3^c(\bx,\by,\bz)\,S_3^{c'\dagger}(\xb,\yb,\zb)\bigr]},\label{Scc}\\
+\cW_{cc'}(\bx,\by,\bz;\xb,\yb,\zb)&\equiv\cS_{cc'}(\bx,\by,\bz;\xb,\yb,\zb)-\cS_{cc'}(\bx,\by,\bz;\wb,\wb,\wb)\nonumber\\
+&\quad-\cS_{cc'}(\bw,\bw,\bw;\xb,\yb,\zb)+\cS_{cc'}(\bw,\bw,\bw;\wb,\wb,\wb).\label{Wcc}
+\end{align}
+This replaces eq.~(4.4) of the DIS paper. The structures with $S_2$ follow from the coincidence limits $\bx_b,\bx_c\to\bx_{bc}$, in the DA and/or in the CCA. We use the dipole, the quadrupole and the general single-trace correlator
+\begin{gather}
+ S(\bx,\by)=\frac{\tr[V(\bx)V^\dagger(\by)]}{N_c},\qquad \cQ(\bx_1,\bx_2,\bx_3,\bx_4)=\frac{\tr[V_1V_2^\dagger V_3V_4^\dagger]}{N_c},\nonumber\\ \cC(\bx_1,\dots,\bx_{2n})=\frac{\tr[V_1V_2^\dagger\cdots V_{2n-1}V_{2n}^\dagger]}{N_c},\qquad V_i\equiv V(\bx_i).
+\end{gather}
+Below these denote the \emph{operators}; the average $\avg{\cdots}$ over the target field acts on the whole expression.
+
+\subsection{Finite \texorpdfstring{$N_c$}{Nc}}
+Using $U^{ab}(\bx)t^b=V^\dagger(\bx)t^aV(\bx)$ and the Fierz identity we find, exactly in $N_c$, for channel~(I)
+\begin{align}
+\cS_{\cas1{23}\cas1{23}}&=\tfrac{N_c^3}{4(N_c^2-1)}\Bigl\langle S(\bx,\xb)S(\zb,\bz)\cQ(\bz,\by,\yb,\zb)+\tfrac1{N_c^4}\cQ(\bx,\by,\yb,\xb)\nonumber\\&\hspace{4em}-\tfrac1{N_c^2}\bigl[\cQ(\bz,\by,\yb,\zb)\cQ(\bx,\bz,\zb,\xb)+S(\bx,\xb)S(\yb,\by)\bigr]\Bigr\rangle,\nonumber\\
+\cS_{\cas2{13}\cas2{13}}&=\tfrac{N_c^3}{4(N_c^2-1)}\Bigl\langle S(\yb,\by)S(\bz,\zb)\cQ(\bx,\bz,\zb,\xb)+\tfrac1{N_c^4}\cQ(\bx,\by,\yb,\xb)\nonumber\\&\hspace{4em}-\tfrac1{N_c^2}\bigl[\cQ(\bz,\by,\yb,\zb)\cQ(\bx,\bz,\zb,\xb)+S(\bx,\xb)S(\yb,\by)\bigr]\Bigr\rangle,\nonumber\\
+\cS_{\cas1{23}\cas2{13}}&=\tfrac{N_c}{4(N_c^2-1)}\Bigl\langle\cC(\bx,\zb,\bz,\by,\yb,\bz,\zb,\xb)-S(\yb,\by)S(\bx,\xb)\nonumber\\&\hspace{4em}-\cQ(\bz,\by,\yb,\zb)\cQ(\bx,\bz,\zb,\xb)+\tfrac1{N_c^2}\cQ(\bx,\by,\yb,\xb)\Bigr\rangle,\label{colI}
+\end{align}
+for channel (II)
+\begin{align}
+\cS_{\cas2{13}\cas2{13}}&=\tfrac{N_c^2}4\Bigl\langle S(\by,\yb)\cQ(\bz,\by,\yb,\zb)\cQ(\bx,\bz,\zb,\xb)+\tfrac1{N_c^4}S(\bx,\xb)\nonumber\\&\hspace{4em}-\tfrac1{N_c^2}\bigl[S(\by,\yb)\cQ(\bx,\by,\yb,\xb)+S(\bz,\zb)\cQ(\bx,\bz,\zb,\xb)\bigr]\Bigr\rangle,\nonumber\\
+\cS_{\cas3{12}\cas3{12}}&=\cS_{\cas2{13}\cas2{13}}\big|_{\by\leftrightarrow\bz,\,\yb\leftrightarrow\zb},\nonumber\\
+\cS_{\cas2{13}\cas3{12}}&=\tfrac14\Bigl\langle\cC(\bx,\bz,\zb,\yb,\by,\zb,\bz,\by,\yb,\xb)-S(\bz,\zb)\cQ(\bx,\bz,\zb,\xb)\nonumber\\&\hspace{4em}-S(\by,\yb)\cQ(\bx,\by,\yb,\xb)+\tfrac1{N_c^2}S(\bx,\xb)\Bigr\rangle,\label{colII}
+\end{align}
+and for channel (III), for the direct term and for the interference with the exchange term of identical flavours,
+\begin{align}
+\cS_{\rm dir}&=\tfrac{N_c}4\Bigl\langle S(\by,\yb)\cQ(\bx,\bz,\zb,\xb)\nonumber\\&\hspace{4em}-\tfrac1{N_c^2}\bigl[\cC(\bx,\bz,\zb,\yb,\by,\xb)+\cC(\bx,\yb,\by,\bz,\zb,\xb)-S(\bx,\xb)\cQ(\by,\bz,\zb,\yb)\bigr]\Bigr\rangle,\nonumber\\
+\cS_{\rm ex}&=\tfrac14\Bigl\langle\cC(\bx,\bz,\zb,\yb,\by,\xb)-S(\by,\yb)\cQ(\bx,\bz,\zb,\xb)\nonumber\\&\hspace{4em}-S(\bx,\xb)\cQ(\by,\bz,\zb,\yb)+\tfrac1{N_c^2}\cC(\bx,\yb,\by,\bz,\zb,\xb)\Bigr\rangle.\label{colIII}
+\end{align}
+The remaining correlators follow from the Jacobi identity. Since $S_3^{\cas3{12}}=S_3^{\cas1{23}}-S_3^{\cas2{13}}$ in channel (I) and $S_3^{\cas1{23}}=S_3^{\cas3{12}}-S_3^{\cas2{13}}$ in channel (II),
+\begin{align}
+\text{(I):}\quad&\cS_{\cas1{23}\cas3{12}}=\cS_{\cas1{23}\cas1{23}}-\cS_{\cas1{23}\cas2{13}},\qquad \cS_{\cas2{13}\cas3{12}}=\cS_{\cas2{13}\cas1{23}}-\cS_{\cas2{13}\cas2{13}},\nonumber\\
+&\cS_{\cas3{12}\cas3{12}}=\cS_{\cas1{23}\cas1{23}}+\cS_{\cas2{13}\cas2{13}}-\cS_{\cas1{23}\cas2{13}}-\cS_{\cas2{13}\cas1{23}},\label{jac}\\
+\text{(II):}\quad&\cS_{\cas2{13}\cas1{23}}=\cS_{\cas2{13}\cas3{12}}-\cS_{\cas2{13}\cas2{13}},\qquad \cS_{\cas3{12}\cas1{23}}=\cS_{\cas3{12}\cas3{12}}-\cS_{\cas3{12}\cas2{13}},\nonumber\\
+&\cS_{\cas1{23}\cas1{23}}=\cS_{\cas2{13}\cas2{13}}+\cS_{\cas3{12}\cas3{12}}-\cS_{\cas2{13}\cas3{12}}-\cS_{\cas3{12}\cas2{13}},\nonumber
+\end{align}
+with $\cS_{c'c}(X;\bar X)=\cS_{cc'}(\bar X;X)^*$.
+
+For channel (IV) we use $(if^{dc_ae})(if^{ec_bc_c})=2\,\tr\bigl([t^d,t^{c_a}][t^{c_b},t^{c_c}]\bigr)$. The $U(1)$ parts of the Fierz identities cancel in products of structure constants, so that the correlators are sums over pairs of colour orderings $\sigma=(\sigma_1\sigma_2\sigma_3)$ of the final gluons,
+\begin{equation}\label{colIV}
+\cS_{cc'}=\frac4{N_c^2-1}\sum_{\sigma,\sigma'}\alpha_c(\sigma)\,\alpha_{c'}(\sigma')\,\avg{D_{\sigma\sigma'}},\qquad
+\begin{array}{c|cccccc}
+\sigma&123&231&312&321&213&132\\\hline
+\alpha_{\cas1{23}}&+1&-1&0&+1&0&-1\\
+\alpha_{\cas2{31}}&0&+1&-1&0&-1&+1\\
+\alpha_{\cas3{12}}&-1&0&+1&-1&+1&0
+\end{array}
+\end{equation}
+where $D_{\sigma\sigma'}$ is $\tr[t^dV^\dagger_{\sigma_1}t^{e_1}V_{\sigma_1}V^\dagger_{\sigma_2}t^{e_2}V_{\sigma_2}V^\dagger_{\sigma_3}t^{e_3}V_{\sigma_3}]$, with $e_k$ the colour of gluon $\sigma_k$, times the complex conjugate for $\sigma'$ and the barred coordinates, contracted with $t^d_{ij}t^d_{kl}\to\frac12\delta_{il}\delta_{jk}$ for each of the four gluons. This is exact in $N_c$. The six diagonal terms have four colour loops,
+\begin{equation}\label{Dss}
+D_{\sigma\sigma}=\frac{N_c^4}{16}\,S(\xb_{\sigma_1},\bx_{\sigma_1})\,\cQ(\bx_{\sigma_1},\bx_{\sigma_2},\xb_{\sigma_2},\xb_{\sigma_1})\,\cQ(\bx_{\sigma_2},\bx_{\sigma_3},\xb_{\sigma_3},\xb_{\sigma_2})\,S(\bx_{\sigma_3},\xb_{\sigma_3}),
+\end{equation}
+and the thirty others have two, hence are suppressed by $1/N_c^2$.
+
+\subsection{Large \texorpdfstring{$N_c$}{Nc}}
+At large $N_c$ the averages factorise and only the first term survives in the diagonal correlators:
+\begin{align}
+\text{(I):}\quad&\cS_{\cas1{23}\cas1{23}}\simeq\tfrac{N_c}4\,S(\bx,\xb)S(\zb,\bz)\cQ(\bz,\by,\yb,\zb),\nonumber\\&\cS_{\cas2{13}\cas2{13}}\simeq\tfrac{N_c}4\,S(\yb,\by)S(\bz,\zb)\cQ(\bx,\bz,\zb,\xb),\nonumber\\
+\text{(II):}\quad&\cS_{\cas2{13}\cas2{13}}\simeq\tfrac{N_c^2}4\,S(\by,\yb)\cQ(\bz,\by,\yb,\zb)\cQ(\bx,\bz,\zb,\xb),\nonumber\\
+\text{(III):}\quad&\cS_{\rm dir}\simeq\tfrac{N_c}4\,S(\by,\yb)\cQ(\bx,\bz,\zb,\xb),\nonumber\\
+\text{(IV):}\quad&\cS_{cc'}\simeq\tfrac{4}{N_c^2}\sum_\sigma\alpha_c(\sigma)\alpha_{c'}(\sigma)\,D_{\sigma\sigma},\label{largeN}
+\end{align}
+while $\cS_{\cas1{23}\cas2{13}}$ in (I), $\cS_{\cas2{13}\cas3{12}}$ in (II) and $\cS_{\rm ex}$ in (III) are suppressed relative to these, by $1/N_c^2$ in (I) and (II) and by $1/N_c$ in (III). The interferences with the cascades which contain a triple-gluon vertex are \emph{not} suppressed; at large $N_c$ they follow from eq.~\eqref{jac}. Everything is thus expressed through dipoles and quadrupoles, and with the Gaussian approximation for $\cQ$, eq.~(4.11) of the DIS paper \cite{DMXY,IT}, through the dipole alone. The case without scattering, $V\to1$, gives the colour factors of table~\ref{tab:colour}.
+\begin{table}[t]\centering
+\small\setlength{\tabcolsep}{5pt}\begin{tabular}{lccl}\toprule
+channel & diagonal (abelian) & diagonal (triple-gluon) & off-diagonal\\\midrule
+(I) & $C_F/2$ & $N_c/2$ & $-\frac1{4N_c}$ for $\cas1{23}\cas2{13}$\\ & & & $+\frac{N_c}4$ for $\cas1{23}\cas3{12}$,\; $-\frac{N_c}4$ for $\cas2{13}\cas3{12}$\\[3pt]
+(II) & $C_F^2$ & $N_cC_F$ & $-\frac{C_F}{2N_c}$ for $\cas2{13}\cas3{12}$\\ & & & $-\frac{N_cC_F}2$ for $\cas2{13}\cas1{23}$,\; $+\frac{N_cC_F}2$ for $\cas3{12}\cas1{23}$\\[3pt]
+(III) & $C_F/2$ & --- & $-\frac{C_F}{2N_c}$ (exchange)\\
+(IV) & --- & $N_c^2$ & $-N_c^2/2$\\\bottomrule
+\end{tabular}
+\caption{Values of $\cS_{cc'}$ in the absence of scattering.}\label{tab:colour}
+\end{table}
+
+\section{The trijet cross-section}\label{sec:xsec}
+\subsection{Master formula}
+Inserting the outgoing state in eq.~\eqref{xsecdef} and using $g^4=(4\pi)^2\alpha_s^2$, we obtain for every channel
+\begin{equation}\label{master}
+\boxed{\begin{aligned}
+\frac{\dd\sigma^{iA\to123+X}}{\dd^3k_1\dd^3k_2\dd^3k_3}=\;&\frac{\alpha_s^2\,\kappa}{2(2\pi)^{10}(p^+)^2}\,\delta\bigl(p^+-k_1^+-k_2^+-k_3^+\bigr)\int_{\bx,\by,\bz,\xb,\yb,\zb}e^{-i\bk_1\cdot(\bx-\xb)-i\bk_2\cdot(\by-\yb)-i\bk_3\cdot(\bz-\zb)}\\
+\times\sum_{c,c'}\Bigl\{&\cH_{cc'}[\cG_c;\bar\cG_{c'}]\,\cW_{cc'}(X;\bar X)-\cH_{cc'}[\cA_c;\bar\cG_{c'}]\,\cW_{cc'}(X_c;\bar X)\\
+-\,&\cH_{cc'}[\cG_c;\bar\cA_{c'}]\,\cW_{cc'}(X;\bar X_{c'})+\cH_{cc'}[\cA_c;\bar\cA_{c'}]\,\cW_{cc'}(X_c;\bar X_{c'})\Bigr\}
+\end{aligned}}
+\end{equation}
+with $X=(\bx,\by,\bz)$ and $X_c$ the same set with $\bx_b,\bx_c\to\bx_{bc}$, for instance $X_{\cas1{23}}=(\bx,\bx_{23},\bx_{23})$. The factor $1/2$ is the average over the helicity of the incoming parton; the colour average is included in $\cS_{cc'}$. The off-diagonal terms come in pairs, $\cH_{c'c}\cW_{c'c}$ being the complex conjugate of $\cH_{cc'}\cW_{cc'}$ after $X\leftrightarrow\bar X$, so that they can be written as twice a real part. The helicity sums are
+\begin{equation}\label{Hdef}
+ \cH_{cc'}[F;\bar F]=\sum_{\rm helicities,\;polarisations}\Psi_c[F](\bR_c,\bY_c)\,\Psi^*_{c'}[\bar F](\bar\bR_{c'},\bar\bY_{c'}) .
+\end{equation}
+The remaining ingredient is the explicit form of $\cH_{cc'}$. For the no-flip term the most convenient invariants are
+\begin{align}
+\mathcal I_\mp&\equiv(\bR\cdot\bar\bR)(\bY\cdot\bar\bY)\mp(\bR\times\bar\bR)(\bY\times\bar\bY),\nonumber\\
+\mathcal I_T&\equiv(\bR\cdot\bY)(\bar\bR\cdot\bar\bY)+(\bR\cdot\bar\bY)(\bar\bR\cdot\bY)-(\bR\cdot\bar\bR)(\bY\cdot\bar\bY),\label{inv}
+\end{align}
+with $\bR\times\bar\bR=\eps^{ij}R^i\bar R^j$. In terms of the azimuthal angles they are $\cos[(\phi_R-\phi_{\bar R})\pm(\phi_Y-\phi_{\bar Y})]$ and $\cos(\phi_R+\phi_{\bar R}-\phi_Y-\phi_{\bar Y})$, times the four moduli. $\mathcal I_-$ and $\mathcal I_+$ measure whether the two emissions rotate in the same or in the opposite sense; $\mathcal I_T$ requires an interference between the two helicities of an intermediate gluon, i.e.\ its linear polarisation (or an interference between different cascades).
+
+In the tables below the first column gives the structure and the second one its coefficient; $\cH_{cc'}$ is the sum over the rows of the products of the two. $(\bR,\bY)$ are the vectors \eqref{RY} of the cascade $c$, $(\bar\bR,\bar\bY)$ those of $c'$, and $F$, $\bar F$ the corresponding radial functions. The terms with $F_E$ vanish for $F=\cA$.
+
+\subsection{Channel (I): \texorpdfstring{$g\to Q\bar Qg$}{g -> Q Qbar g}}
+The helicity sums, for quarks of mass $m$, are
+\hsums{generated/gQQg.tex}
+The entries $\cH_{\cas1{23}\cas1{23}}$, $\cH_{\cas2{13}\cas2{13}}$ and $\cH_{\cas1{23}\cas2{13}}$ coincide with eqs.~(4.15), (4.17) and (4.20) of the DIS paper, after multiplication by $\zeta^2$, $\eta^2$ and $-\zeta\eta$ and with $\bR_{\cas2{13}}=-\widetilde\bR$; the entries with $\cas3{12}$ are new.
+
+\subsection{Channel (II): \texorpdfstring{$q\to qgg$}{q -> q g g}}
+For a projectile quark of mass $m$,
+\hsums{generated/qgg.tex}
+For a light projectile quark only the rows $F^{(11)}\bar F^{(11)}$, $F^{(11)}\bar F_E$, $F_E\bar F^{(11)}$ and $F_E\bar F_E$ remain. The sums for $\cas3{12}$ follow from those for $\cas2{13}$ by exchanging the two gluons, $2\leftrightarrow3$, under which $\bY_{\cas1{23}}$ and the colour factor of $\cas1{23}$ change sign.
+
+\subsection{Channel (III): \texorpdfstring{$q\to qQ\bar Q$}{q -> q Q Qbar}}
+For different flavours there is a single term,
+\hsums{generated/qQQ.tex}
+with $\cW_{\rm dir}$. For identical flavours, with $M=m$, the sum over cascades in eq.~\eqref{master} is
+\begin{equation}\label{ident}
+\cH_{\cas1{23}\cas1{23}}\cW_{\rm dir}+\bigl(1\leftrightarrow2\bigr)-\bigl[\cH_{\cas1{23}\cas2{13}}\,\cW_{\rm ex}+\text{c.c.}(X\leftrightarrow\bar X)\bigr],
+\end{equation}
+where the coincidence limits in $\cW_{\rm ex}$ are $\by,\bz\to\bx_{23}$ in the DA and $\xb,\zb\to\xb_{13}$ in the CCA, and
+\hsums{generated/qQQex.tex}
+
+\subsection{Channel (IV): \texorpdfstring{$g\to ggg$}{g -> g g g}}
+By Bose symmetry two sums suffice; with $\varkappa_a$ defined in eq.~\eqref{NIV},
+\hsums{generated/ggg.tex}
+All the others follow by cyclic permutations of $(1,2,3)$ (and $\cH_{\cas1{23}\cas3{12}}$ from $\cH_{\cas3{12}\cas1{23}}$ by exchanging DA and CCA). The combination $1+z_1^4+z_2^4+z_3^4$ in the coefficients of $\mathcal I_-$ is the generalisation of the numerator $1+z^4+(1-z)^4$ of the splitting function $P_{gg}$ to three gluons.
+
+\subsection{Hadronic cross-section}
+In the hybrid factorisation $\dd\sigma^{pA}=\sum_i\int\dd x_p\,f_i(x_p,\mu^2)\,\dd\sigma^{iA}$, with $f_i$ the parton distributions of the projectile proton. With the rapidities $y_j$, $k_j^+=m_{\perp j}e^{y_j}/\sqrt2$, $\dd k_j^+=k_j^+\dd y_j$, the $\delta$-function fixes $x_p$ and
+\begin{equation}\label{hadronic}
+\boxed{\begin{aligned}
+\frac{\dd\sigma^{pA\to3j+X}}{\prod_{j=1}^3\dd y_j\,\dd^2\bk_j}=\;&\frac{\alpha_s^2}{2(2\pi)^{10}}\,z_1z_2z_3\Bigl\{x_pg(x_p,\mu^2)\Bigl[\sum_Q\kappa_{\rm I}\,\Sigma^{Q\bar Qg}+\kappa_{\rm IV}\,\Sigma^{ggg}\Bigr]\\
+&+\sum_{f}\bigl[x_pq_f(x_p,\mu^2)+x_p\bar q_f(x_p,\mu^2)\bigr]\Bigl[\kappa_{\rm II}\,\Sigma^{qgg}+\sum_{Q}\kappa_{\rm III}\,\Sigma^{qQ\bar Q}\Bigr]\Bigr\}
+\end{aligned}}
+\end{equation}
+where $\Sigma$ is the integral over the six transverse coordinates in eq.~\eqref{master}, with the phases included, and
+\begin{equation}
+ x_p=\frac1{\sqrt s}\sum_jm_{\perp j}\,e^{y_j},\qquad z_j=\frac{m_{\perp j}e^{y_j}}{\sum_im_{\perp i}e^{y_i}},\qquad x_g=\frac1{\sqrt s}\sum_jm_{\perp j}\,e^{-y_j}.
+\end{equation}
+The Wilson-line correlators are evaluated at the scale $x_g\ll1$, which is small, with $x_p$ not small, for forward jets. For the antiquark one replaces $V\to V^*$ in the correlators; $\cH$ is unchanged. In eq.~\eqref{hadronic} the assignment of the momenta to the parton species is that of eq.~\eqref{channels}. For jets which are not identified one sums over the assignments to distinct partons; for identical final partons eq.~\eqref{master} is the inclusive density, normalised to $n!$ times the exclusive cross-section, so that an integral over the whole phase space must be divided by $2!$ in channel (II) and for identical quarks in channel (III), and by $3!$ in channel (IV). For $pp$ collisions the target average is that of a dense proton, at an impact parameter integrated over its transverse area.
+
+\subsection{Momentum-space amplitude in the dilute regime}\label{sec:dilute}
+Expanding the Wilson lines to first order in the target field gives the amplitude for one-gluon exchange, with momentum transfer $\bm q=\bk_1+\bk_2+\bk_3$ and colour $d$. With $\Phi_c[\cG]=N_cf_1+s_aI_c\,g$ and $\Phi_c[\cA]=N_cf_2$,
+\begin{equation}\label{fs}
+f_2=\frac1{z_as_a(\bK^2+\epsilon^2)(\bP^2+\omega^2)},\quad g=\frac1{z_as_a^2(\bP^2+\omega^2)+z_bz_c(\bK^2+\epsilon^2)},\quad f_1=\frac{s_a\,g}{\bK^2+\epsilon^2},
+\end{equation}
+($I_c$ as defined in section~\ref{sec:states}, which multiplies $\cG_E$, the transform of $s_ag$), one has
+\begin{align}\label{dilute}
+\mathcal M^d\propto\sum_c\Bigl\{&\sum_{j=1}^3\Phi_c[\cG]\big|_{\bk_j\to\bk_j-\bm q}\,T^d_{(j)}-\Phi_c[\cA]\big|_{\bk_a\to\bk_a-\bm q}T^d_{(a)}\nonumber\\
+&-\Phi_c[\cA]\big|_{\bk_n\to\bk_n-\bm q}T^d_{(n)}+\bigl(\Phi_c[\cA]-\Phi_c[\cG]\bigr)T^d_{(i)}\Bigr\},
+\end{align}
+where $T^d_{(j)}$ is the colour generator acting on the parton $j$ of the cascade. In each term the relative momentum of a splitting is the one at the time when it occurs: in the first sum both splittings precede the scattering, in the $\cA$ terms only the first one does, and in the last term both follow it, so that $\bK=\bk_a-z_a\bm q$ and $\bP$ is built with the final momenta. This is the impact factor for $k_\perp$-factorisation in all channels, with quark masses. For $\bm q\to0$ it gives the on-shell $2\to3$ matrix elements (appendix~\ref{app:checks}).
+
+\section{The massless limit and comparison with previous results}\label{sec:massless}
+For $m,M\to0$ only the $F^{(11)}$ and $F_E$ rows of the tables survive, with the rational functions \eqref{massless}. The structure of the cross-section is then transparent: for a cascade in which the three partons scatter,
+\begin{equation}
+ \Psi_c[\cG]=\frac1{\cD^2}\Bigl[N_c^{jn}\,\frac{R^jY^n}{\bY^2}+I_c\Bigr],\qquad \Psi_c[\cA]=\frac{N_c^{jn}}{z_as_a}\,\frac{R^jY^n}{\bR^2\,\bY^2},
+\end{equation}
+that is, the regular terms differ only by the factor $z_as_a\bR^2/\cD^2$.
+\begin{itemize}[leftmargin=1.4em]
+\item \emph{Gluon-initiated channels.} We compared numerically each helicity amplitude of ref.~\cite{CGS}: the three regular and three instantaneous amplitudes of $g\to q\bar qg$, the three regular amplitudes of $g\to ggg$ and the two combinations in which the instantaneous and quartic terms are collected there. All of them agree, with the same global constant and including the relative signs.
+\item \emph{Quark-initiated channels.} The structure of the results of refs.~\cite{IM18,IM20} is the same as ours, in the large-$N_c$ limit and for $m=0$. For $q\to qq\bar q$, with all $S$-matrices normalised to unity in the absence of scattering, our prefactor is $\alpha_s^2C_F/[4(2\pi)^{10}(p^+)^2]$ per flavour (eq.~\eqref{master} with $\cS_{\rm dir}\to C_F/2$), whereas the cross-section for this channel in the arXiv version of ref.~\cite{IM20} has $C_F/2$ in place of $C_F/4$. Our normalisation is the one required by collinear factorisation: it reproduces the leading-order $q\to qg$ cross-section, on which both calculations agree, times $\frac{\alpha_s}{2\pi}T_R[u^2+(1-u)^2]$ with $T_R=\frac12$ (section~\ref{sec:coll}). We have not identified the origin of this factor 2, which we quote from the arXiv source; it should be clarified before a quantitative use of either result. For $q\to qgg$ the overall factor $C_F^2/2$ of ref.~\cite{IM20} agrees with ours; we have not compared the full kernel of that channel term by term.
+\end{itemize}
+
+\section{Soft and collinear limits}\label{sec:limits}
+We need the leading-order dijet cross-sections in the same notation. For $i\to1+2$ with $\bm r=\bx-\by$ and $\epsilon$ from eq.~\eqref{eps},
+\begin{align}\label{LO}
+\frac{\dd\sigma_{\rm LO}^{iA\to12+X}}{\dd^3k_1\dd^3k_2}&=\frac{\alpha_s\,\kappa_{\rm LO}}{2(2\pi)^6p^+}\,\delta(p^+-k_1^+-k_2^+)\int_{\bx,\by,\xb,\yb}e^{-i\bk_1\cdot(\bx-\xb)-i\bk_2\cdot(\by-\yb)}\,\cH_{\rm LO}\,\cW_{\rm LO},\\
+\cH_{\rm LO}&=4\Bigl[c_1\,\frac{\bm r\cdot\bar{\bm r}}{r\,\bar r}\,\epsilon^2K_1(\epsilon r)K_1(\epsilon\bar r)+c_0\,m^2K_0(\epsilon r)K_0(\epsilon\bar r)\Bigr],\nonumber
+\end{align}
+\begin{center}\begin{tabular}{lccccc}\toprule
+ & $\kappa_{\rm LO}$ & $c_1$ & $c_0$ & $\epsilon$ & no-scattering colour factor\\\midrule
+$q\to q(1)g(2)$ & $1/z_2$ & $1+z_1^2$ & $z_2^4$ & $z_2m$ & $C_F$\\
+$g\to Q(1)\bar Q(2)$ & $1$ & $z_1^2+z_2^2$ & $1$ & $m$ & $1/2$\\
+$g\to g(1)g(2)$ & $1/(z_1z_2)$ & $1+z_1^4+z_2^4$ & $0$ & $0$ & $N_c$\\\bottomrule
+\end{tabular}\end{center}
+where $\cW_{\rm LO}$ is built as in eq.~\eqref{Wcc} from the two-parton operator $S_{\rm LO}(\bx,\by)$ and the initial one $S_i(\bw)$.
+
+\subsection{Soft gluon: production JIMWLK}\label{sec:soft}
+Let the gluon $3$ be soft, $z_3\to0$, at fixed transverse coordinates. In the cascades in which it is emitted last, $\cD^2\to z_1z_2\bm r^2$ and $\cG,\cA\to$ the same limit, so that they contribute through $S_3-S_2$; in the cascade $\cas3{12}$, in which it is emitted first, $\cG$ is suppressed by $z_3$ with respect to $\cA\propto1/z_3$, so that it contributes through $-(S_2-S_1)$. The sum over the cascades becomes
+\begin{align}\label{soft}
+\sum_c\Bigl\{\cdots\Bigr\}\;\to\;2\,\psi_{\rm LO}(\bm r)\,\Bigl\{&\sum_{j=1,2}\frac{(\bx_j-\bz)^m}{(\bx_j-\bz)^2}\Bigl[U^{cb}(\bz)\,S_{\rm LO}(\bx,\by)\,T^b_{(j)}-T^c_{(j)}\,S_{\rm LO}(\bx,\by)\Bigr]\nonumber\\
+&-\frac{(\bw-\bz)^m}{(\bw-\bz)^2}\Bigl[U^{cb}(\bz)\,S_i(\bw)\,T^b_{(i)}-T^c_{(i)}\,S_i(\bw)\Bigr]\Bigr\}.
+\end{align}
+(In the last line the LO splitting operator, which acts after the collision, is understood.) This is the action on the LO amplitude $S_{\rm LO}(\bx,\by)-S_i(\bw)$ of the generator of the emission of a soft gluon: each charge present at the time of the collision, including the incoming parton, radiates with a mass-independent Weizs\"acker--Williams kernel before and after it, and $T_{(j)}$ is the colour charge of that parton. The cross-section factorises as in eq.~(8.9) of the DIS paper,
+\begin{equation}
+\frac{\dd\sigma}{\dd^3k_1\dd^3k_2\dd^3k_3}\bigg|_{z_3\to0}=\frac{4\alpha_s}{(2\pi)^4z_3p^+}\int_{\bz,\zb}e^{-i\bk_3\cdot(\bz-\zb)}\;\bigl\{\cdots\bigr\}_{\rm DA}\bigl\{\cdots\bigr\}^\dagger_{\rm CCA}\otimes\dd\sigma_{\rm LO},
+\end{equation}
+where $\{\cdots\}$ is the curly bracket on the right-hand side of eq.~\eqref{soft}, which replaces the LO Wilson-line structure in the integrand of eq.~\eqref{LO}. This is the ``production'' version of the JIMWLK Hamiltonian acting on the LO dijet cross-section \cite{KL,ITprod}. Integrated over $\bk_3$ it gives the real part of the B--JIMWLK evolution of the correlators in $\cW_{\rm LO}$. The masses enter only through $\psi_{\rm LO}$. A soft \emph{quark} does not produce a leading logarithm $\dd z/z$. In channels (II) and (IV) the other gluons give analogous contributions.
+
+\subsection{Collinear limits}\label{sec:coll}
+There are now two types of collinear limits, in contrast with DIS.
+
+\paragraph{Final state.} When $b$ and $c$ are nearly collinear, $|\bP|$ is small, $\bY$ is large, and only $\cH[\cA;\bar\cA]$ contributes. Integrating over $\bY$ and $\bar\bY$, and over the azimuth of $\bP$ (which removes the $\mathcal I_T$ term for an intermediate gluon), we find
+\begin{equation}\label{collfin}
+\frac{\dd\sigma^{iA\to abc}}{\dd^3k_a\dd^3k_b\dd^3k_c}\;\to\;\frac{\dd\sigma_{\rm LO}^{iA\to an}}{\dd^3k_a\dd^3k_n}\;\frac{\alpha_s}{2\pi^2}\,\frac{1}{s_ap^+}\,\frac{P_{n\to b}(u,\bP^2)}{\bP^2+\omega^2},\qquad u=\frac{z_b}{s_a},\quad k_n=k_b+k_c .
+\end{equation}
+
+\paragraph{Initial state.} When $a$ is nearly collinear to the beam, $|\bk_a|$ is small and $\bR$ is large. Then $\cG$ and $\cA$ coincide and $S_1$ drops out: the parton $a$ does not interact, and the parton $n$, with fraction $s_a$, initiates the LO process $n\to bc$,
+\begin{equation}\label{collini}
+\frac{\dd\sigma^{iA\to abc}}{\dd^3k_a\dd^3k_b\dd^3k_c}\;\to\;\frac{\alpha_s}{2\pi^2}\,\frac{P_{i\to a}(z_a,\bk_a^2)}{p^+\,(\bk_a^2+\epsilon^2)}\;\frac{\dd\sigma^{nA\to bc}_{\rm LO}(k_n^+=s_ap^+)}{\dd^3k_b\dd^3k_c}.
+\end{equation}
+For massless partons this logarithmic divergence is absorbed in the DGLAP evolution of the parton distribution $f_n$ of the projectile.
+
+In both cases the masses are taken to be of the order of the small relative momentum (quasi-collinear limit). The splitting functions are
+\begin{align}
+P_{q\to g}&=C_F\Bigl[\frac{1+(1-u)^2}u-\frac{2u(1-u)m^2}{\bP^2+u^2m^2}\Bigr],& P_{q\to q}(u)&=P_{q\to g}(1-u),\nonumber\\
+P_{g\to Q}&=T_R\Bigl[u^2+(1-u)^2+\frac{2u(1-u)m^2}{\bP^2+m^2}\Bigr],& P_{g\to g}&=2N_c\Bigl[\frac u{1-u}+\frac{1-u}u+u(1-u)\Bigr],\label{split}
+\end{align}
+which are the quasi-collinear ones \cite{CDT}. That this must be the case in all the channels can be read off the tables. Denoting by $h_\mp$ the coefficients of $\mathcal I_\mp$ in $\cH_{cc}$, and by a hat the massless splitting functions without colour factor, all the direct terms satisfy
+\begin{equation}\label{universal}
+\boxed{\;\kappa\,\frac{h_-+h_+}{(z_as_a)^2}=\frac{8}{s_a}\,\hat P_{i\to a}(z_a)\,\hat P_{n\to b}\Bigl(\frac{z_b}{s_a}\Bigr)\;}
+\end{equation}
+with the same constant for the eight cascades of figure~\ref{fig:topologies}. The four DGLAP splitting functions appear in table~\ref{tab:coll}.
+\begin{table}[t]\centering
+\begin{tabular}{llll}\toprule
+cascade & channel & initial-state collinear & final-state collinear\\\midrule
+$Q|\bar Qg$ & (I) & $P_{g\to Q}$, then $\bar Q\to\bar Qg$ & $g\to Q\bar Q$, then $P_{q\to g}$\\
+$g|Q\bar Q$ & (I) & $P_{g\to g}$, then $g\to Q\bar Q$ & $g\to gg$, then $P_{g\to Q}$\\
+$g|qg$ & (II) & $P_{q\to g}$, then $q\to qg$ & $q\to qg$, then $P_{q\to g}$\\
+$q|gg$ & (II) & $P_{q\to q}$, then $g\to gg$ & $q\to qg$, then $P_{g\to g}$\\
+$q|Q\bar Q$ & (III) & $P_{q\to q}$, then $g\to Q\bar Q$ & $q\to qg$, then $P_{g\to Q}$\\
+$g|gg$ & (IV) & $P_{g\to g}$, then $g\to gg$ & $g\to gg$, then $P_{g\to g}$\\\bottomrule
+\end{tabular}
+\caption{Leading-order dijet process and splitting function in the two collinear limits of each cascade.}\label{tab:coll}
+\end{table}
+
+\section{Domain of validity}\label{sec:validity}
+\textbf{Exact ingredients:} the kinematics of the three partons and the quark masses; all the tree-level graphs, including the instantaneous and quartic ones; the multiple scattering, to all orders in $gA^-$; the colour algebra, in eqs.~\eqref{colI}--\eqref{colIV}.
+
+\noindent\textbf{Approximations:} (1) LO in $\alpha_s$; as a contribution to dijet production, this is the real part of the NLO correction, without the virtual terms. (2) The eikonal approximation, $x_g\ll1$. (3) The dilute--dense hybrid factorisation: the projectile is a collinear parton, which requires $x_p\not\ll1$, i.e.\ forward rapidities. For $pp$ collisions it also requires that the target proton is dense at the relevant scale; for a dilute target the results reduce to $k_\perp$-factorisation (section~\ref{sec:dilute}). Double-parton scattering is not included. (4) Final-state partons must be converted to jets, with a jet definition that removes the soft and collinear regions of section~\ref{sec:limits}. (5) A massive projectile quark is meaningful in a scheme with a heavy-quark distribution or an intrinsic one; $q\to qgg$ with $m\ne0$ then overlaps with $g\to Q\bar Qg$ in the collinear region, and the overlap must be subtracted. For light projectile quarks one sets $m=0$. (6) Optional: the large-$N_c$ limit \eqref{largeN} and the Gaussian approximation.
+
+The coherent cross-section of section 5 of the DIS paper has no direct analogue here. There, the $Q\bar Qg$ state can be a colour singlet, like the photon, and its amplitude can be averaged over the target field before squaring. Here the projectile and the final state are coloured, and the averaged amplitude contains only correlators of non-singlet sets of Wilson lines, which vanish for a homogeneous target after resummation of the infrared region. We therefore do not present an elastic contribution.
+
+\section{Conclusions}
+We have computed the leading-order cross-section for forward trijet production in dilute--dense collisions, for all partonic channels and with massive quarks. The final results are the master formula \eqref{master} and its hadronic version \eqref{hadronic}, with the radial functions of section~\ref{sec:radial}, the colour correlators of section~\ref{sec:colour} and the helicity sums tabulated in section~\ref{sec:xsec}. The calculation shows that the structure found in DIS is general: every channel is a sum of two-step cascades, described by the same four radial functions, with the Wilson line of the projectile in place of unity. Natural continuations are the integration over one parton, which gives the real NLO corrections to heavy-quark and light dijets in $pA$; the back-to-back (TMD) limit; and the numerical evaluation in the Gaussian approximation.
+
+\appendix
+\section{Vertices in the helicity basis}\label{app:hel}
+With the gluon polarisation vectors $\bm\epsilon_h=(1,ih)/\sqrt2$, $h=\pm1$, the quark helicity $\sigma=2\lambda=\pm1$ and $V_\pm\equiv V^1\pm iV^2$ for a transverse vector, the vertices \eqref{Vq}--\eqref{Vg}, contracted with $\bm\epsilon_h$ for an incoming and $\bm\epsilon^*_h$ for an outgoing gluon, are
+\begin{equation}
+\renewcommand{\arraystretch}{1.5}
+\begin{array}{l@{\quad}l@{\quad}l}
+q_\sigma\to q_{\sigma'}(b)\,g_h(c): & \sigma'=\sigma: & \sqrt2\,P_{-h}\times\{(b+c)\text{ if }h=\sigma;\;\;b\text{ if }h=-\sigma\}\\
+ & \sigma'=-\sigma: & -\sqrt2\,\sigma\,\frac{c^2m}{b+c}\,\delta_{h,\sigma}\\
+\bar q_\sigma\to\bar q_{\sigma'}(b)\,g_h(c): & \sigma'=\sigma: & \sqrt2\,P_{-h}\times\{b\text{ if }h=\sigma;\;\;(b+c)\text{ if }h=-\sigma\}\\
+ & \sigma'=-\sigma: & \sqrt2\,\sigma\,\frac{c^2m}{b+c}\,\delta_{h,-\sigma}\\
+g_h\to Q_{\sigma_1}(u)\,\bar Q_{\sigma_2}(1-u): & \sigma_2=\sigma_1: & \sqrt2\,k_h\times\{u\text{ if }h=\sigma_1;\;\;-(1-u)\text{ if }h=-\sigma_1\}\\
+ & \sigma_2=-\sigma_1: & \sqrt2\,\sigma_1m\,\delta_{h,\sigma_1}\\
+g_h\to g_{h_1}(b)\,g_{h_2}(c): & (h_1,h_2)=(h,h): & \frac{(b+c)^2}{\sqrt2\,bc}\,P_{-h}\\
+ & (h,-h),\;(-h,h): & \frac{b}{\sqrt2\,c}\,P_h,\quad\frac c{\sqrt2\,b}\,P_h\\
+ & (-h,-h): & 0
+\end{array}
+\end{equation}
+Here $\sigma_2$ and the labels of the antiquark follow the convention of the DIS paper, in which the no-flip term is $\delta_{\lambda_1\lambda_2}$; the physical helicity of the antiquark is opposite. Since each entry is a monomial, each coefficient $h_-$, $h_+$, $h_T$ is a sum of at most four monomials in $z_i$ and $s_i$.
+
+\section{Summary of the checks}\label{app:checks}
+The programs are in the directory \texttt{trijet\_pp/checks}.
+\begin{enumerate}[leftmargin=1.6em]
+\item \emph{Amplitudes} (\texttt{check\_amplitude.py}). For all four channels, massless and massive, for random momenta, fractions and colour vectors of $SU(3)$ and all 16 helicity configurations, the one-gluon-exchange amplitude \eqref{dilute} was compared with a covariant calculation: colour-dressed Berends--Giele recursion with the full light-cone gauge propagators, including the four-gluon vertex, and Dirac spinors. This tests the three time orderings, the instantaneous and quartic terms, the mass terms, the colour factors and all the relative signs. The largest relative deviation is $3\times10^{-14}$, with the same overall constant in all channels, equal to the one expected.
+\item \emph{Normalisation} (\texttt{check\_onshell.py}). For $\bm q\to0$, averaged over its direction, the colour- and helicity-summed square of the massless amplitude reproduces $\sum|\mathcal M_{2\to3}|^2$ for $gg\to ggg$, $gg\to q\bar qg$ and $qg\to qgg$ computed from the Parke--Taylor amplitudes \cite{PT,MP}, with ratio $1.000000$ including the absolute normalisation. (Channel (III) is normalised by check 1, which has the same constant, and by eq.~\eqref{universal}.)
+\item \emph{Radial functions} (\texttt{check\_limits.py}). The representation \eqref{G} satisfies the differential equations that follow from its definition, $(-\nabla_R^2+\epsilon^2)\cG^{(00)}=\cG_E$ and the relations between the four functions; the closed forms \eqref{closed1}--\eqref{massless} agree with it numerically.
+\item \emph{Helicity sums} (\texttt{sums.py}, \texttt{helicity.py}, \texttt{make\_tables.py}). Computed twice, by a symbolic tensor decomposition and from the helicity amplitudes. The tables are generated by the program, and the same symbolic expressions were evaluated numerically against the direct sums over helicities, with deviations below $2\times10^{-14}$. The entries common with DIS agree with the DIS paper.
+\item \emph{Colour} (\texttt{check\_colour.py}). Eqs.~\eqref{colI}--\eqref{Dss} were compared with the defining traces, with adjoint Wilson lines, for random $SU(N)$ matrices (channels (I)--(III) for $N=2,3,4$, channel (IV) for $N=3$), and the coincidence limits of $S_3$ with the explicit $S_2$ and $S_1$.
+\item \emph{Limits} (\texttt{check\_limits.py}). Eq.~\eqref{soft} was verified for random smooth Wilson-line fields for massless partons, and eq.~\eqref{universal} and the massive functions \eqref{split} symbolically.
+\item \emph{Literature} (\texttt{check\_literature.py}). Comparison with ref.~\cite{CGS}, see section~\ref{sec:massless}.
+\end{enumerate}
+What has \emph{not} been done: a numerical evaluation of the cross-section, and an independent check of the second and higher orders in the target field (they are fixed by the eikonal exponentiation).
+
+\begin{thebibliography}{99}\small
+\bibitem{DIS} [Authors to be completed], ``Trijet production with massive quarks in DIS at small $x$: light-cone wave function, cross-section and high-energy limits,'' [reference to be completed].
+\bibitem{IM18} E.~Iancu and Y.~Mulian, ``Forward trijet production in proton--nucleus collisions,'' arXiv:1809.05526 [hep-ph].
+\bibitem{IM20} E.~Iancu and Y.~Mulian, ``Forward dijets in proton--nucleus collisions at next-to-leading order: the real corrections,'' JHEP 03 (2021) 005, arXiv:2009.11930 [hep-ph].
+\bibitem{CGS} P.~Caucal, M.~Guerrero Morales and F.~Salazar, ``Forward trijet production in proton--nucleus collisions: gluon-initiated channel,'' arXiv:2604.07509 [hep-ph].
+\bibitem{LB} G.~P.~Lepage and S.~J.~Brodsky, ``Exclusive processes in perturbative quantum chromodynamics,'' Phys. Rev. D 22 (1980) 2157.
+\bibitem{DHJ} A.~Dumitru, A.~Hayashigaki and J.~Jalilian-Marian, ``The color glass condensate and hadron production in the forward region,'' Nucl. Phys. A 765 (2006) 464, arXiv:hep-ph/0506308.
+\bibitem{KL} A.~Kovner and M.~Lublinsky, ``One gluon, two gluon: multigluon production via high energy evolution,'' JHEP 11 (2006) 083, arXiv:hep-ph/0609227.
+\bibitem{ITprod} E.~Iancu and D.~N.~Triantafyllopoulos, ``JIMWLK evolution for multi-particle production in Langevin form,'' JHEP 11 (2013) 067, arXiv:1307.1559 [hep-ph].
+\bibitem{DMXY} F.~Dominguez, C.~Marquet, B.-W.~Xiao and F.~Yuan, ``Universality of unintegrated gluon distributions at small $x$,'' Phys. Rev. D 83 (2011) 105005, arXiv:1101.0715 [hep-ph].
+\bibitem{IT} E.~Iancu and D.~N.~Triantafyllopoulos, ``JIMWLK evolution in the Gaussian approximation,'' JHEP 04 (2012) 025, arXiv:1112.1104 [hep-ph].
+\bibitem{CDT} S.~Catani, S.~Dittmaier and Z.~Tr\'ocs\'anyi, ``One-loop singular behaviour of QCD and SUSY QCD amplitudes with massive partons,'' Phys. Lett. B 500 (2001) 149, arXiv:hep-ph/0011222.
+\bibitem{PT} S.~J.~Parke and T.~R.~Taylor, ``Amplitude for $n$-gluon scattering,'' Phys. Rev. Lett. 56 (1986) 2459.
+\bibitem{MP} M.~L.~Mangano and S.~J.~Parke, ``Multi-parton amplitudes in gauge theories,'' Phys. Rept. 200 (1991) 301, arXiv:hep-th/0509223.
+\end{thebibliography}
+\end{document}

@@ -43,3 +43,9 @@ constraint that prevents over-subtracting it.
   every soft limit, and the full algebraic assembly.
 
 Sources in `trijet/pdf/`; index in [`trijet/README.md`](trijet/README.md).
+
+## `trijet_pp/` — LO forward trijets in pp / pA, all partonic channels, massive quarks
+
+- **[`trijet_pp/trijet_pp.pdf`](trijet_pp/trijet_pp.pdf)** — `g → QQ̄g`, `q → qgg`, `q → qQQ̄` and `g → ggg` in
+  dilute-dense scattering: outgoing states, colour at finite `N_c`, helicity sums, partonic and hadronic
+  cross-sections, soft and collinear limits. Index and checks in [`trijet_pp/README.md`](trijet_pp/README.md).
