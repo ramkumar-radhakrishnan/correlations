@@ -36,13 +36,16 @@ Run from `checks/` (needs `numpy`, `scipy`, `sympy`); every script takes about a
 | `check_colour.py` | finite-`N_c` colour formulas against explicit SU(N) matrices |
 | `check_limits.py` | radial functions, soft-gluon limit, collinear limits |
 | `check_literature.py` | massless gluon channels against arXiv:2604.07509 |
+| `check_iancu_mulian.py` | massless quark channels against arXiv:2009.11930, including the factor 2 |
 
 Not done: numerical evaluation of the cross-section.
 
 ## Open points
 
-- The `q -> q q qbar` prefactor is half of the one in the arXiv source of arXiv:2009.11930. The one here
-  satisfies the collinear `g -> Q Qbar` limit; the origin of the difference is not identified.
+- Differences from Iancu-Mulian, JHEP 03 (2021) 005 (sec. 7 of the paper, `check_iancu_mulian.py`): their
+  `q -> q q qbar` prefactor (3.27) is twice what their own state (3.10) gives; their instantaneous
+  `q -> q q qbar` term (3.11) is half of the correct one; their `q -> q g g` helicity sums (3.41), (3.48) lack an
+  `eps eps` term. Worth confirming with the authors.
 - In the DIS paper, eq. (2.3), third line: the instantaneous term needs a minus sign to be consistent with
   eqs. (2.12) and (3.19). The final DIS results are not affected.
 - Author list and the reference to the DIS paper are placeholders.
