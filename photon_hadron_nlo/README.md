@@ -20,3 +20,17 @@ Checks (numpy, scipy, sympy; each runs in under a minute, from inside `checks/`)
 | `check_soft_coll.py` | soft and collinear limits of q -> q gamma g |
 | `check_ln2.py` | cancellation of ln^2(alpha): pointwise and integrated over the loop momentum |
 | `check_gluon.py` | gluon channel: amplitudes, colour, normalisation, soft fermions; O(eps) terms of the splitting functions (uses the amplitudes in `check_photon_dis.py`, a copy of the DIS check) |
+
+## Numerics (`numerics/`)
+
+Observed-quark channel only, large N_c. Needs `CT18NLO` and `NNFF10_PIsum_nlo` from
+`https://lhapdfsets.web.cern.ch/current/<set>.tar.gz`, saved as `<set>.tgz` in the directory given by `PDFDIR`.
+
+| script | purpose |
+|---|---|
+| `nlo.py` | partonic virtual and real terms |
+| `bkevol.py` | running-coupling BK solver and dipole tables |
+| `scan.py dphi`, `pt`, `rap`, `closure` | hadronic cross-section (about 1-2 min each on 4 cores); results in `out_*.json` |
+| `plot.py` | the figure of the paper |
+| `hadron.py` | form with the full subtraction (xi_f = 1) and a Gaussian dipole: negative, for comparison |
+| `test_pointwise.py`, `test_nlo.py`, `test_mc.py`, `test_bk_limit.py` | tests |

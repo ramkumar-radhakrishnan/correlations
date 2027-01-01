@@ -1112,6 +1112,40 @@ In $\mathcal{G}_4$ the dipoles $S(\bm{x}_f-\bar{\bm{x}})$ and $S(\bm{x}_q-\bm{x}
 \end{align}
 In D2 the original quark and the antiquark are then in a colour singlet and receive no net momentum from the target.
 
+\section{Numerical evaluation}
+\label{sec:numerics}
+The directory \texttt{numerics/} evaluates the channel with an observed quark at large $N_c$, where $C_F\to N_c/2$.
+
+\paragraph{The analytic integration.} $F(\bm{l})$ depends only on $|\bm{l}|$ and is normalised to one. The function $\bm{l}/\bm{l}^2$ is the electric field of a point charge in two dimensions. Gauss's theorem for the radial charge density $F$ gives
+\begin{equation}
+\bm{C}(\bm{b})\equiv\int{\rm d}^2\bm{l}\,F(\bm{l}-\bm{b})\,\frac{\bm{l}}{\bm{l}^2}=\frac{\bm{b}}{\bm{b}^2}\int_{|\bm{l}|<|\bm{b}|}{\rm d}^2\bm{l}\,F(\bm{l})\,.
+\end{equation}
+It applies to every crossing graph, because in each of them one momentum enters only through one vertex and one massless denominator:
+\begin{itemize}
+\item A1, B1, D1: $\bm\lambda$ enters only in $e^j/D_1=-\xi w\,e^j(\bm\lambda)/\bm\lambda^2$. At fixed $\bm\lambda'$ the kick is $\bm{l}_g=\bm\lambda'-\bm\lambda$, and the correlator gives $F(\bm{l}-\bm{l}_g)=F(\bm\lambda-(\bm\lambda'-\bm{l}))$. The result is $-\xi w\,e^j(\bm{C})$ with $\bm{b}=\bm\lambda'-\bm{l}$.
+\item C2, B2: $\bm\lambda'$ enters only in $a^j/D_g$, with $D_g=-\frac{y}{\xi\eta}\bm\kappa'^2$, $\bm\kappa'=\bm\lambda'-\frac\xi y\bm{q}$. The result is $-\frac{\xi\eta}{y}a^j(\bm{C})$ with $\bm{b}=\bm\lambda+\bm{l}-\frac\xi y\bm{q}$.
+\item D2: $\bm{l}_f=\bm{l}$, and $\bm{l}_a$ enters only in $\mathcal{A}^i$ and in the last denominator, which is $-\frac{z}{aw}\bm\rho^2$ with $\bm\rho=\bm\lambda+\bm{k}+\bm{l}_a-\frac az\bm{k}$. The result is $-\frac{aw}{z}\mathcal{A}^i(\bm{C})$ with $\bm{b}=\bm\lambda+\bm{k}-\frac az\bm{k}$.
+\end{itemize}
+Here $e^j(\bm{C})$ means that the relative momentum in the vertex is replaced by $\bm{C}$.
+
+\paragraph{The remaining integral.} For A1, B1 and D1
+\begin{equation}
+D_w=\frac{\bm{P}^2}{zy}-\frac{(\bm\lambda'-\xi\bm{l})^2}{\xi w}
+\end{equation}
+vanishes on a circle with the centre $\xi\bm{l}$ and the radius $\rho$, $\rho^2=\frac{\xi w}{zy}\bm{P}^2$. Only the principal value contributes after the sum over $h$. The other singular point is at the distance $\frac\xi y|\bm{P}|$ (B1) or $\frac wz|\bm{P}|$ (D1) from the centre, which is always smaller than
+$\rho$, and it is integrable. We use polar coordinates about this point inside the circle, and nodes which are symmetric about $\rho$ in the ring around the pole.
+
+\paragraph{The real term.} In eq.~\eqref{eq:realint} $\mathcal{G}(\bm{L}-\bm{l}_2,\bm{l}_2)=\frac{N_c}{2}S_\perp F(\bm{k}+\bm{q}+\bm{G})F(\bm{k}+\bm{q}+\bm{g})$. Since $R_{1,2}$ depend on $\bm{G}$ and $R_{3,4}$ on $\bm{g}$ only, the interference is a product,
+\begin{equation}
+N_cS_\perp\,{\rm Re}\sum_{ij}\left[\int{\rm d}^2\bm{G}\,F(\bm{k}+\bm{q}+\bm{G})\,(R_1^{ij}+R_2^{ij})\right]\left[\int{\rm d}^2\bm{g}\,F(\bm{k}+\bm{q}+\bm{g})\,(R_3^{ij}+R_4^{ij})\right]^*\,.
+\end{equation}
+
+\paragraph{Tests.} (i) All six loop graphs agree pointwise with the amplitudes of section~\ref{sec:cross}, with a relative accuracy of $4\cdot10^{-13}$, and the real amplitudes with $2\cdot10^{-16}$.
+(ii) The limit $\xi\to0$ of the sum of the virtual and real terms agrees with the kernel of eq.~\eqref{eq:BK} acting on the same dipole, for a Gaussian, for the MV model and for the evolved dipoles, within 2.5\% for $|\bm{l}|\leq5$~GeV and within 4\% at 10~GeV. This tests the relative normalisation of the real, virtual and LO terms.
+(iii) For the fixed coupling $\alpha_s=0.1$ the integral over $\xi$ of this limit must be equal to the difference of the LO cross-sections with the evolved and the initial dipole. We find $4.45$ against $4.47$ at $\Delta\phi=\pi$ and $3.66$ against $3.72$ at $\Delta\phi=2.4$, in units of $10^{-10}$~GeV$^{-4}$.
+(iv) A four-dimensional Monte Carlo integration without Gauss's theorem agrees within $1.6$ standard deviations, with errors of $10$--$70\%$, so that it is a weak test.
+(v) Refining the grids changes the cross-sections by less than 2\%.
+
 \section{Numerical checks}
 \label{sec:checks}
 Table~\ref{tab:checks} lists the scripts in the directory \texttt{checks/}. The engine \texttt{lcpt.py} evaluates every time ordering with the four-component spinors \eqref{eq:spinor} and the propagators \eqref{eq:prop}, without using the formulas of this note.
@@ -1135,8 +1169,7 @@ script & what is tested\\
 \caption{The numerical checks.}
 \label{tab:checks}
 \end{table}
-The following points are not covered by the scripts: the cancellation of $\ln^2\alpha$ was tested at the integrated level only for the correction to $\psi_b$, the factorisation of the double-parton-scattering limit was tested at the level of the amplitude and not for the correlators, and the final hadronic
-cross-section has not been evaluated numerically.
+The following points are not covered by the scripts: the cancellation of $\ln^2\alpha$ was tested at the integrated level only for the correction to $\psi_b$, the factorisation of the double-parton-scattering limit was tested at the level of the amplitude and not for the correlators, and the channels with an observed gluon and with an incoming gluon have not been evaluated numerically.
 
 \begin{thebibliography}{9}
 \bibitem{Lepage:1980fj}
