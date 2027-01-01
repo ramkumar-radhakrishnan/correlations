@@ -1114,7 +1114,7 @@ In D2 the original quark and the antiquark are then in a colour singlet and rece
 
 \section{Numerical evaluation}
 \label{sec:numerics}
-The directory \texttt{numerics/} evaluates the channel with an observed quark, and the channel with an incoming gluon, at large $N_c$, where $C_F\to N_c/2$.
+The directory \texttt{numerics/} evaluates the channels with an observed quark, with an incoming gluon and with an observed gluon, at large $N_c$, where $C_F\to N_c/2$.
 
 \paragraph{The analytic integration.} $F(\bm{l})$ depends only on $|\bm{l}|$ and is normalised to one. The function $\bm{l}/\bm{l}^2$ is the electric field of a point charge in two dimensions. Gauss's theorem for the radial charge density $F$ gives
 \begin{equation}
@@ -1174,6 +1174,57 @@ and the integral diverges. We found this numerically: the ratio of the two terms
 where the right-hand side is computed with the code of the quark channel. The ratio of the two sides is $0.994\pm0.005$, $0.994\pm0.003$ and $1.002\pm0.003$ for $\Delta\phi=\pi$, $2.4$ and $1.2$. This tests the prefactors, the sum over the flavours and the Jacobians of the gluon channel relative to the LO.
 (v) The results with $2^{15}$, $2^{17}$ and $2^{19}$ points agree within the errors.
 
+\paragraph{The observed gluon: correlators.} Let $\bm{u}=\bm{x}_q-\bm{x}_g$, $\bar{\bm{u}}=\bar{\bm{x}}_q-\bar{\bm{x}}_g$. At large $N_c$ the correlator $\mathcal{G}_{gg}$ of section~\ref{sec:real} is
+\begin{equation}
+\frac{N_c}{2}\,S(\bm{x}_g-\bar{\bm{x}}_g)\,Q\,,\qquad Q=\frac{1}{N_c}\Big\langle{\rm tr}\big[V(\bar{\bm{x}}_g)V^\dagger(\bar{\bm{x}}_q)V(\bm{x}_q)V^\dagger(\bm{x}_g)\big]\Big\rangle\,.
+\end{equation}
+In the Gaussian approximation, with $S=e^{-\Gamma}$,
+\begin{align}
+Q={}&e^{-\Gamma(\bm{u})-\Gamma(\bar{\bm{u}})}+\int_0^1{\rm d}s\;e^{-(1-s)[\Gamma(\bm{u})+\Gamma(\bar{\bm{u}})]}\;T\;e^{-s[\Gamma(\bm{x}_q-\bar{\bm{x}}_q)+\Gamma(\bm{x}_g-\bar{\bm{x}}_g)]}\,,
+\nonumber\\
+T={}&\Gamma(\bm{x}_q-\bar{\bm{x}}_g)+\Gamma(\bm{x}_g-\bar{\bm{x}}_q)-\Gamma(\bm{x}_q-\bar{\bm{x}}_q)-\Gamma(\bm{x}_g-\bar{\bm{x}}_g)\,.
+\label{eq:Qs}
+\end{align}
+For $\bm{x}_q=\bar{\bm{x}}_q$ one has $T=\Gamma(\bm{u})+\Gamma(\bar{\bm{u}})-\Gamma(\bm{x}_g-\bar{\bm{x}}_g)$, the integrand is a total derivative in $s$, and $Q=S(\bm{x}_g-\bar{\bm{x}}_g)$, as required by unitarity.
+With $\Gamma(\bm{r})=\int{\rm d}^2\bm{\kappa}\,w(\bm{\kappa})(1-e^{i\bm{\kappa}\cdot\bm{r}})$ we obtain
+\begin{equation}
+T=\int{\rm d}^2\bm{\kappa}\,w(\bm{\kappa})\left(e^{i\bm{\kappa}\cdot\bm{x}_q}-e^{i\bm{\kappa}\cdot\bm{x}_g}\right)\left(e^{i\bm{\kappa}\cdot\bar{\bm{x}}_q}-e^{i\bm{\kappa}\cdot\bar{\bm{x}}_g}\right)^*\,,
+\end{equation}
+so that both terms factorise into the amplitude and its conjugate. The function $w$ follows from
+\begin{equation}
+\bm{\kappa}^2\,w(\bm{\kappa})=\int\frac{{\rm d}^2\bm{r}}{(2\pi)^2}\,e^{-i\bm{\kappa}\cdot\bm{r}}\,\nabla^2\Gamma(\bm{r})\,.
+\end{equation}
+
+\paragraph{The observed gluon: momentum space.} The amplitude with the gluon momentum $\bm{G}$ before the collision has the phase $e^{-i\bm{G}\cdot\bm{u}}$, and the final state gives $e^{-i(\bm{k}+\bm{q})\cdot\bm{x}_q-i\bm{g}\cdot\bm{x}_g}$. In the first term of eq.~\eqref{eq:Qs} the factor $S(\bm{u})$ gives $F(\bm{k}+\bm{q}+\bm{G})$, and $S(\bm{x}_g-\bar{\bm{x}}_g)$ gives $F(\bm{L})$.
+The interference with $R_3+R_4$ has the correlator $\frac{N_c}{2}F(\bm{k}+\bm{q}+\bm{G})F(\bm{L})$, and the square of $R_3+R_4$ has $\frac{N_c}{2}F(\bm{L})$. The three terms are therefore the complete square
+\begin{equation}
+\frac{N_c}{2}\,F(\bm{L})\left|\int{\rm d}^2\bm{G}\,F(\bm{k}+\bm{q}+\bm{G})\,(R_1^{ij}+R_2^{ij})+R_3^{ij}+R_4^{ij}\right|^2\,.
+\label{eq:elsq}
+\end{equation}
+In the second term $S(\bm{x}_q-\bar{\bm{x}}_q)^s$ transfers $\bm{b}$ to the quark with the weight $F_s(\bm{b})$, and $S(\bm{x}_g-\bar{\bm{x}}_g)^{1+s}$ transfers $\bm{c}$ to the gluon with the weight $F_{1+s}(\bm{c})$. With $\bm{p}'=\bm{k}+\bm{q}-\bm{b}$ and $\bm{\kappa}=\bm{L}-\bm{b}-\bm{c}$ the result is
+\begin{align}
+&\frac{N_c}{2}\int_0^1{\rm d}s\int{\rm d}^2\bm{b}\,{\rm d}^2\bm{c}\,F_s(\bm{b})F_{1+s}(\bm{c})\,w(\bm{\kappa})
+\nonumber\\
+&\qquad\times\left|\int{\rm d}^2\bm{G}\,(R_1^{ij}+R_2^{ij})\big[F_{1-s}(\bm{p}'-\bm{\kappa}+\bm{G})-F_{1-s}(\bm{p}'+\bm{G})\big]\right|^2\,.
+\label{eq:insq}
+\end{align}
+
+\paragraph{The observed gluon: singular regions.} For $\bm{q}\to\frac{1-X}{X}\bm{g}$ only $R_3+R_4$ in eq.~\eqref{eq:elsq} is singular. The term $\mathcal{C}_g$ is subtracted in the integrand. The region $\bm{G}\to\bm{0}$ appears in eq.~\eqref{eq:insq} as a logarithm at $s\to1$. We multiply $R_1+R_2$ with $\bm{G}^2/(\bm{G}^2+\delta^2)$, and use
+\begin{equation}
+\int{\rm d}^2\bm{G}\,\Theta(\mu^2-\bm{G}^2)\,\frac{\bm{G}^2}{(\bm{G}^2+\delta^2)^2}=\pi\left[\ln\frac{\mu^2}{\delta^2}-1\right]+\mathcal{O}\Big(\frac{\delta^2}{\mu^2}\Big)
+\end{equation}
+for the subtraction term $\mathcal{C}_g^{\rm DPS}$. We take $\delta=0.3$~GeV. The integral over $s$ is done with the nodes $s=1-e^{-t}$ up to $s=0.99$; in the last interval we use the average of the values at $s=0.99$ and at $s=1$, where $F_0(\bm{l})=\delta^{(2)}(\bm{l})$. The integral over $\bm{G}$ is done by quadrature for each point, and all the other integrals by a quasi-Monte Carlo method with importance sampling.
+
+\paragraph{Tests of the observed-gluon channel.} (i) Without scattering, $R_1+R_2+R_3+R_4=0$ holds with a relative accuracy of $2\cdot10^{-15}$.
+(ii) The ratios of the real term to $\mathcal{C}_g$ and to $\mathcal{C}_g^{\rm DPS}$ tend to $1.00000$ in the two collinear limits.
+(iii) If the amplitude does not depend on $\bm{q}$, unitarity gives the exact sum rule
+\begin{equation}
+\int{\rm d}^2\bm{q}\;\Big\{\text{sum of squares}\Big\}=\int{\rm d}^2\bm{G}\;F_2(\bm{g}-\bm{G})\,|R_1^{ij}(\bm{G})|^2\,,
+\end{equation}
+which tests the function $w$, the integral over $s$ and the sampling. For $R_1$ at one point in $(z,\xi,\bm{k})$ we find $0.2793\pm0.002$ against $0.2814$ for $|\bm{g}|=2$~GeV, and $0.04072\pm0.00007$ against $0.04081$ for 5~GeV.
+(iv) The change with $\mu$ at fixed distributions and coupling agrees with the LO cross-section in which $D_{h/q}$ is replaced by $P_{gq}\otimes D_{h/g}$: the ratio is $0.996$, $1.013$ and $0.989$ for $\Delta\phi=\pi$, $2.4$ and $1.2$. This tests the normalisation relative to the LO.
+(v) The result changes by about 1\%, which is within the errors, if $\delta$ is reduced to $0.15$~GeV.
+
 \section{Numerical checks}
 \label{sec:checks}
 Table~\ref{tab:checks} lists the scripts in the directory \texttt{checks/}. The engine \texttt{lcpt.py} evaluates every time ordering with the four-component spinors \eqref{eq:spinor} and the propagators \eqref{eq:prop}, without using the formulas of this note.
@@ -1197,7 +1248,7 @@ script & what is tested\\
 \caption{The numerical checks.}
 \label{tab:checks}
 \end{table}
-The following points are not covered by the scripts: the cancellation of $\ln^2\alpha$ was tested at the integrated level only for the correction to $\psi_b$, the factorisation of the double-parton-scattering limit was tested at the level of the amplitude and not for the correlators, and the channel with an observed gluon has not been evaluated numerically.
+The following points are not covered by the scripts: the cancellation of $\ln^2\alpha$ was tested at the integrated level only for the correction to $\psi_b$, the factorisation of the double-parton-scattering limit was tested at the level of the amplitude and not for the correlators, and the quadrupole is treated in the Gaussian approximation at large $N_c$.
 
 \begin{thebibliography}{9}
 \bibitem{Lepage:1980fj}
