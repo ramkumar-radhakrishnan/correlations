@@ -23,7 +23,7 @@ Checks (numpy, scipy, sympy; each runs in under a minute, from inside `checks/`)
 
 ## Numerics (`numerics/`)
 
-Observed-quark channel only, large N_c. Needs `CT18NLO` and `NNFF10_PIsum_nlo` from
+Quark channel and incoming-gluon channel, large N_c; observed gluons and double parton scattering are not included. Needs `CT18NLO` and `NNFF10_PIsum_nlo` from
 `https://lhapdfsets.web.cern.ch/current/<set>.tar.gz`, saved as `<set>.tgz` in the directory given by `PDFDIR`.
 
 | script | purpose |
@@ -31,6 +31,8 @@ Observed-quark channel only, large N_c. Needs `CT18NLO` and `NNFF10_PIsum_nlo` f
 | `nlo.py` | partonic virtual and real terms |
 | `bkevol.py` | running-coupling BK solver and dipole tables |
 | `scan.py dphi`, `pt`, `rap`, `closure` | hadronic cross-section (about 1-2 min each on 4 cores); results in `out_*.json` |
+| `gluon.py dphi`, `pt`, `var`, `conv` | incoming-gluon channel with isolation cone, at the points of `scan.py`; results in `out_gluon_*.json` |
+| `test_gluon.py`, `test_gluon_mu.py` | tests of the gluon channel: amplitude, collinear limits, cutoff; normalisation through the scale dependence |
 | `plot.py` | the figure of the paper |
 | `hadron.py` | form with the full subtraction (xi_f = 1) and a Gaussian dipole: negative, for comparison |
 | `test_pointwise.py`, `test_nlo.py`, `test_mc.py`, `test_bk_limit.py` | tests |

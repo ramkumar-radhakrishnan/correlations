@@ -1114,7 +1114,7 @@ In D2 the original quark and the antiquark are then in a colour singlet and rece
 
 \section{Numerical evaluation}
 \label{sec:numerics}
-The directory \texttt{numerics/} evaluates the channel with an observed quark at large $N_c$, where $C_F\to N_c/2$.
+The directory \texttt{numerics/} evaluates the channel with an observed quark, and the channel with an incoming gluon, at large $N_c$, where $C_F\to N_c/2$.
 
 \paragraph{The analytic integration.} $F(\bm{l})$ depends only on $|\bm{l}|$ and is normalised to one. The function $\bm{l}/\bm{l}^2$ is the electric field of a point charge in two dimensions. Gauss's theorem for the radial charge density $F$ gives
 \begin{equation}
@@ -1146,6 +1146,34 @@ N_cS_\perp\,{\rm Re}\sum_{ij}\left[\int{\rm d}^2\bm{G}\,F(\bm{k}+\bm{q}+\bm{G})\
 (iv) A four-dimensional Monte Carlo integration without Gauss's theorem agrees within $1.6$ standard deviations, with errors of $10$--$70\%$, so that it is a weak test.
 (v) Refining the grids changes the cross-sections by less than 2\%.
 
+\paragraph{The gluon channel.} At large $N_c$ each of the four correlators is $\frac{N_c^2}{2}$ times a product of two dipoles. In the terms in which the gluon scatters before the splitting, both dipoles have the coordinate of the gluon, so that only the sum $\bm{l}=\bm{l}_1+\bm{l}_2$ enters the amplitude. All the terms can therefore be written with the same weight $F(\bm{l}_1)F(\bm{l}_2)$,
+\begin{equation}
+\int{\rm d}^2\bm{l}_1\,{\rm d}^2\bm{l}_2\,F(\bm{l}_1)\,F(\bm{l}_2)\,\sum\Big|\mathcal{B}(\bm{k}_1,\bm{k}_2,\bm{k}_3;\bm{l}_1,\bm{l}_2)-\mathcal{B}(\bm{k}_1-\zeta\bm{l},\bm{k}_2-\eta\bm{l},\bm{k}_3-\xi\bm{l};\bm{0},\bm{0})\Big|^2\,,
+\end{equation}
+which is positive. At fixed $\bm{k}_1$ and $\bm{k}_3$ we use as variables $\bm{\kappa}=\bm{k}_1-\bm{l}_1$, the momentum of the quark before the collision, and $\bm{l}_2$; then $\bm{k}_2=\bm{l}_2-\bm{\kappa}-\bm{k}_3$. The singular points are
+\begin{itemize}
+\item $\bm{\kappa}=-\bm{k}_3$: the antiquark has the momentum $\bm{p}_2=-(\bm{\kappa}+\bm{k}_3)\to\bm{0}$ and is collinear to the gluon. The subtraction is the DGLAP term with $P_{qg}$.
+\item $\bm{\kappa}=\bm{0}$: the observed quark is collinear to the gluon. The subtraction is $\mathcal{C}_q^{\rm DPS}$.
+\item $\bm{k}_2/\eta=\bm{k}_3/\xi$: the photon is collinear to the antiquark after the collision. It is removed by the isolation cone.
+\end{itemize}
+The plane of $\bm{\kappa}$ is divided into three parts, with the centres $\bm{0}$, $-\bm{k}_3$ and $\bm{k}_1$ and smooth weights whose sum is one. Each part is integrated in polar coordinates with a logarithmic radius, and the values at opposite points are averaged, so that the terms which are odd in the distance from the pole cancel. Each subtraction is put in the part with its pole.
+
+\paragraph{The cone and the collinear logarithm.} For $\bm{p}_2\to\bm{0}$ the final momentum of the antiquark is $\bm{k}_2=\bm{l}_2$, which is not small. If the cone is applied to the real term but not to the subtraction, the coefficient of the logarithm is
+\begin{equation}
+\int{\rm d}^2\bm{l}_2\,F(\bm{l}_2)\left[\Theta_{\rm cone}(\bm{l}_2)-1\right]\neq0\,,
+\end{equation}
+and the integral diverges. We found this numerically: the ratio of the two terms tends to $0.965$ and not to $1$ for the kinematics of the test below. In the code the function $\Theta_{\rm cone}$ is included in both subtraction terms. The finite $\overline{\rm MS}$ term and the quark distribution in the LO cross-section are not vetoed.
+
+\paragraph{Tests of the gluon channel.} (i) The squared amplitude agrees with the formulas of section~\ref{sec:gluon} with a relative accuracy of $10^{-15}$.
+(ii) At the distance $10^{-4}$~GeV from the two collinear poles the ratio of the real term to the subtraction terms is $1.00000$.
+(iii) At one point in $(\zeta,\xi,\bm{k}_1,\bm{k}_3)$ the subtracted integral is $(-2.373\pm0.016)\cdot10^{-4}$. A calculation with a cutoff $\delta$ around the poles, where the logarithm is added analytically, gives $(-2.375\pm0.041)\cdot10^{-4}$ for $\delta=0.005$~GeV.
+(iv) If the distributions and the coupling are kept fixed, the change of the hadronic result with the factorisation scale must be equal to
+\begin{equation}
+-\frac{\alpha_s}{2\pi}\ln\frac{\mu_2^2}{\mu_1^2}\;{\rm d}\sigma_{\rm LO}\Big[q(x)\to\int_x^1\frac{{\rm d}X}{X}\,P_{qg}(X)\,g\Big(\frac xX\Big)\Big]\,,
+\end{equation}
+where the right-hand side is computed with the code of the quark channel. The ratio of the two sides is $0.994\pm0.005$, $0.994\pm0.003$ and $1.002\pm0.003$ for $\Delta\phi=\pi$, $2.4$ and $1.2$. This tests the prefactors, the sum over the flavours and the Jacobians of the gluon channel relative to the LO.
+(v) The results with $2^{15}$, $2^{17}$ and $2^{19}$ points agree within the errors.
+
 \section{Numerical checks}
 \label{sec:checks}
 Table~\ref{tab:checks} lists the scripts in the directory \texttt{checks/}. The engine \texttt{lcpt.py} evaluates every time ordering with the four-component spinors \eqref{eq:spinor} and the propagators \eqref{eq:prop}, without using the formulas of this note.
@@ -1169,7 +1197,7 @@ script & what is tested\\
 \caption{The numerical checks.}
 \label{tab:checks}
 \end{table}
-The following points are not covered by the scripts: the cancellation of $\ln^2\alpha$ was tested at the integrated level only for the correction to $\psi_b$, the factorisation of the double-parton-scattering limit was tested at the level of the amplitude and not for the correlators, and the channels with an observed gluon and with an incoming gluon have not been evaluated numerically.
+The following points are not covered by the scripts: the cancellation of $\ln^2\alpha$ was tested at the integrated level only for the correction to $\psi_b$, the factorisation of the double-parton-scattering limit was tested at the level of the amplitude and not for the correlators, and the channel with an observed gluon has not been evaluated numerically.
 
 \begin{thebibliography}{9}
 \bibitem{Lepage:1980fj}

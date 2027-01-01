@@ -24,7 +24,7 @@ glass condensate effective theory for the target. We give the amplitudes for the
 instantaneous terms and the graphs in which the photon is produced by the annihilation of a quark--antiquark pair. The part of the loop corrections which does not involve the scattering of the gluon is obtained in closed form. We show that the
 ultraviolet divergences and the double logarithms of the rapidity cutoff cancel, that the single logarithm generates the high-energy evolution of the dipoles in the leading-order cross-section, and that the collinear divergences are
 absorbed in the parton distributions, in the fragmentation functions and, when the hadron does not come from the emitter of the photon, in the double parton distributions. We also compute the channel $g\to q\bar q\gamma$. The final result is a factorised hadronic cross-section with explicit subtraction terms. We evaluate the
-channel in which the emitter of the photon fragments, with a dipole which solves the Balitsky--Kovchegov equation with running coupling.}
+channel in which the emitter of the photon fragments and the channel with an incoming gluon, with a dipole which solves the Balitsky--Kovchegov equation with running coupling.}
 \begin{document}
 \maketitle
 \flushbottom
@@ -61,7 +61,7 @@ including the instantaneous terms and the graphs in which a quark--antiquark pai
 \item The proof that the double logarithms of the rapidity cutoff cancel, and that the remaining single logarithm is the first step of the evolution of the four dipoles of the LO cross-section (section~\ref{sec:div}).
 \item The cross-section for the gluon-initiated channel (section~\ref{sec:gluon}).
 \item The factorised hadronic cross-section, with the divergences absorbed in the parton distributions, in the fragmentation functions and in the dipoles, with explicit subtraction terms (section~\ref{sec:final}).
-\item A first numerical evaluation, for the channel in which the emitter of the photon fragments (section~\ref{sec:num}).
+\item A first numerical evaluation, for the channel in which the emitter of the photon fragments and for the channel with an incoming gluon (section~\ref{sec:num}).
 \end{itemize}
 A detailed derivation of all the formulas is given in a separate note, which accompanies this paper.
 
@@ -671,8 +671,8 @@ so that the photon plus quark cross-section, with an unobserved gluon, involves 
 
 \section{Numerical results}
 \label{sec:num}
-We evaluate the channel in which the hadron comes from the quark (or antiquark) which radiates the photon, i.e.\ eq.~\eqref{eq:finalq} and its charge conjugate. This channel contains the LO cross-section, all the loop corrections and the evolution
-of the dipole. The contributions with $D_{h/g}$ and with an incoming gluon are not included.
+We evaluate two channels: the \emph{quark channel}, in which the hadron comes from the quark (or antiquark) which radiates the photon, i.e.\ eq.~\eqref{eq:finalq} and its charge conjugate, and the \emph{gluon channel} \eqref{eq:finalgl}, in which the quark or the antiquark of the pair fragments.
+The first contains the LO cross-section, all the loop corrections and the evolution of the dipole. The contribution \eqref{eq:finalg} with $D_{h/g}$ and the double parton scattering which replaces the terms \eqref{eq:dps} are not included.
 
 \paragraph{Reduction of the integrals.} At large $N_c$, with $C_F\to N_c/2$, the correlators \eqref{eq:largeN} depend only on the radial function $F$. All the amplitudes are, in one of the two transverse momenta, linear in a field of the form $\bm{l}/\bm{l}^2$. By Gauss's theorem
 in two dimensions
@@ -692,42 +692,57 @@ from single hadron production~\cite{Stasto:2013cha}. We therefore do not subtrac
 where $S(x)$ solves the evolution equation with the initial condition at $X_0=0.01$. The term of the vertex \eqref{eq:f} which does not depend on $\alpha$ is evaluated with $S(x_A)$. For a fixed coupling eq.~\eqref{eq:unsub} is identical to the subtracted form
 with a dipole which is evaluated at the same $x_A/\xi$ in the subtraction. By LO we mean in the following the cross-section \eqref{eq:LO} with the evolved dipole $S(x_A)$.
 
+\paragraph{Gluon channel.} At large $N_c$ all the four correlators in the gluon channel are products of two dipoles with the same momentum transfers, and
+\begin{equation}
+\int{\rm d}^2\bm{k}_2\,\frac{{\rm d}\sigma_g}{{\rm d}\zeta\,{\rm d}\xi\,{\rm d}^2\bm{k}_1{\rm d}^2\bm{k}_2{\rm d}^2\bm{k}_3}\;\propto\;\int{\rm d}^2\bm{l}_1\,{\rm d}^2\bm{l}_2\,F(\bm{l}_1)\,F(\bm{l}_2)\,\sum\Big|\mathcal{B}(\bm{k}_i;\bm{l}_1,\bm{l}_2)-\mathcal{B}(\bm{k}_i-x_i\bm{l};\bm{0},\bm{0})\Big|^2\,,
+\label{eq:gnum}
+\end{equation}
+where $\mathcal{B}$ is the sum of the amplitudes in which the pair scatters with the momentum transfers $\bm{l}_1$ and $\bm{l}_2$, $\bm{l}=\bm{l}_1+\bm{l}_2$, and $x_i$ are the momentum fractions. The second term is the scattering of the gluon before the splitting. There is no rapidity logarithm, and we take the dipole at $x_A$ for a typical $z_h=0.6$.
+We subtract the two collinear regions as in eq.~\eqref{eq:finalgl} and integrate with a quasi-Monte Carlo method.
+
+For massless quarks the region in which the photon is collinear to the unobserved fermion is also divergent. We remove it with an isolation cut: the unobserved quark or antiquark must be outside a cone $(\Delta y)^2+(\Delta\varphi)^2<R^2$ around the photon, with $R=0.4$. A fermion which is
+collinear to the beam before the collision receives the momentum $\bm{l}_2$ from the target and can also enter the cone. The cancellation of the collinear logarithm therefore requires the same cut in the real term and in the integrand of the subtraction terms. This means that the fermions with $|\bm{p}_2|<\mu$ are treated as a part of the proton remnant and are not vetoed.
+
 \paragraph{Input.} We take $\sqrt s=8.8$~TeV and $y_\gamma=y_h=4$. The dipole solves the BK equation with the running coupling of ref.~\cite{Balitsky:2006wa} and the initial condition MV$^e$ of ref.~\cite{Lappi:2013zma} for the proton, with $Q_{s0}^2$ multiplied by $A\,T_A(b)\,\sigma_0/2=3.4$, which
 corresponds to a lead nucleus at the impact parameter $b\simeq2.1$~fm. We use the parton distributions CT18NLO~\cite{Hou:2019efy}, the fragmentation functions NNFF1.0 for $\pi^++\pi^-$~\cite{Bertone:2017tyb}, and the coupling $\alpha_s(\mu)$ of CT18NLO with $\mu=c\sqrt{\bm{k}^2+\bm{p}_h^2}$, $c=\frac12,1,2$. There are four light flavours.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/numerics.pdf}
-\caption{(a) Azimuthal correlation at LO with the evolved dipole (dashed) and at NLO (solid). (b) Ratio of NLO to LO as a function of the photon momentum. The bands show the variation of $\mu$ by a factor of 2. Only the channel with an observed quark is included.}
+\caption{(a) Azimuthal correlation at LO with the evolved dipole (dashed), at NLO (solid), and the gluon channel alone (dotted). (b) Ratio of NLO to LO as a function of the photon momentum. The bands show the variation of $\mu$ by a factor of 2. NLO is the sum of the quark and the gluon channel, with $R=0.4$.}
 \label{fig:num}
 \end{figure}
 
 \begin{table}[t]
 \centering\small\setlength{\tabcolsep}{4pt}
-\begin{tabular}{r|ccc|ccc}
+\begin{tabular}{r|cccc|cccc}
 \toprule
-& \multicolumn{3}{c|}{$\Delta\phi=\pi$} & \multicolumn{3}{c}{$\Delta\phi=2.4$}\\
-$|\bm{k}|$ & LO & NLO & $K$ & LO & NLO & $K$\\
+& \multicolumn{4}{c|}{$\Delta\phi=\pi$} & \multicolumn{4}{c}{$\Delta\phi=2.4$}\\
+$|\bm{k}|$ & LO & $K_q$ & $K_g$ & $K$ & LO & $K_q$ & $K_g$ & $K$\\
 \midrule
-3 & $1.49\cdot10^{-8}$ & $1.54\cdot10^{-8}$ & 1.03 (1.18, 0.96) & $1.19\cdot10^{-8}$ & $1.56\cdot10^{-8}$ & 1.31 (1.69, 1.11)\\
-4 & $2.48\cdot10^{-9}$ & $2.18\cdot10^{-9}$ & 0.88 (0.96, 0.86) & $1.71\cdot10^{-9}$ & $2.05\cdot10^{-9}$ & 1.20 (1.50, 1.04)\\
-6 & $2.14\cdot10^{-10}$ & $1.52\cdot10^{-10}$ & 0.71 (0.70, 0.73) & $1.19\cdot10^{-10}$ & $1.22\cdot10^{-10}$ & 1.03 (1.22, 0.92)\\
-8 & $3.60\cdot10^{-11}$ & $2.17\cdot10^{-11}$ & 0.60 (0.54, 0.65) & $1.66\cdot10^{-11}$ & $1.51\cdot10^{-11}$ & 0.91 (1.05, 0.83)\\
-11 & $4.78\cdot10^{-12}$ & $2.32\cdot10^{-12}$ & 0.49 (0.37, 0.57) & $1.69\cdot10^{-12}$ & $1.35\cdot10^{-12}$ & 0.80 (0.88, 0.74)\\
-15 & $6.34\cdot10^{-13}$ & $2.46\cdot10^{-13}$ & 0.39 (0.22, 0.52) & $1.57\cdot10^{-13}$ & $1.11\cdot10^{-13}$ & 0.70 (0.76, 0.66)\\
+3 & $1.49\cdot10^{-8}$ & 1.03 & 0.48 & 1.51 (1.99, 1.26) & $1.19\cdot10^{-8}$ & 1.31 & 0.40 & 1.70 (2.38, 1.34)\\
+4 & $2.48\cdot10^{-9}$ & 0.88 & 0.31 & 1.19 (1.47, 1.06) & $1.71\cdot10^{-9}$ & 1.20 & 0.28 & 1.47 (1.97, 1.21)\\
+6 & $2.14\cdot10^{-10}$ & 0.71 & 0.19 & 0.90 (1.00, 0.86) & $1.19\cdot10^{-10}$ & 1.03 & 0.15 & 1.18 (1.47, 1.02)\\
+8 & $3.60\cdot10^{-11}$ & 0.60 & 0.13 & 0.73 (0.73, 0.74) & $1.66\cdot10^{-11}$ & 0.91 & 0.10 & 1.01 (1.20, 0.89)\\
+11 & $4.78\cdot10^{-12}$ & 0.49 & 0.08 & 0.57 (0.49, 0.63) & $1.69\cdot10^{-12}$ & 0.80 & 0.06 & 0.85 (0.97, 0.78)\\
+15 & $6.34\cdot10^{-13}$ & 0.39 & 0.05 & 0.44 (0.29, 0.55) & $1.57\cdot10^{-13}$ & 0.70 & 0.04 & 0.74 (0.82, 0.69)\\
 \bottomrule
 \end{tabular}
-\caption{${\rm d}\sigma/(S_\perp{\rm d}y_\gamma{\rm d}y_h{\rm d}^2\bm{k}\,{\rm d}^2\bm{p}_h)$ in GeV$^{-4}$ for $|\bm{p}_h|=0.8|\bm{k}|$, with $|\bm{k}|$ in GeV, and $K=\,$NLO/LO for $c=1$ (in brackets for $c=\frac12$ and $c=2$).}
+\caption{LO cross-section ${\rm d}\sigma/(S_\perp{\rm d}y_\gamma{\rm d}y_h{\rm d}^2\bm{k}\,{\rm d}^2\bm{p}_h)$ in GeV$^{-4}$ for $|\bm{p}_h|=0.8|\bm{k}|$, with $|\bm{k}|$ in GeV, and the ratios to it of the quark channel at NLO ($K_q$), of the gluon channel ($K_g$) and of their sum ($K$), for $c=1$. In brackets: $c=\frac12$ and $c=2$.}
 \label{tab:num}
 \end{table}
 
-\paragraph{Results.} Figure~\ref{fig:num} and table~\ref{tab:num} show the results. The NLO cross-section is positive in the whole range that we studied. For $|\bm{k}|=5$~GeV and $|\bm{p}_h|=4$~GeV the corrections reduce the back-to-back peak by about 20\% and increase the cross-section
-away from it, by about 35\% at $\Delta\phi\simeq1$. The correlation becomes flatter: the ratio of the cross-sections at $\Delta\phi=\pi$ and at the minimum near $\Delta\phi=2$ changes from 1.9 to 1.2. The reduction of the peak becomes stronger when the momenta increase, up to $K=0.39$ at $|\bm{k}|=15$~GeV.
-This is the behaviour expected from Sudakov logarithms, and it shows that the fixed-order result is not reliable for back-to-back pairs at large momenta, where a resummation is necessary.
-Away from the peak the LO cross-section probes the tail of the dipole, and there the dominant contribution is the emission of a hard gluon.
+\paragraph{Results.} Figure~\ref{fig:num} and table~\ref{tab:num} show the results. The NLO cross-section is positive in the whole range that we studied. For $|\bm{k}|=5$~GeV and $|\bm{p}_h|=4$~GeV the quark channel alone reduces the back-to-back peak by about 20\%. The gluon channel adds 24\% of
+the LO cross-section at the peak and compensates this reduction, so that $K\simeq1.0$. Away from the peak both corrections are positive, and $K$ reaches $1.5$ at $\Delta\phi\simeq1$. The correlation becomes flatter: the ratio of the cross-sections at $\Delta\phi=\pi$ and at the minimum near $\Delta\phi=1.9$ changes from 1.9 to 1.4.
 
-The dependence on $\mu$ is not smaller than at LO. In eq.~\eqref{eq:unsub} the NLO term also generates the evolution, and it is proportional to $\alpha_s(\mu)$. In addition, the dependence of the parton distributions and of the fragmentation functions on $\mu$ is compensated only in part, because the channels with $P_{qg}$ and $P_{gq}$
-are missing. If $x_A/\xi$ is replaced by $x_A/(2\xi)$ or $2x_A/\xi$ in the argument of the dipole, $K$ changes by less than 7\%, and the cross-section by up to 25\%.
+The gluon channel is most important at low momenta, where it reaches 48\% of the LO cross-section at $|\bm{k}|=3$~GeV. It decreases to about 5\% at 15~GeV, because the gluon distribution falls steeply at large $x$.
+It is peaked at $\Delta\phi=\pi$, and it changes from $2.1$ to $1.5$ and $1.2\cdot10^{-10}$~GeV$^{-4}$ when $R$ changes from $0.2$ to $0.4$ and $0.7$, for $|\bm{k}|=5$~GeV and $\Delta\phi=\pi$. The change of the scale in the subtraction \eqref{eq:dps} by a factor of two changes it by less than 5\%. The uncertainty of the integration is below 7\% of the gluon channel and about 1\% of the sum.
+
+The gluon channel does not change the behaviour at large momenta, where $K$ at $\Delta\phi=\pi$ falls to $0.44$ at 15~GeV.
+This is the behaviour expected from Sudakov logarithms, and it shows that the fixed-order result is not reliable for back-to-back pairs at large momenta, where a resummation is necessary.
+
+The dependence on $\mu$ is not smaller than at LO, also after the gluon channel is included. In eq.~\eqref{eq:unsub} the NLO term also generates the evolution, and it is proportional to $\alpha_s(\mu)$. The gluon channel is itself a leading-order process, proportional to $\alpha_s(\mu)\,g(x,\mu^2)$. It compensates the dependence of the quark distributions on $\mu$ from $P_{qg}$,
+but the dependence of the fragmentation functions from $P_{gq}$ is still not compensated. If $x_A/\xi$ is replaced by $x_A/(2\xi)$ or $2x_A/\xi$ in the argument of the dipole, $K_q$ changes by less than 7\%, and the cross-section in the quark channel by up to 25\%.
 
 \section{Discussion and conclusions}
 We have computed the NLO corrections to photon--hadron production at forward rapidity in proton--nucleus collisions with light-cone perturbation theory. All the amplitudes were written in terms of a single vertex function, eq.~\eqref{eq:V}, and of the energy denominators. The
@@ -739,9 +754,9 @@ The approximations are the following. The scattering is eikonal and the target i
 We have verified the results in several ways. The amplitudes agree with a numerical evaluation with four-component spinors. Without scattering, the sum over the positions of the shock wave vanishes for each class of graphs. The soft and collinear limits, the normalisation of the two channels relative to each other and the cancellation of the double logarithms
 were tested numerically.
 
-The numerical evaluation of the channel with an observed quark gives a positive cross-section, with corrections between a few per cent and a factor of two and a half.
+The numerical evaluation of the quark channel and of the gluon channel gives a positive cross-section. The gluon channel is an important correction below 5~GeV and a small one above 10~GeV.
 
-Several aspects need further work. First, the channels with an observed gluon and with an incoming gluon should be evaluated, together with the contribution of double parton scattering. Second, for back-to-back photons and hadrons the soft gluons give Sudakov double logarithms~\cite{Mueller:2013wwa} of the ratio of the hard scale to the momentum imbalance, which are contained in our formulas but should be resummed. The inclusion of the quark mass, for photon production in association with heavy
+Several aspects need further work. First, the channel with an observed gluon should be evaluated, together with the contribution of double parton scattering. Second, for back-to-back photons and hadrons the soft gluons give Sudakov double logarithms~\cite{Mueller:2013wwa} of the ratio of the hard scale to the momentum imbalance, which are contained in our formulas but should be resummed. The inclusion of the quark mass, for photon production in association with heavy
 flavour, is a natural extension.
 
 \acknowledgments
