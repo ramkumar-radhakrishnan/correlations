@@ -1,0 +1,971 @@
+% Special Relativity (Theory + Problems): typeset and corrected notes.
+% Compile with:  latexmk -pdf special_relativity_notes.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{etoolbox,enumitem,booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,patterns,angles,quotes}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Special Relativity (Theory + Problems)}}
+
+% ---------- notation ----------
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\dv}[2]{\frac{\dd #1}{\dd #2}}
+\newcommand{\fv}[1]{\mathord{\underset{\textstyle\sim}{#1}}}      % four-vector, written with a tilde below
+\newcommand{\un}[1]{\,\mathrm{#1}}
+\newcommand{\e}[1]{\times 10^{#1}}
+\newcommand{\xh}{\hat{x}}\newcommand{\yh}{\hat{y}}\newcommand{\zh}{\hat{z}}
+\newcommand{\key}[1]{\boxed{\;#1\;}}
+\newcommand{\sq}{\sqrt{1-\frac{v^2}{c^2}}}
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setcounter{tocdepth}{1}
+
+% ---------- corrections and readings, collected into the appendix ----------
+\newcounter{corr}\newcounter{rdg}
+\newcommand{\errata}{}\newcommand{\readings}{}
+% \corr{page}{what the notes say}{what it should be}
+\makeatletter
+\newcommand{\corr}[3]{\ifmeasuring@\else\stepcounter{corr}%
+  \mbox{\textsuperscript{\hypertarget{cs\thecorr}{}\hyperlink{cr\thecorr}{\textcolor{red!70!black}{\scriptsize[C\thecorr]}}}}%
+  \xappto\errata{\noexpand\leavevmode\noexpand\hypertarget{cr\thecorr}{}\noexpand\hyperlink{cs\thecorr}{C\thecorr}&\unexpanded{#1&#2&#3\\[3pt]}}\fi}
+% \rdg{page}{what was unreadable}{how it was filled}
+\newcommand{\rdg}[3]{\ifmeasuring@\else\stepcounter{rdg}%
+  \mbox{\textsuperscript{\hypertarget{rs\therdg}{}\hyperlink{rr\therdg}{\textcolor{teal!70!black}{\scriptsize[R\therdg]}}}}%
+  \xappto\readings{\noexpand\leavevmode\noexpand\hypertarget{rr\therdg}{}\noexpand\hyperlink{rs\therdg}{R\therdg}&\unexpanded{#1&#2&#3\\}}\fi}
+\makeatother
+
+% ---------- boxes ----------
+\newcounter{exa}[section]\renewcommand{\theexa}{\thesection.\arabic{exa}}
+\newtcolorbox{example}[1][]{enhanced,breakable,colback=blue!3,colframe=blue!45!black,
+  boxrule=0pt,leftrule=2.5pt,arc=0pt,left=8pt,right=6pt,top=5pt,bottom=5pt,
+  before upper={\refstepcounter{exa}\textbf{Example \theexa}\ifblank{#1}{}{\textbf{ (#1)}}\textbf{.}\ \setlength{\parskip}{5pt}},before skip=9pt,after skip=9pt}
+\newtcolorbox{added}[1][]{enhanced,breakable,colback=teal!4,colframe=teal!60!black,
+  boxrule=0pt,leftrule=2.5pt,arc=0pt,left=8pt,right=6pt,top=5pt,bottom=5pt,
+  before upper={\textbf{Added\ifblank{#1}{}{: #1}.}\ \setlength{\parskip}{5pt}},before skip=9pt,after skip=9pt}
+\newcommand{\soln}{\par\textit{Solution.}\ }
+
+\tikzset{>={Stealth[length=2.2mm]},ax/.style={->,thin},vel/.style={->,thick,blue!60!black},
+  ray/.style={->,thick,red!70!black},lab/.style={font=\small}}
+% \frames{x}{label}: axes drawn at x
+\newcommand{\axesat}[4]{\begin{scope}[shift={(#1,#2)}]
+  \draw[ax] (0,0)--(1.7,0) node[right,lab]{$x#4$};\draw[ax] (0,0)--(0,1.4) node[above,lab]{$y#4$};
+  \draw[ax] (0,0)--(-.65,-.55) node[below left=-2pt,lab]{$z#4$};\node[lab] at (.3,1.15){#3};\end{scope}}
+
+\title{\textbf{Special Relativity}\\[4pt]\large Theory and Problems}
+\author{Part I: notes on the NPTEL lectures of Prof.\ Shiva Prasad\\Part II: Special relativity and invariances}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=.4pt,arc=1pt]
+\textbf{How to read this version.} The text follows the handwritten notes topic by topic, tidied into full sentences.
+\begin{itemize}[leftmargin=1.4em]
+\item \textcolor{red!70!black}{[C\,$n$]} marks a place where the notes contain a slip that has been corrected. Appendix~\ref{app:corr} shows what was written and what it should be.
+\item \textcolor{teal!70!black}{[R\,$n$]} marks a torn, smudged or blank place that had to be reconstructed. See Appendix~\ref{app:rdg}.
+\item Green boxes headed \textbf{Added} contain material that is not in the handwritten notes.
+\end{itemize}
+Worked examples use $c=3\e{8}\un{m\,s^{-1}}$. Unless stated otherwise, $S'$ moves with velocity $v$ along the common $x$-axis of $S$, the axes are parallel, and $\beta=v/c$, $\gamma=1/\sqrt{1-v^2/c^2}$.
+\end{tcolorbox}
+\tableofcontents
+\newpage
+\part{Theory and problems}
+\section{Classical relativity}
+\subsection{Frame of reference}
+To make any observation about motion, one has to fix the position of the observer. We assume a set of axes to which the observer is permanently attached; this is the observer's \emph{frame of reference}.
+
+\begin{center}\begin{tikzpicture}
+\axesat{0}{0}{$S$}{}\node[lab] at (.9,-.45){ground};
+\axesat{4}{0}{$S'$}{'}\draw[vel] (4.9,.9)--(6.1,.9) node[right,lab]{$v$};\node[lab] at (4.9,-.45){train};
+\end{tikzpicture}\end{center}
+
+Two observers, one on the ground ($S$) and one in a moving train ($S'$), have different perceptions of the speed of the same object.
+
+\textbf{Newton's laws.} $\vec F=m\vec a$ with $\vec a=\dd\vec v/\dd t$. With no force acting, the state of a body is one of \emph{constant velocity}, which need not be rest. Forces occur in pairs, equal and opposite.
+
+\textbf{Isolated object.} An object on which no real force is expected to act.
+
+\textbf{Inertial frame.} A frame in which an isolated object is found to move with constant velocity is called an inertial frame of reference.\rdg{A1}{Torn title and torn left edge of the definition of an inertial frame}{``Special Relativity''; ``An isolated object is found to move with a constant velocity\dots''}
+
+\subsection{Velocity and acceleration in two inertial frames}
+The velocity of an object is different in different frames of reference.\rdg{A2}{Top line torn away}{``The velocity of an object is different in different frames of reference''} If two frames are both inertial, their relative velocity is constant.
+
+\begin{center}\begin{tikzpicture}[scale=1.05]
+\draw[ax] (0,0)--(5.4,0) node[right,lab]{$x$};\draw[ax] (0,0)--(0,2.5) node[above,lab]{$y$};\node[lab,below left] at (0,0){$O$};\node[lab] at (.35,2.3){$S$};
+\draw[ax] (2.6,1)--(5.4,1) node[right,lab]{$x'$};\draw[ax] (2.6,1)--(2.6,2.8) node[above,lab]{$y'$};\node[lab,below right] at (2.55,1.02){$O'$};\node[lab] at (2.95,2.6){$S'$};
+\draw[->,thick] (0,0)--(2.6,1) node[pos=.62,below=2pt,lab]{$\vec R$};\draw[->,thick] (0,0)--(4.4,2.6) node[pos=.42,above left=-1pt,lab]{$\vec r$};\draw[->,thick] (2.6,1)--(4.4,2.6) node[pos=.65,below right,lab]{$\vec r^{\,\prime}$};
+\fill (4.4,2.6) circle (1.6pt) node[above right,lab]{$P$};
+\end{tikzpicture}\end{center}
+\begin{align*}
+\vec r(t)&=\vec R(t)+\vec r^{\,\prime}(t)\quad\Rightarrow\quad \vec v=\vec v_0+\vec v^{\,\prime},\qquad
+\dv{\vec v}{t}=\dv{\vec v^{\,\prime}}{t}\quad\Rightarrow\quad \key{\vec a=\vec a^{\,\prime}}
+\end{align*}
+Here $\vec v_0=\dd\vec R/\dd t$ is the velocity of the origin $O'$ of $S'$ with respect to $S$,\corr{A2}{$\vec v_0$ = velocity of origin of $S$ w.r.t.\ $S'$}{$\vec v_0=\dd\vec R/\dd t$ = velocity of origin of $S'$ w.r.t.\ $S$} and it is independent of time. Velocity is frame dependent; acceleration is frame independent. The force $\vec F=m\vec a$ is therefore the same in all inertial frames (classically).
+
+\textbf{A difficulty.} The Lorentz force depends on velocity,
+\[\vec F=e(\vec E+\vec v\times\vec B),\]
+and Maxwell's theory contains a definite velocity, $c=1/\sqrt{\mu_0\varepsilon_0}$. In which frame is this the speed of light?
+
+\subsection{Relative velocity}
+\begin{enumerate}[label=(\Roman*)]
+\item $A$ moves with $v$ and $B$ with $u$ in the \emph{opposite} direction: $V_{AB}=v+u$.
+\item Both move in the \emph{same} direction: $V_{AB}=v-u$.
+\end{enumerate}
+
+\subsection{The special frame and the ether}
+From electromagnetic theory, perhaps there is a preferred (special) frame in which $c=1/\sqrt{\mu_0\varepsilon_0}$ holds, a frame at ``absolute rest''. Waves normally need a medium, so it was supposed that the entire space is filled with \emph{ether}, in which the stars and planets float, and that $c=1/\sqrt{\mu_0\varepsilon_0}$ is true in the ether frame. An observer moving through the ether with velocity $v$ along the light would then find $V_m=c-v$, i.e.\ $V_m+v=c$.
+
+\section{The Michelson--Morley experiment}
+\subsection{Speed of light relative to the earth}
+Let the earth move through the ether with its orbital velocity $v$.
+\begin{center}\begin{tikzpicture}[scale=1.1]
+\draw[ray] (0,0)--(1.4,2.2) node[midway,left,lab]{$c$};\draw[vel] (1.4,2.2)--(0,2.2) node[midway,above,lab]{$-v$};\draw[->,thick] (0,0)--(0,2.2) node[midway,left,lab]{$V_\perp$};
+\node[lab] at (.6,-.4){perpendicular to $\vec v$};
+\begin{scope}[shift={(5,0)}]
+\draw[ray] (0,1.7)--(3,1.7) node[midway,above,lab]{$c$};\draw[vel] (3,1.45)--(2,1.45) node[midway,below,lab]{$-v$};\draw[->,thick] (0,1.2)--(2,1.2) node[midway,below,lab]{$V_\parallel=c-v$ (out)};
+\draw[->,thick] (4,.3)--(0,.3) node[midway,below,lab]{$V_\parallel=c+v$ (back)};
+\node[lab] at (2,-.4){parallel to $\vec v$};\end{scope}
+\end{tikzpicture}\end{center}
+\[|V_\perp|=\sqrt{c^2-v^2},\qquad |V_\parallel|=c-v\ \text{(out)},\quad c+v\ \text{(back)}.\corr{A4}{$|V_\parallel|=\sqrt{c^2-v^2}$}{$|V_\parallel|=c\mp v$ (the next line of the notes uses this correctly)}\]
+
+\subsection{The apparatus}
+\begin{center}\begin{tikzpicture}
+\draw[very thick] (-.35,-.35)--(.35,.35);\node[lab] at (-.55,.42){$M$};
+\draw[fill=gray!20] (-3.6,-.3) rectangle (-2.8,.3);\node[lab] at (-3.2,-.55){source};
+\draw[ray] (-2.8,0)--(-.05,0);\draw[ray] (.05,.06)--(3,.06);\draw[ray] (3,-.06)--(.05,-.06);
+\draw[ray] (-.06,.05)--(-.06,2.4);\draw[ray] (.06,2.4)--(.06,.1);\draw[ray] (0,-.1)--(0,-1.5);
+\draw[very thick] (3.05,-.4)--(3.05,.4) node[right,lab]{$M_1$ (arm 1, $\parallel$)};\draw[very thick] (-.4,2.45)--(.4,2.45) node[right,lab]{$M_2$ (arm 2, $\perp$)};
+\draw[fill=gray!20] (-.25,-2.1) rectangle (.25,-1.5);\node[lab] at (1.1,-1.8){telescope};
+\node[lab] at (1.6,.33){$l$};\node[lab] at (-.3,1.3){$l$};\draw[vel] (3.9,-1.4)--(5.1,-1.4) node[right,lab]{$v$ (earth)};
+\end{tikzpicture}\end{center}
+$M$ is a half-silvered mirror at $45^\circ$; $M_1$ and $M_2$ are at equal distances $l$.
+\begin{align*}
+t_\parallel&=\frac{l}{c-v}+\frac{l}{c+v}=\frac{2lc}{c^2-v^2}=\frac{2l}{c}\Big(1-\frac{v^2}{c^2}\Big)^{-1}\simeq\frac{2l}{c}\Big(1+\frac{v^2}{c^2}\Big),\\
+t_\perp&=\frac{2l}{\sqrt{c^2-v^2}}=\frac{2l}{c}\Big(1-\frac{v^2}{c^2}\Big)^{-1/2}\simeq\frac{2l}{c}\Big(1+\frac{v^2}{2c^2}\Big),\\
+\Delta t&=t_\parallel-t_\perp\simeq\frac{l}{c}\,\frac{v^2}{c^2}.
+\end{align*}
+If $M_1$ and $M_2$ are slightly inclined, there is a gradual phase shift across the field of view and a fringe pattern is seen in the telescope. The time difference $\Delta t$ gives an additional phase difference.
+
+\subsection{Rotating the apparatus by \texorpdfstring{$90^\circ$}{90 degrees}}
+The arms interchange their roles, so $\Delta t'=-\dfrac{l}{c}\dfrac{v^2}{c^2}$, and
+\[\Delta T=\Delta t-\Delta t'=\frac{2l}{c}\frac{v^2}{c^2},\qquad \text{fringe shift }\ \Delta N=\frac{\Delta T}{T}=\frac{2l}{\lambda}\,\frac{v^2}{c^2}\qquad(\lambda=cT).\]
+\textbf{Result.} No such shift was found (a null result). Theory and experiment do not agree, which was a blow to the ether hypothesis.
+
+\section{Postulates of special relativity}
+\begin{enumerate}
+\item The laws of physics are the same in all inertial frames of reference. (There is no ether.)
+\item The speed of light in vacuum, $c$, is the same in all inertial frames.\corr{A7}{``same in all the frames''}{the same in all \emph{inertial} frames}
+\end{enumerate}
+\textbf{Consequences.} There is no absolute rest, no absolute velocity and no ether. All inertial observers measure the same $c$; this contradicts the ordinary addition of velocities, so the formula for relative velocity must be modified.
+
+\section{The Galilean transformation}
+\emph{Transformation}: expressing the coordinates, velocity and other dynamical variables of one frame in terms of those of another. Let $S'$ move with $v$ along $x$, and let the clocks read zero when the origins coincide.
+\begin{align*}
+x'&=x-vt,& y'&=y,& z'&=z,& t'&=t; &\qquad x&=x'+vt',\ \ y=y',\ \ z=z',\ \ t=t'.\\
+u_x'&=u_x-v,& u_y'&=u_y,& u_z'&=u_z; &&&\qquad u_x&=u_x'+v,\ \ u_y=u_y',\ \ u_z=u_z'.
+\end{align*}
+
+\begin{example}[Galilean]
+A particle leaves the origin of $S$ at $t=0$ with $u=5\un{m\,s^{-1}}$ at $\theta=\tan^{-1}(3/4)$ to the $x$-axis. Find its position in $S$ at $t=2\un{s}$. If $S'$ moves with $v=1\un{m\,s^{-1}}$ with respect to $S$, find its position and speed in $S'$ at $t=2\un s$.
+\soln $\cos\theta=\tfrac45$, $\sin\theta=\tfrac35$: $u_x=4$, $u_y=3$, $u_z=0\un{m\,s^{-1}}$. In $S$: $(x,y,z)=(8,6,0)\un m$. In $S'$:
+\[x'=8-1\times2=6\un m,\quad y'=6\un m,\quad z'=0;\qquad u_x'=3,\ u_y'=3,\ u_z'=0\un{m\,s^{-1}},\corr{A8}{$x'=8-2(2)=4$ m}{$x'=8-1(2)=6$ m, since the problem gives $v=1$ m/s (also used in $u_x'=3$)}\]
+so the speed is $\sqrt{18}=4.24\un{m\,s^{-1}}$. Check: $u_x't=6\un m=x'$.
+\end{example}
+
+\subsection{Simultaneity in Galilean relativity}
+Events that are simultaneous in one frame are simultaneous in every frame.\rdg{A9}{Sentence with crossed-out words ending ``simultaneous \dots\ forever''}{``simultaneous in every frame'' (what the example that follows shows)}
+
+\begin{example}[two balls]
+An observer exactly half way along a running compartment of length $L$ throws two balls at the same time with speed $u'$ (as measured in the compartment), one towards the front and the other towards the back. When do they hit the walls?
+\soln In $S'$ (compartment): $t_1'=t_2'=L/2u'$. In $S$ (ground), the speeds are $u'+v$ (front ball) and $u'-v$ (back ball, backwards), and the walls move too:
+\begin{align*}
+\text{front:}\quad \tfrac L2+vt_1&=(u'+v)t_1 \ \Rightarrow\ t_1=\frac{L}{2u'},&
+\text{back:}\quad \tfrac L2-vt_2&=(u'-v)t_2 \ \Rightarrow\ t_2=\frac{L}{2u'}.\corr{A9}{$t_1=\dfrac{\text{distance}}{2(u'+v)}$, $t_2=\dfrac{\text{distance}}{2(v-u')}$}{no factor 2, since the distance is already $\frac L2\pm vt$: $t_1=\dfrac{L/2+vt_1}{u'+v}$; the backward speed is $u'-v$: $t_2=\dfrac{L/2-vt_2}{u'-v}$}
+\end{align*}
+The front ball is faster, but it has to travel a larger distance because of the motion of the wall. The events are simultaneous in both frames.
+\end{example}
+
+\subsection{Light treated with the Galilean transformation}
+The second postulate is not compatible with the Galilean transformation. Events simultaneous in one frame need not be simultaneous in another: simultaneity becomes relative.
+
+\begin{example}[light pulse, classical treatment]\label{ex:pulse}
+A light pulse leaves the origin at $t=0$ in the $x$--$y$ plane at $\tan^{-1}(3/4)$ to the $x$-axis. Find its position at $t=2\e{-6}\un s$ in $S$, and in $S'$ moving at $0.6c$, using the Galilean transformation.
+\soln $u_x=0.8c$, $u_y=0.6c$, so $(x,y,z)=(480,360,0)\un m$.
+\[x'=x-vt=480-360=120\un m,\quad y'=360\un m,\quad z'=0.\]
+\[u_x'=\frac{120}{2\e{-6}}=0.6\e8\un{m\,s^{-1}}=0.2c,\qquad u_y'=1.8\e8\un{m\,s^{-1}}=0.6c,\corr{A11}{$u_x'=60\times10^6=0.6c$ and $u_y'=1.8\times10^8=1.8c$}{$60\times10^6$ m/s $=0.2c$ and $1.8\times10^8$ m/s $=0.6c$}\]
+\[|u'|=\sqrt{u_x'^2+u_y'^2+u_z'^2}=\sqrt{0.2^2+0.6^2}\,c=0.632c\simeq1.9\e8\un{m\,s^{-1}}\neq c.\corr{A11}{$u'=\sqrt{u_x'+u_y'+u_z'}$; result $1.9c$}{components must be squared; result $1.9\times10^8$ m/s $=0.632c$}\]
+The Galilean transformation violates the second postulate.
+\end{example}
+
+\begin{example}[light in a compartment]\label{ex:lightcomp}
+Repeat the two-ball problem with light sent to the front wall (event I) and to the back wall (event II) at $t=0$.
+\soln In $S'$, both take $t'=L'/2c$: simultaneous. In $S$ light also moves with speed $c$ in both directions, so with $L$ the length of the compartment in $S$,
+\[ct_{\rm I}=\tfrac L2+vt_{\rm I}\Rightarrow t_{\rm I}=\frac{L}{2(c-v)},\qquad ct_{\rm II}=\tfrac L2-vt_{\rm II}\Rightarrow t_{\rm II}=\frac{L}{2(c+v)}.\rdg{A11}{``W.r.t.\ $S$, $t=$'' left blank}{$t_{\rm I}=L/2(c-v)$ and $t_{\rm II}=L/2(c+v)$ worked out from the second postulate}\]
+$t_{\rm II}<t_{\rm I}$: the events are not simultaneous in $S$, so $t=t'$ cannot hold.
+\end{example}
+\section{The Lorentz transformation}
+\subsection{Form of the transformation}
+Homogeneity of space and time requires a linear transformation:
+\begin{align*}
+x'&=B_{xx}x+B_{xy}y+B_{xz}z+B_{xt}t+C_1,& y'&=B_{yx}x+B_{yy}y+B_{yz}z+B_{yt}t+C_2,\\
+z'&=B_{zx}x+B_{zy}y+B_{zz}z+B_{zt}t+C_3,& t'&=B_{tx}x+B_{ty}y+B_{tz}z+B_{tt}t+C_4.
+\end{align*}
+\begin{itemize}
+\item The origins coincide at $t=t'=0$, so $C_1=C_2=C_3=C_4=0$.
+\item An event in the $xy$, $yz$ or $zx$ plane has $z=0$, $x=0$ or $y=0$ respectively; an event on the $x$, $y$ or $z$ axis has $y=z=0$, $x=z=0$ or $x=y=0$. The $x$ and $x'$ axes always coincide, and the $xy$ and $xz$ planes coincide with $x'y'$ and $x'z'$; hence $y'=B_{yy}y$ and $z'=B_{zz}z$.
+\item The plane $x'=0$ moves with $v$: $x'=0$ when $x=vt$. Hence $x'=B_{xx}(x-vt)$.
+\item \emph{Symmetry.} Take two events simultaneous in $S$ at $(x_0,y_0,z_0)$ and $(x_0,-y_0,-z_0)$. If $t'$ depended on $y$ or $z$, they would occur at different times in $S'$, which violates the isotropy of space. Hence $B_{ty}=B_{tz}=0$.
+\end{itemize}
+\[x'=B_{xx}(x-vt),\qquad y'=B_{yy}y,\qquad z'=B_{zz}z,\qquad t'=B_{tx}x+B_{tt}t.\corr{A12}{$t'=t_{tx}x+B_{tt}t$}{$t'=B_{tx}x+B_{tt}t$}\]
+
+\subsection{Determining the coefficients}
+\textbf{Transverse directions.} All inertial frames are equivalent. A rod of unit length at rest on the $y$-axis of $S$ ($y=1$) has $y'=B_{yy}$ in $S'$. A rod of unit length at rest on the $y'$-axis ($y'=1$) has $y=1/B_{yy}$ in $S$. Equivalence requires $B_{yy}=1/B_{yy}$, so $B_{yy}=1$ (positive root). Likewise $B_{zz}=1$.
+
+\textbf{Light flash.} Let a flash be emitted at the coincident origins at $t=t'=0$. By the second postulate the wavefront is a sphere in both frames:
+\[x^2+y^2+z^2=c^2t^2,\qquad x'^2+y'^2+z'^2=c^2t'^2.\]
+Substituting, $B_{xx}^2(x-vt)^2+y^2+z^2=c^2(B_{tx}x+B_{tt}t)^2$, that is
+\[(B_{xx}^2-c^2B_{tx}^2)x^2+y^2+z^2-2(B_{xx}^2v+c^2B_{tt}B_{tx})xt=(B_{tt}^2c^2-B_{xx}^2v^2)t^2.\]
+Comparing with the first equation:
+\[B_{xx}^2-c^2B_{tx}^2=1,\qquad B_{xx}^2v+c^2B_{tt}B_{tx}=0,\qquad B_{tt}^2c^2-B_{xx}^2v^2=c^2.\corr{A14}{$B_{xt}$ in the comparison equations}{$B_{tx}$, the coefficient of $x$ in $t'$}\]
+The solution is $B_{xx}=B_{tt}=\gamma$, $B_{tx}=-\gamma v/c^2$:
+\begin{equation}\label{eq:LT}
+\key{x'=\gamma(x-vt),\quad y'=y,\quad z'=z,\quad t'=\gamma\Big(t-\frac{vx}{c^2}\Big),\qquad \gamma=\frac{1}{\sqrt{1-\beta^2}},\ \ \beta=\frac vc}
+\end{equation}
+
+\subsection{Special cases and the inverse}
+\begin{enumerate}
+\item For $v\ll c$, $\gamma\to1$: $x'\simeq x-vt$ and $t'=t-vx/c^2\simeq t$, the Galilean transformation.\corr{A15}{$t'=t-\dfrac vx$}{$t'\simeq t-\dfrac{vx}{c^2}\simeq t$}
+\item An event at $x=0$ in $S$ appears at $x'=0$ only if $t=0$ (this is also true classically). An event at $t=0$ appears at $t'=0$ only if it is at $x=0$ (this is purely relativistic).
+\item Inverse: interchange primed and unprimed quantities and put $v\to-v$,
+\begin{equation}\label{eq:ILT}x=\gamma(x'+vt'),\quad y=y',\quad z=z',\quad t=\gamma\Big(t'+\frac{vx'}{c^2}\Big).\corr{A15}{$x=\gamma(x'+vt)$ and $t=\gamma(t'+vx^2/c^2)$}{$x=\gamma(x'+vt')$ and $t=\gamma(t'+vx'/c^2)$}\end{equation}
+\end{enumerate}
+
+\begin{example}[the light pulse again]
+Redo Example~\ref{ex:pulse} with the Lorentz transformation.
+\soln $\gamma=1/\sqrt{1-0.36}=1.25$.\rdg{A15}{Ink smudge over the numerical working}{$\gamma=1/\sqrt{1-0.36}=1.25$, $x'=1.25(480-0.6c\times2\times10^{-6})=150$ m}
+\begin{align*}
+x'&=1.25\,(480-360)=150\un m,\quad y'=360\un m,\quad z'=0,\\
+t'&=1.25\Big(2\e{-6}-\frac{0.6\times480}{c}\Big)=1.3\e{-6}\un s.
+\end{align*}
+The pulse has travelled for $1.3\un{\mu s}$ in $S'$ but for $2\un{\mu s}$ in $S$.
+\[u_x'=\frac{150}{1.3\e{-6}}=1.154\e8,\quad u_y'=\frac{360}{1.3\e{-6}}=2.769\e8,\quad |u'|=3\e8\un{m\,s^{-1}}=c.\]
+The second postulate is satisfied.
+\end{example}
+
+\section{Length contraction}
+\textbf{Proper length}: the length measured in the frame in which the object is at rest (its \emph{proper frame}). Length is longest in the proper frame and is contracted in all other frames.
+
+\subsection{Derivation}
+For a moving rod time matters: the difference of the coordinates of the ends is the length only if both ends are measured at the \emph{same time}. Let a rod $AB$ be at rest in $S'$.
+\begin{center}\begin{tikzpicture}
+\axesat{0}{0}{$S$}{}\draw[ax] (4,0)--(9,0) node[right,lab]{$x'$};\draw[ax] (4,0)--(4,1.5) node[above,lab]{$y'$};\node[lab] at (4.35,1.25){$S'$};
+\draw[fill=gray!30] (5.2,0) rectangle (7.6,.18);\node[lab] at (5.2,-.28){$A$};\node[lab] at (7.6,-.28){$B$};\draw[<->] (5.2,.45)--(7.6,.45) node[midway,above,lab]{$L'$};
+\draw[vel] (4.9,1.2)--(6.1,1.2) node[right,lab]{$v$};\end{tikzpicture}\end{center}
+Event 1: $S$ measures the position of $A$, $(x_1,t_1)$. Event 2: $S$ measures the position of $B$, $(x_2,t_2)$. Then $x_2-x_1=L$ in $S$ if and only if $t_2=t_1=t$.\corr{A17}{``iff $t_2-t_1=t$''}{iff $t_2=t_1=t$ (simultaneous measurement in $S$)}
+\[x_2'=\gamma(x_2-vt),\quad t_2'=\gamma\Big(t-\frac{vx_2}{c^2}\Big);\qquad x_1'=\gamma(x_1-vt),\quad t_1'=\gamma\Big(t-\frac{vx_1}{c^2}\Big).\]
+So $x_2'-x_1'=\gamma(x_2-x_1)$, and $t_2'\neq t_1'$, which does not matter because the rod is at rest in $S'$:
+\begin{equation}\label{eq:LC}\key{L=\frac{L'}{\gamma}=L'\sq}\qquad L<L'.\corr{A17}{$L=\dfrac{L'}{\sqrt{1-v^2/c^2}}$}{$L=\dfrac{L'}{\gamma}=L'\sqrt{1-v^2/c^2}$}\end{equation}
+
+\begin{example}[tilted rod]
+A $1\un m$ rod is at rest in $S'$ with end $A$ at the origin, making $60^\circ$ with the $x'$-axis; $v=0.6c$. Find its length and its angle in $S$.
+\soln In $S'$: $\Delta x'=\cos60^\circ=0.5\un m$, $\Delta y'=\sin60^\circ=0.866\un m$. Only the $x$-component is contracted ($\gamma=1.25$):
+\[0.5=\gamma(x_2-x_1)\ \Rightarrow\ x_2-x_1=0.4\un m,\qquad \Delta y=0.866\un m.\corr{A18}{$1=\gamma(x_2-x_1)\Rightarrow x_2-x_1=0.8$ m in the working (the final $\theta$ and length are right); also $l=l_0/\sqrt{1-v^2/c^2}$ and ``$\gamma=1.25$ m''}{$0.5=\gamma(x_2-x_1)\Rightarrow0.4$ m (the $x$-component contracts); $l=l_0\sqrt{1-v^2/c^2}$; $\gamma$ has no unit}\]
+\[\tan\theta=\frac{0.866}{0.4}=2.165,\quad \theta=65.2^\circ;\qquad \text{length}=\sqrt{0.4^2+0.866^2}=\sqrt{0.16+0.75}=0.954\un m.\]
+\end{example}
+
+\begin{example}[lightning]
+In $S$, lightning strikes at $x=20\un{km}$ at $t=0$. $S'$ moves at $0.6c$. Where and when does it strike in $S'$?
+\soln
+\[x'=1.25\times20=25\un{km},\qquad t'=1.25\Big(0-\frac{0.6c\times20\e3}{c^2}\Big)=-5\e{-5}\un s.\corr{A19}{a factor $c$ is missing in $0.6\times20\times10^3/c^2$}{$0.6c\times20\times10^3/c^2=4\times10^{-5}$ s}\]
+In $S'$ the lightning struck \emph{before} the origins coincided: simultaneity is relative.\corr{A19}{the sketch for $S$ at $t=0$ shows $O$ and $O'$ apart (the text is right)}{at $t=0$ the origins coincide; they are $9$ km apart only in the $S'$ sketch}
+
+\begin{center}\begin{tikzpicture}
+\draw[thick] (0,0)--(5,0);\foreach \x/\l in {0/{$O\equiv O'$},5/{$P$}}{\fill (\x,0) circle (1.6pt);\node[lab,above] at (\x,.05){\l};}
+\draw[<->] (0,-.3)--(5,-.3) node[midway,below,lab]{$20\un{km}$};\node[lab] at (2.5,-1.1){$S$, at $t=0$};
+\begin{scope}[shift={(7,0)}]\draw[thick] (0,0)--(6.25,0);\foreach \x/\l in {0/{$O'$},2.25/{$O$},6.25/{$P$}}{\fill (\x,0) circle (1.6pt);\node[lab,above] at (\x,.05){\l};}
+\draw[<->] (0,-.3)--(2.25,-.3) node[midway,below,lab]{$9\un{km}$};\draw[<->] (2.25,-.3)--(6.25,-.3) node[midway,below,lab]{$16\un{km}$};\node[lab] at (3.1,-1.1){$S'$, at $t'=-5\e{-5}\un s$};\end{scope}
+\end{tikzpicture}\end{center}
+Consistency: seen from $S'$, $O$ moves $0.6c\times5\e{-5}\un s=9\un{km}$ before it meets $O'$. At the strike the distance $OP$ is $25-9=16\un{km}=20/1.25$, the contracted length.
+\end{example}
+
+\section{Time dilation}
+\textbf{Proper time interval}: the interval between two events measured in the frame in which both occur at the \emph{same place}.\corr{A20}{proper time: events ``at the same time''}{events at the same \emph{place}}
+Let the interval be proper in $S$ (same $x$). Then
+\begin{equation}\label{eq:TD}t_2'-t_1'=\gamma\Big[(t_2-t_1)-\frac{v}{c^2}(x_2-x_1)\Big]\ \Rightarrow\ \key{\Delta t'=\gamma\,\Delta\tau}\end{equation}
+The proper interval is the shortest one.
+
+\begin{example}[length of a platform]
+The length of a platform $AB$ is measured by an observer on it ($S$) and by one in a train ($S'$, speed $v$). Event I: the origin of $S'$ coincides with $A$. Event II: it coincides with $B$.
+\soln In $S$ the events are at different places and different times. $L=x_2-x_1=v(t_2-t_1)$ is the proper length, and the time is dilated: $t_2-t_1=\gamma\tau$. In $S'$ the time $\tau$ is proper because both events occur at the same \emph{place} (the origin of $S'$).\corr{A21}{``both events occur at the same time'' in $S'$}{at the same \emph{place}, $x_1'=x_2'=0$} Here $x_2'-x_1'=0\neq L'$; the length is obtained from the time of passage:
+\[L'=v\tau=\frac{v(t_2-t_1)}{\gamma}=\frac L\gamma.\]
+Time dilation and length contraction are consistent.
+\end{example}
+
+\begin{example}[cosmic-ray muons]
+Cosmic rays create $\mu$-mesons (muons) in the upper atmosphere. Their lifetime at rest is $2\un{\mu s}$ and their speed is $0.998c$. What fraction of those created at $20\un{km}$ reaches sea level?
+\soln The fraction surviving follows from $N=N_0e^{-t/\tau}$, with $t$ and $\tau$ measured in the \emph{same} frame.\rdg{A22}{Left margin eaten away}{``Assume an observer in meson frame and another observer in earth surface frame\dots\ fraction reaching earth can be calculated by $N=N_0e^{-t/\tau}$''} In the earth frame
+\[t=\frac{20\e3}{0.998\times3\e8}=6.68\e{-5}\un s,\qquad \gamma=\frac{1}{\sqrt{1-0.998^2}}=15.82.\]
+In the muon's frame the elapsed time is $t/\gamma=4.22\un{\mu s}$ (equivalently, in the earth frame the lifetime is $\gamma\tau=31.6\un{\mu s}$), so
+\[\frac{N}{N_0}=e^{-4.22/2}=e^{-2.11}\simeq0.12.\corr{A22}{$\exp(-6.68\times10^{-5}/2\times10^{-6})=0.12$}{that expression is $e^{-33.4}\sim3\times10^{-15}$ (no dilation); with $\gamma=15.82$ it is $e^{-2.11}=0.12$}\]
+About $12\%$ reach sea level. Without time dilation the fraction would be $e^{-33.4}\simeq3\e{-15}$, i.e.\ none.
+\end{example}
+
+\begin{example}[light emitted at the centre of a compartment]
+Light is emitted at the centre of a compartment of proper length $L'$. Event I: it reaches the front wall. Event II: it reaches the back wall. Find the coordinates in $S$ for $v=0.6c$.
+\soln In $S'$: $x_1'=\tfrac{L'}2$, $x_2'=-\tfrac{L'}2$, $t_1'=t_2'=\tfrac{L'}{2c}$. By the inverse transformation
+\begin{align*}
+x_1&=\gamma\Big(\frac{L'}2+0.6c\,\frac{L'}{2c}\Big)=0.8\,\gamma L',& t_1&=\frac{\gamma L'}{2c}\Big(1+\frac vc\Big),\\
+x_2&=\gamma\Big(-\frac{L'}2+0.6c\,\frac{L'}{2c}\Big)=-0.2\,\gamma L',& t_2&=\frac{\gamma L'}{2c}\Big(1-\frac vc\Big).\rdg{A22}{$\gamma$ looks like an 8 in $x_2=-0.2\gamma\times L'$; the sign in $t_2$ is overwritten}{$x_2=-0.2\,\gamma L'$; minus sign, $t_2=\frac{\gamma L'}{2c}(1-\frac vc)$, as the next line $\Delta t=\gamma L'v/c^2$ requires}
+\end{align*}
+So $t_2<t_1$ (the back wall is hit first), $\Delta t=t_1-t_2=\gamma L'v/c^2$ and $\Delta x=x_1-x_2=\gamma L'$. In $S'$ the events are simultaneous, so $\Delta x'=L'$ is the proper length.\corr{A23}{``in $S'$, $\Delta t'=0$, it has a proper time''}{$\Delta t'=0$ means \emph{simultaneous} in $S'$; no proper time exists, but $\Delta x'=L'$ is the proper length} In $S$ the front wall moves on by $v\Delta t$ between the two events, so the length is
+\[L=\Delta x-v\Delta t=\gamma L'\Big(1-\frac{v^2}{c^2}\Big)=\frac{L'}{\gamma}.\]
+This agrees with Example~\ref{ex:lightcomp}: $t_1=L/2(c-v)$ and $t_2=L/2(c+v)$.
+\end{example}
+
+\section{Velocity transformation}
+Given the velocity components of a particle in $S$, find them in $S'$. The relative velocity $v$ of the frames is constant; the particle velocities $\vec u$, $\vec u^{\,\prime}$ are instantaneous and need not be constant. Let the particle be at $x_1,t_1$ and later at $x_2,t_2$. The ratio $\Delta x/\Delta t$ is the average velocity; its limit as $\Delta t\to0$ is the instantaneous velocity.\corr{A24}{$\Delta x/\Delta t$ called the instantaneous velocity}{it is the average velocity; the limit $\Delta t\to0$ is instantaneous}
+\[\Delta x'=\gamma(\Delta x-v\Delta t),\quad\Delta y'=\Delta y,\quad\Delta z'=\Delta z,\quad\Delta t'=\gamma\Big(\Delta t-\frac{v\Delta x}{c^2}\Big).\]
+Dividing and taking the limit:
+\begin{equation}\label{eq:VT}\key{u_x'=\frac{u_x-v}{1-\frac{vu_x}{c^2}},\quad u_y'=\frac{u_y}{\gamma\big(1-\frac{vu_x}{c^2}\big)},\quad u_z'=\frac{u_z}{\gamma\big(1-\frac{vu_x}{c^2}\big)}}\end{equation}
+Inverse:
+\[u_x=\frac{u_x'+v}{1+\frac{vu_x'}{c^2}},\quad u_y=\frac{u_y'}{\gamma\big(1+\frac{vu_x'}{c^2}\big)},\quad u_z=\frac{u_z'}{\gamma\big(1+\frac{vu_x'}{c^2}\big)}.\]
+
+\begin{example}
+In $S$, $A$ moves at $0.8c$ and $B$ at $-0.9c$ along $x$. Find the velocity of $B$ in the frame of $A$.
+\soln Take $S'$ attached to $A$, $v=0.8c$:
+\[u_x'=\frac{-0.9c-0.8c}{1+0.72}=-\frac{1.7c}{1.72}=-0.988c,\qquad u_y'=u_z'=0.\]
+\end{example}
+
+\begin{example}[particle crossing a rod]
+A rod $AB$ of proper length $1\un m$ moves along $+x$ at $0.6c$ in $S$; a particle moves along $-x$ at $0.8c$. Find the time the particle takes to cross the rod in (a) the particle frame $S''$, (b) the rod frame $S'$, (c) the ground frame $S$.
+\soln Event 1: the particle reaches $B$ (front end). Event 2: it reaches $A$. In $S'$ the length is proper; in $S''$ the time is proper. Speed of the particle in $S'$:
+\[u_x'=\frac{-0.8c-0.6c}{1+0.48}=-\frac{1.4c}{1.48}=-0.946c.\]
+\begin{align*}
+\text{(b)}\quad \Delta t'&=\frac{1}{1.4c/1.48}=\frac{1.48}{1.4c}=3.52\e{-9}\un s.
+\end{align*}
+The Lorentz factors are $\gamma_{SS'}=1.25$, $\gamma_{SS''}=1/\sqrt{1-0.64}=1.67$ and $\gamma_{S'S''}=1/\sqrt{1-(1.4/1.48)^2}=1.48/0.48=3.08$.
+\begin{align*}
+\text{(a)}\quad \Delta t''&=\frac{\Delta t'}{\gamma_{S'S''}}=\frac{0.48}{1.4c}=1.14\e{-9}\un s,&
+\text{(c)}\quad \Delta t&=\gamma_{SS''}\,\Delta t''=1.90\e{-9}\un s.\corr{A27}{$\gamma_{SS'}$ used as the label in (c), and in $L''=L'/\gamma_{SS'}$}{$\gamma_{SS''}$ in (c) and $\gamma_{S'S''}$ in $L''$; the numbers used were the right ones}
+\end{align*}
+\emph{Check with lengths.} $L''=L'/\gamma_{S'S''}=0.48/1.48=0.324\un m$ and $\Delta t''=L''/(0.946c)=1.14\e{-9}\un s$. In $S$, $L=1/1.25=0.8\un m$, and the particle and the rod approach each other: $0.6c\,\Delta t+0.8c\,\Delta t=0.8\un m$ gives $\Delta t=1.90\e{-9}\un s$.\corr{A27}{$L=1/0.25=0.8$ m}{$L=1/1.25=0.8$ m}
+\end{example}
+
+\subsection{A three-event problem}
+\begin{example}[the ambulance]
+A train moves at $0.6c$ along $+x$, away from a hospital $H$ at the origin. A sick person in the train sends a light signal when $30\un{km}$ from $H$. At the instant the signal arrives, an ambulance $A$ passing the hospital along $+x$ at $0.8c$ is told to help. There are no delays. Find (1) the position and time of sending the signal in the $H$ and $A$ frames; (2) the position of the person in $H$ at $t=0$ and in $A$ at $t'=0$; (3) the time at which the ambulance reaches the person in $H$ and $A$.
+
+\begin{center}\begin{tikzpicture}[scale=.95]
+\draw[ax] (0,0)--(9.6,0) node[right,lab]{$x$};
+\fill (0,0) circle (2pt) node[below,lab]{$H$};\fill (1.5,0) circle (2pt) node[below=1pt,lab]{$30$ km};\fill (2.4,0) circle (2pt) node[below=1pt,lab,xshift=5pt]{$48$ km};\fill (9,0) circle (2pt) node[below=1pt,lab]{$192$ km};
+\draw[ray,decorate,decoration={snake,amplitude=1pt,segment length=6pt,post length=5pt}] (1.5,.35)--(.05,.35) node[midway,above,lab]{signal};
+\draw[vel] (2.4,.35)--(3.6,.35) node[right,lab]{person, $0.6c$};\draw[vel] (.1,1.15)--(1.9,1.15) node[right,lab]{ambulance, $0.8c$};\node[lab] at (9,.35){meeting};\end{tikzpicture}\end{center}
+\soln Let $t=t'=0$ when the hospital receives the signal (event 2), and let $S'$ be the ambulance frame, $v=0.8c$, $\gamma=5/3$.
+
+\emph{In $H$.} Event 1 (sending): $x_1=3\e4\un m$, $t_1=-3\e4/c=-1\e{-4}\un s$. In $10^{-4}\un s$ the person moves $0.6c\times10^{-4}=1.8\e4\un m$, so at $t=0$ the person is at $48\un{km}$. Event 3 (meeting):
+\[0.8c\,t_3=48\un{km}+0.6c\,t_3\ \Rightarrow\ t_3=8\e{-4}\un s,\qquad x_3=192\un{km}.\]
+\emph{In $A$.}
+\begin{align*}
+x_1'&=\tfrac53\big(3\e4+0.8c\times10^{-4}\big)=9\e4\un m,\\
+t_1'&=\tfrac53\Big(-10^{-4}-\frac{0.8\times3\e4}{c}\Big)=-3\e{-4}\un s,\\
+x_2'&=0,\quad t_2'=0,\quad x_3'=0,\\
+t_3'&=\tfrac53\Big(8\e{-4}-\frac{0.8\times19.2\e4}{c}\Big)=4.8\e{-4}\un s.
+\end{align*}
+Velocity of the person in $A$: $u_x'=\dfrac{0.6c-0.8c}{1-0.48}=-\dfrac{0.2c}{0.52}=-0.385c$. In $3\e{-4}\un s$ the person moves $3.46\e4\un m$ towards the ambulance, so at $t'=0$ is at\corr{A31}{heading ``position of the person in the $H$ frame''}{this calculation is in the $A$ frame, at $t'=0$}
+\[x'=90-34.6=55.4\un{km}.\]
+Check: $55.4\un{km}/0.385c=4.8\e{-4}\un s=t_3'$.
+\end{example}
+
+\section{Causality}
+\begin{example}[light clock across the train]
+Light is flashed in the $y'$ direction from the floor of a train and reflected from the roof at height $H$. Find its speed and path in $S$.
+\soln In $S'$: emission at $(0,0,0)$ with $u_y'=+c$; the light returns to the floor at $t'=2H/c$, $x'=0$, with $u_y'=-c$. In $S$: $u_x=v$, $u_y=\pm c/\gamma$, so
+\[u=\sqrt{v^2+\frac{c^2}{\gamma^2}}=\sqrt{v^2+c^2-v^2}=c.\]
+\begin{center}\begin{tikzpicture}
+\draw[thick] (-.5,0)--(5,0) (-.5,1.7)--(5,1.7);\draw[ray] (0,0)--(2.2,1.7);\draw[ray] (2.2,1.7)--(4.4,0);\draw[<->] (0,-.3)--(4.4,-.3) node[midway,below,lab]{$v\Delta t$};\draw[<->] (5.2,0)--(5.2,1.7) node[midway,right,lab]{$H$};\end{tikzpicture}\end{center}
+The path in $S$ is two sides of a triangle with base $v\Delta t$. $\Delta t'=2H/c$ is proper (same place), and $\Delta t=\gamma\,2H/c$.
+\end{example}
+
+\subsection{Order of events}
+Let two events have $\Delta x>0$ and $\Delta t>0$ in $S$:
+\[\Delta x'=\gamma(\Delta x-v\Delta t),\qquad \Delta t'=\gamma\Big(\Delta t-\frac{v\Delta x}{c^2}\Big)=\frac\gamma c\Big(c\Delta t-\frac vc\Delta x\Big).\]
+\textbf{Case 1: $\Delta x<c\Delta t$ (time-like).} $\Delta x'$ becomes zero or negative for $v\ge\Delta x/\Delta t$, which is less than $c$. $\Delta t'$ is always positive; to reverse it would need $v>c$.\corr{A33}{``$\Delta x'$ is negative''}{$\Delta x'$ \emph{can be made} zero or negative by choosing $v\ge\Delta x/\Delta t$}
+
+\textbf{Case 2: $\Delta x>c\Delta t$ (space-like).} $\Delta x'$ is always positive. $\Delta t'$ becomes zero or negative for $v\ge c^2\Delta t/\Delta x$, which is less than $c$.\corr{A34}{``$\Delta t'$ is negative''}{$\Delta t'$ \emph{can be made} zero or negative by choosing $v\ge c^2\Delta t/\Delta x$}
+
+\begin{center}\begin{tabular}{@{}lll@{}}\toprule
+ & Time-like, $|\Delta x|<c|\Delta t|$ & Space-like, $|\Delta x|>c|\Delta t|$\\\midrule
+Order in time & cannot be reversed & can be reversed\\
+Order in position & can be reversed & cannot be reversed\\
+A frame exists with & both events at the same place & both events at the same time\\
+Causal connection & possible & impossible\\\bottomrule\end{tabular}\end{center}
+\textbf{Causality.} If event $B$ is caused by event $A$, then $A$ must precede $B$ in every frame. If no signal travels faster than $c$, cause and effect are always separated by $\Delta x\le c\Delta t$, their order is the same in all frames, and causality is not violated.
+
+\begin{example}
+An event occurs at the origin at $t=0$, and a second one at $x=5\un m$, $0.01\un{\mu s}$ later. Is there a frame in which they occur (a) at the same place, (b) at the same time? With what velocity does it move?
+\soln $\Delta x=5\un m$, $c\Delta t=3\un m$: space-like.
+\begin{enumerate}[label=(\alph*)]
+\item $\Delta x'=0\Rightarrow v=\Delta x/\Delta t=5\e8\un{m\,s^{-1}}>c$: impossible.\corr{A36}{this case labelled ``occurs at the same time''}{it is the \emph{same place} case, $\Delta x'=0$}
+\item $\Delta t'=0\Rightarrow v=c^2\Delta t/\Delta x=1.8\e8\un{m\,s^{-1}}=0.6c$: possible.
+\end{enumerate}
+If instead a car covers the same $5\un m$ at $2\e8\un{m\,s^{-1}}$, then $\Delta t=2.5\e{-8}\un s$ and $c\Delta t=7.5\un m>\Delta x$: time-like.\corr{A36}{``time is same'' for the car's two events}{the interval is \emph{time-like}} Now $\Delta x'=0$ gives $v=2\e8\un{m\,s^{-1}}<c$ (the car's own frame), while $\Delta t'=0$ would need $v=4.5\e8\un{m\,s^{-1}}>c$: impossible.
+\end{example}
+
+\begin{example}[balls in a train]
+Two balls are thrown from the centre of a train of proper length $L'$ and hit the back wall (event 1) and the front wall (event 2).
+\soln $\Delta x'=L'$, $\Delta t'=0$: $\Delta x'>c\Delta t'$, space-like, so the time order can be reversed.\rdg{A37}{``(time \emph{yet} reversed)''}{``(time [order can] get reversed)''} In $S$, $\Delta x=\gamma L'$ and $\Delta t=\gamma vL'/c^2$.
+
+\emph{Second situation.} A ball is thrown from the back wall and hits the front wall, with speed $u'$. Then $\Delta x'=L'$, $\Delta t'=L'/u'$, and
+\[\Delta x'-c\Delta t'=L'\Big(1-\frac{c}{u'}\Big)<0:\quad\text{time-like};\qquad \Delta t=\frac{\gamma L'}{u'}\Big(1+\frac{vu'}{c^2}\Big),\]
+which is never negative: the ball cannot arrive before it is thrown, in any frame.
+\end{example}
+\section{Why momentum must be redefined}
+Consider a completely inelastic collision in $S$: $A$ (mass $m$) at $0.6c$ and $B$ (mass $m$) at $-0.6c$ stick together and come to rest. With the classical definition $\vec p=m\vec u$, momentum is conserved in $S$: $0=0$. Now look from $S'$, moving at $v=0.6c$:\rdg{A38}{Bottom corner folded over}{$u_y'^B=0$, $u_z'^B=0$ and the value $-1.2c/1.36$ (confirmed by the next page)}
+\[u_A'=0,\qquad u_B'=\frac{-0.6c-0.6c}{1+0.36}=-\frac{1.2c}{1.36}=-0.882c,\qquad u_C'=-0.6c.\]
+\[p_i'=-\frac{1.2}{1.36}mc=-0.882\,mc,\qquad p_f'=-(2m)(0.6c)=-1.2\,mc.\]
+For the observer in $S'$ momentum is not conserved. The definition of momentum must therefore be changed. The guide will be quantities that transform in a simple way, the \emph{four-vectors}.
+
+\section{Four-vectors}
+\subsection{Ordinary vectors under rotation}
+\begin{center}\begin{tikzpicture}[scale=1.1]
+\draw[ax] (0,0)--(3,0) node[right,lab]{$x$};\draw[ax] (0,0)--(0,2.4) node[above,lab]{$y$};
+\draw[ax,blue!60!black] (0,0)--(20:3) node[right,lab]{$x'$};\draw[ax,blue!60!black] (0,0)--(110:2.4) node[above,lab]{$y'$};
+\draw[->,very thick] (0,0)--(52:2.5) node[above right,lab]{$\vec A$};\draw (1.1,0) arc (0:20:1.1);\node[lab] at (10:1.35){$\varphi$};\end{tikzpicture}\end{center}
+For a rotation by $\varphi$ about the $z$-axis, $A_x'=A_x\cos\varphi+A_y\sin\varphi$, $A_y'=-A_x\sin\varphi+A_y\cos\varphi$, $A_z'=A_z$; in matrix form
+\[\begin{pmatrix}A_x'\\A_y'\\A_z'\end{pmatrix}=\begin{pmatrix}\cos\varphi&\sin\varphi&0\\-\sin\varphi&\cos\varphi&0\\0&0&1\end{pmatrix}\begin{pmatrix}A_x\\A_y\\A_z\end{pmatrix}.\corr{A39}{``in metric form''}{``in matrix form''}\]
+\begin{itemize}
+\item A \emph{vector} is a set of three numbers that transforms in this way. A \emph{scalar} does not change.
+\item The length of a vector and the dot product $\vec A\cdot\vec B$ are invariant under rotation.
+\item The cross product is itself a vector: its components change.
+\end{itemize}
+
+\subsection{Definition of a four-vector}
+A set of four quantities $(A_1,A_2,A_3,A_4)$ measured in an inertial frame $S$, which in $S'$ becomes $(A_1',A_2',A_3',A_4')$ with\rdg{A40}{Heading hidden in a fold; last line torn}{``Four Vectors''; ``$\fv A'\cdot\fv B'=\fv A\cdot\fv B$, Proved''}
+\begin{equation}\label{eq:M}
+\begin{pmatrix}A_1'\\A_2'\\A_3'\\A_4'\end{pmatrix}=\begin{pmatrix}\gamma&0&0&i\beta\gamma\\0&1&0&0\\0&0&1&0\\-i\beta\gamma&0&0&\gamma\end{pmatrix}\begin{pmatrix}A_1\\A_2\\A_3\\A_4\end{pmatrix}
+\end{equation}
+is called a \emph{four-vector}, written $\fv A$. The fourth component carries a factor $i=\sqrt{-1}$.
+
+\textbf{Dot product.} $\fv A\cdot\fv B=A_1B_1+A_2B_2+A_3B_3+A_4B_4$ is invariant. \emph{Proof.}
+\begin{align*}
+\fv A'\cdot\fv B'&=\gamma^2(A_1+i\beta A_4)(B_1+i\beta B_4)+A_2B_2+A_3B_3+\gamma^2(-i\beta A_1+A_4)(-i\beta B_1+B_4)\\
+&=\gamma^2(1-\beta^2)A_1B_1+A_2B_2+A_3B_3+\gamma^2(1-\beta^2)A_4B_4=\fv A\cdot\fv B,
+\end{align*}
+since the cross terms cancel and $\gamma^2(1-\beta^2)=1$. The length is $|\fv A|=\sqrt{\fv A\cdot\fv A}$.
+
+\subsection{Position and displacement four-vectors}
+\[\fv X=(x,y,z,ict),\qquad \Delta\fv s=(\Delta x,\Delta y,\Delta z,ic\Delta t).\]
+Putting $\fv X$ into \eqref{eq:M} gives back the Lorentz transformation: $x'=\gamma x+i\beta\gamma(ict)=\gamma(x-vt)$ and $ict'=-i\beta\gamma x+\gamma\,ict$, i.e.\ $t'=\gamma(t-vx/c^2)$. The square of the length,
+\begin{equation}\key{(\Delta s)^2=\Delta x^2+\Delta y^2+\Delta z^2-c^2\Delta t^2}\end{equation}
+is a \emph{four-scalar}: the same in all inertial frames.
+
+\subsection{Proper time interval}
+In the frame where both events occur at the same position, $(\Delta s)^2=-c^2(\Delta\tau)^2$. Hence, in any frame,
+\begin{equation}\key{(\Delta\tau)^2=-\frac{(\Delta s)^2}{c^2}=\Delta t^2-\frac{\Delta x^2+\Delta y^2+\Delta z^2}{c^2}}\end{equation}
+
+\begin{example}
+Event 1: $x=150\un m$, $t=0.3\un{\mu s}$. Event 2: $x=210\un m$, $t=0.4\un{\mu s}$. Find the proper time interval, and verify the result in $S'$ moving at $0.6c$.
+\soln $\Delta x=60\un m$, $c\Delta t=30\un m$: $\Delta x>c\Delta t$, space-like.\rdg{A42}{Lower-left corner folded over the last line}{$(900-3600)/c^2=-2700/c^2$}
+\[(\Delta\tau)^2=\frac{1}{c^2}\big(c^2\Delta t^2-\Delta x^2\big)=\frac{900-3600}{c^2}=-\frac{2700}{c^2}\ \Rightarrow\ \Delta\tau=0.173\,i\un{\mu s}.\corr{A42}{$(\Delta\tau)^2=-\dfrac1{c^2}\big(\Delta t^2-(\Delta x^2+\Delta y^2+\Delta z^2)\big)$}{$(\Delta\tau)^2=\dfrac1{c^2}\big(c^2\Delta t^2-(\Delta x^2+\Delta y^2+\Delta z^2)\big)$}\rdg{A43}{The boxed answer can be read as $0.173i$ or $0.175i$}{$\sqrt{2700}/c=0.1732\ \mu$s, so $0.173i\ \mu$s}\]
+It is imaginary: for a space-like pair there is no frame in which the events are at one place, hence no proper time. (Instead there is a proper distance, $\sqrt{2700}=52.0\un m$.)
+
+In $S'$: $\Delta x'=1.25(60-0.6\times30)=52.5\un m$ and $c\Delta t'=1.25(30-0.6\times60)=-7.5\un m$, i.e.\ $\Delta t'=-2.5\e{-8}\un s$.
+\[(\Delta\tau')^2=\frac{(-7.5)^2-(52.5)^2}{c^2}=-\frac{2700}{c^2}.\corr{A43}{squares missing under the root for $\Delta t'$ and $\Delta x'$}{$\big[(c\Delta t')^2-(\Delta x')^2\big]/c^2$}\]
+The same value, as it must be.
+\end{example}
+
+\begin{example}[object passing a tower]
+An object moving along $-y$ at constant velocity passes a fixed tower of height $288\un m$ in $1.2\un{\mu s}$. Find the proper time interval, and verify it in $S'$ ($0.6c$ along $+x$) and in the frame of the object.
+\soln
+\[\Delta\tau=\sqrt{(1.2\e{-6})^2-\frac{288^2}{9\e{16}}}=0.72\un{\mu s}.\]
+\emph{In $S'$} ($\gamma=1.25$): $\Delta x'=-1.25\times0.6c\times1.2\e{-6}=-270\un m$, $\Delta y'=-288\un m$, $\Delta t'=1.5\e{-6}\un s$.\corr{A44}{$\Delta t'=1.5\times10^{-5}$ s}{$\Delta t'=1.25\times1.2\times10^{-6}=1.5\times10^{-6}$ s}
+\[\Delta\tau'=\sqrt{2.25\e{-12}-\frac{270^2+288^2}{9\e{16}}}=0.72\un{\mu s}.\]
+\emph{In the object's frame $S''$:} $u=288/1.2\e{-6}=2.4\e8\un{m\,s^{-1}}=0.8c$, $\gamma=\tfrac53$. The boost is along $-y$: $\Delta y''=\gamma(\Delta y+u\Delta t)=0$ (same place) and $\Delta t''=\gamma(\Delta t+u\Delta y/c^2)=0.72\un{\mu s}$, the proper time. Going back, $\Delta t=\gamma\Delta\tau=\tfrac53\times0.72=1.2\un{\mu s}$.
+\end{example}
+
+\subsection{Velocity four-vector}
+Let a particle be at $x_1,y_1,z_1$ at time $t_1$ and later, at $t_2$, at $x_2,y_2,z_2$. Dividing the displacement four-vector by $\Delta t$ does not give a four-vector, because $\Delta t$ is not a four-scalar; dividing by the proper time $\Delta\tau$ does:
+\[\fv U=\dv{\fv s}{\tau}=\Big(\dv x\tau,\dv y\tau,\dv z\tau,ic\dv t\tau\Big),\qquad \dd\tau=\frac{\dd t}{\gamma_u},\quad \gamma_u=\frac{1}{\sqrt{1-u^2/c^2}},\]
+\begin{equation}\key{\fv U=\gamma_u(u_x,u_y,u_z,ic)}\end{equation}
+Note the difference between $\gamma$ (relative velocity $v$ of the frames) and $\gamma_u$ (velocity $u$ of the particle).
+
+\textbf{Transformation.} From the fourth row of \eqref{eq:M}, then the others:
+\begin{equation}\label{eq:gu}\gamma_{u'}=\gamma\gamma_u\Big(1-\frac{vu_x}{c^2}\Big);\qquad u_x'=\frac{u_x-v}{1-\frac{vu_x}{c^2}},\quad u_y'=\frac{u_y}{\gamma\big(1-\frac{vu_x}{c^2}\big)},\quad u_z'=\frac{u_z}{\gamma\big(1-\frac{vu_x}{c^2}\big)},\corr{A46}{last box reads $u_z=\gamma[\dots]$}{$u_z'=\dfrac{u_z}{\gamma(1-vu_x/c^2)}$}\end{equation}
+the velocity transformation again. \textbf{Square of the length:}
+\[\fv U\cdot\fv U=\gamma_u^2(u^2-c^2)=-c^2,\]
+a four-scalar.\corr{A47}{$-c^2$ called the \emph{length} of the four-velocity}{it is the \emph{square} of the length}
+
+\begin{example}
+In $S$ a particle has $u_y=-0.8c$. Find its velocity four-vector in $S$ and in $S'$ ($v=0.6c$).
+\soln $\gamma_u=\tfrac53$: $\fv U=\big(0,-\tfrac43c,0,\tfrac53ic\big)$. In $S'$: $u_x'=-0.6c$, $u_y'=-0.8c/1.25=-0.64c$, and
+\[\gamma_{u'}=\frac{1}{\sqrt{1-(0.36+0.4096)}}=\frac{1}{0.48}=2.083,\qquad \fv U'=\Big(-\tfrac54c,-\tfrac43c,0,\tfrac{1}{0.48}ic\Big).\corr{A48}{$u_y'$ as $1.92\times10^8$ mixed with values in units of $c$; labels $S$ and $S'$ interchanged}{$u_y'=-0.64c$ ($=-1.92\times10^8$ m/s); $\fv U'$ belongs to $S'$}\]
+\emph{Check with the matrix} ($\gamma=\tfrac54$, $\beta\gamma=\tfrac34$): $U_1'=i\tfrac34\cdot\tfrac53ic=-\tfrac54c$, $U_2'=-\tfrac43c$, $U_4'=\tfrac54\cdot\tfrac53ic=\tfrac{25}{12}ic=\tfrac{ic}{0.48}$.
+\end{example}
+
+\section{Momentum--energy four-vector}
+Multiplying the velocity four-vector by a four-scalar gives another four-vector. The suitable scalar is the \emph{rest mass} (proper mass) $m_0$, which does not depend on the frame:
+\begin{equation}\fv P=m_0\fv U=m_0\gamma_u(u_x,u_y,u_z,ic).\corr{A49}{``Momentum should be multiplied with mass and velocity four vector''}{momentum four-vector $=$ rest mass $\times$ velocity four-vector}\end{equation}
+The value of the momentum differs from frame to frame, but the \emph{conservation law} must hold in all of them.
+
+\subsection{Conservation in all frames}
+Let $I$ and $F$ denote the initial and final states and sum over all particles (the number may change). In $S$ suppose $\sum p_x^I=\sum p_x^F$, and similarly for $y$, $z$. In $S'$
+\[\sum p_x'^{\,I}=\gamma\sum p_x^I+i\beta\gamma\sum P_4^I,\qquad \sum p_x'^{\,F}=\gamma\sum p_x^F+i\beta\gamma\sum P_4^F.\]
+These are equal only if $\sum P_4^I=\sum P_4^F$: \emph{the fourth component must be conserved too}.\corr{A50}{primes missing on the $S'$ sums; one label $n$ for both states}{primes restored; the numbers of initial and final particles may differ}
+
+\subsection{Meaning of the fourth component}
+\[P_4=i\gamma_um_0c=\frac{iE}{c},\qquad \key{E=\gamma_um_0c^2=mc^2,\quad \vec p=\gamma_um_0\vec u=m\vec u,\quad m=\frac{m_0}{\sqrt{1-u^2/c^2}}}\corr{A51}{$\gamma_u=\sqrt{1-u^2/c^2}$}{$\gamma_u=1/\sqrt{1-u^2/c^2}$}\]
+Conservation of energy is needed for conservation of momentum to hold in all frames.
+\begin{itemize}
+\item $u=0$: $\vec p=0$ and $E=m_0c^2$, the \emph{rest-mass energy}. Mass and energy are equivalent.
+\item $u\ll c$: $\vec p\simeq m_0\vec u$ and $E\simeq m_0c^2+\tfrac12m_0u^2$; classical mechanics is recovered.
+\end{itemize}
+\textbf{Kinetic energy:}\quad $K=E-m_0c^2=(\gamma_u-1)m_0c^2\ \simeq\ \tfrac12m_0u^2$ for $u\ll c$.
+
+\subsection{Transformation and invariant}
+\begin{equation}\label{eq:PT}\key{p_x'=\gamma\Big(p_x-\frac{vE}{c^2}\Big),\quad p_y'=p_y,\quad p_z'=p_z,\quad E'=\gamma(E-vp_x)}\end{equation}
+\[\fv P\cdot\fv P=p^2-\frac{E^2}{c^2}=-m_0^2c^2\quad\Rightarrow\quad\key{E^2=p^2c^2+m_0^2c^4}\]
+With $E=K+m_0c^2$: $p^2c^2=K^2+2m_0c^2K$; for $K\ll m_0c^2$ this gives the classical $K=p^2/2m_0$.
+
+\textbf{Zero rest mass.} If $m_0=0$ and $u<c$, then $E=0$ and $p=0$: nothing is there. If $u=c$, $E$ and $p$ take the indeterminate form $0/0$ and may be finite, with
+\[E=pc.\corr{A54}{a vector sign on $E$}{energy is not a vector: $E=pc$}\]
+
+\subsection{Collisions}
+\begin{example}[the inelastic collision again]
+Two particles of rest mass $m_0$ with velocities $\pm0.6c$ stick together. Check conservation in $S$ and in $S'$ ($v=0.6c$).
+\soln \emph{In $S$.} $\gamma_u=1.25$: $p=\pm1.25\,m_0(0.6c)=\pm0.75\,m_0c$, total $0$. Energy: $2\times1.25\,m_0c^2=2.5\,m_0c^2$. After the collision the body, of rest mass $M_0$, is at rest, so
+\[M_0c^2=2.5\,m_0c^2\ \Rightarrow\ M_0=2.5\,m_0.\corr{A55}{mass after the collision written as $2m$}{unknown rest mass $M_0$, found to be $2.5m_0$}\]
+The rest mass has \emph{increased}: kinetic energy has become rest-mass energy.
+
+\emph{In $S'$.} $u_1'=0$ and $u_2'=-\dfrac{1.2c}{1.36}$ with $\gamma_{u_2'}=\dfrac{1}{\sqrt{1-(1.2/1.36)^2}}=\dfrac{1.36}{0.64}=2.125$.\corr{A57}{$u_y$, $u_z$ in the denominators of $u_y'$, $u_z'$}{the denominators contain $u_x$: $\gamma(1-vu_x/c^2)$}
+\begin{center}\begin{tabular}{@{}lcc@{}}\toprule
+In $S'$ & Before & After ($u'=-0.6c$, $\gamma_{u'}=1.25$)\\\midrule
+$p_x'$ & $0-2.125\cdot\frac{1.2}{1.36}\,m_0c=-1.875\,m_0c$ & $-1.25(0.6c)(2.5m_0)=-1.875\,m_0c$\\
+$E'$ & $m_0c^2+2.125\,m_0c^2=3.125\,m_0c^2$ & $1.25(2.5m_0)c^2=3.125\,m_0c^2$\\\bottomrule\end{tabular}\end{center}
+Both are conserved in both frames.\rdg{A56--57}{Two sheets are bound in the wrong order}{the page numbered 50 in the notes (scan 57) is read before scan 56}
+\end{example}
+
+\begin{example}[fast particle hitting one at rest]
+A particle of rest mass $m_0$ and kinetic energy $6m_0c^2$ strikes and sticks to an identical particle at rest. Find the rest mass and the velocity of the composite particle.
+\soln $E_1=7m_0c^2$, so $p_1c=\sqrt{49-1}\,m_0c^2$, $p_1=\sqrt{48}\,m_0c$. Total energy $E=7m_0c^2+m_0c^2=8m_0c^2$.\corr{A58}{$E=m_0c^2$ after the collision; $1/\sqrt{1-v^2/c^2}=4$ after squaring}{$E=8m_0c^2$ and $1/(1-v^2/c^2)=4$ (the next lines and the results are right)}
+\[E^2=p^2c^2+M_0^2c^4:\quad 64m_0^2=48m_0^2+M_0^2\ \Rightarrow\ M_0=4m_0.\]
+\[\gamma=\frac{E}{M_0c^2}=2\ \Rightarrow\ u=\frac{\sqrt3}{2}c=0.866c.\]
+\end{example}
+
+\section{Photons}
+A photon has zero rest mass: $E=h\nu$ and $p=\dfrac{E}{c}=\dfrac{h\nu}{c}$. The photoelectric effect uses conservation of energy; the Compton effect uses conservation of momentum as well.
+
+\subsection{Compton effect}
+A photon is scattered by a free electron at rest.
+\begin{center}\begin{tikzpicture}
+\draw[ray,decorate,decoration={snake,amplitude=1.5pt,segment length=8pt,post length=6pt}] (-3,0)--(-.15,0) node[midway,above=3pt,lab]{$h\nu$};
+\fill (0,0) circle (2.5pt) node[below left=2pt,lab]{$e^-$ at rest};\draw[dashed] (0,0)--(3,0);
+\draw[ray,decorate,decoration={snake,amplitude=1.5pt,segment length=8pt,post length=6pt}] (0,0)--(40:2.8) node[above,lab]{$h\nu'$};
+\draw[->,thick] (0,0)--(-32:2.6) node[right,lab]{$e^-$, $\vec p$};\node[lab] at (20:1.15){$\theta$};\node[lab] at (-16:1.25){$\phi$};\draw (.8,0) arc (0:40:.8);\draw (.9,0) arc (0:-32:.9);\end{tikzpicture}\end{center}
+\begin{align}
+h\nu+m_0c^2&=h\nu'+E_e,&&\text{(energy)}\\
+\frac{h\nu}{c}&=\frac{h\nu'}{c}\cos\theta+p\cos\phi,&&\text{(momentum, $x$)}\\
+0&=\frac{h\nu'}{c}\sin\theta-p\sin\phi,&&\text{(momentum, $y$)}\\
+E_e^2&=p^2c^2+m_0^2c^4.
+\end{align}
+Eliminating $\phi$: $\;p^2c^2=(h\nu)^2+(h\nu')^2-2(h\nu)(h\nu')\cos\theta$. From the energy equation, $E_e=h(\nu-\nu')+m_0c^2$, so
+\[p^2c^2=E_e^2-m_0^2c^4=h^2(\nu-\nu')^2+2h(\nu-\nu')m_0c^2.\]
+Equating the two: $(\nu-\nu')m_0c^2=h\nu\nu'(1-\cos\theta)$. Dividing by $\nu\nu'm_0c$,
+\begin{equation}\key{\Delta\lambda=\lambda'-\lambda=\frac{h}{m_0c}(1-\cos\theta)}\qquad\text{(Compton shift)}\end{equation}
+\begin{center}\begin{tikzpicture}
+\draw[ray] (-2.4,0)--(-.2,0) node[pos=.4,above,lab]{incident $\gamma$-ray};\draw[fill=gray!20] (-.2,-.35) rectangle (.2,.35);\draw[dashed] (.2,0)--(2.2,0);
+\draw[ray] (.2,0)--(1.9,1.2) node[midway,above,sloped,lab]{scattered};\node[lab] at (1.15,.3){$\theta$};\draw[fill=gray!20,rotate around={35:(2.15,1.38)}] (1.9,1.22) rectangle (2.45,1.54);\node[lab,right] at (2.4,1.5){detector};
+\begin{scope}[shift={(5.6,-.35)}]\draw[ax] (0,0)--(3.4,0) node[right,lab]{wavelength};\draw[ax] (0,0)--(0,1.8) node[above,lab]{$N$};
+\draw[thick,smooth,samples=80,domain=.1:3.1] plot (\x,{1.0*exp(-((\x-1)/.22)^2)+1.45*exp(-((\x-2.1)/.28)^2)});\draw[dashed] (1,0)--(1,-.1) node[below,lab]{$\lambda$};\draw[dashed] (2.1,0)--(2.1,-.1) node[below,lab]{$\lambda'$};\end{scope}
+\end{tikzpicture}\end{center}
+\textbf{Experiment.} $\gamma$-rays (or X-rays) scattered through $\theta$ into a detector show two peaks. The shifted peak is from nearly free electrons. The unshifted one is from scattering by tightly bound electrons, where the whole atom recoils; its large mass in the denominator makes $\Delta\lambda$ negligible.
+
+\begin{example}[decay into two photons]
+A particle of rest mass $135\un{MeV}/c^2$ moves at $0.8c$ along $x'$ in $S'$; $S'$ moves at $0.6c$ along $x$ in $S$. It decays into two photons, each making the same angle $\theta'$ with the initial direction in $S'$. Find the angle and the photon frequency in $S'$ and in $S$.
+\soln \emph{In $S'$.} $\gamma_{u'}=\tfrac53$: $E'=225\un{MeV}$, $p'=\tfrac53(135)(0.8)=180\un{MeV}/c$. By symmetry each photon has $112.5\un{MeV}$ and momentum of magnitude $112.5\un{MeV}/c$, with longitudinal component $90\un{MeV}/c$:\corr{A61}{momentum of each photon $=90$ MeV/$c$}{$90$ MeV/$c$ is the component along $x'$; the magnitude is $E/c=112.5$ MeV/$c$}
+\[2\times112.5\cos\theta'=180\ \Rightarrow\ \cos\theta'=0.8,\quad \theta'=36.9^\circ.\]
+\emph{In $S$.} $p=\gamma(p'+vE'/c^2)=1.25(180+135)=393.75\un{MeV}/c$ and $E=\gamma(E'+vp')=1.25(225+108)=416.25\un{MeV}$. Each photon has $208.125\un{MeV}$:
+\[\cos\theta=\frac{393.75}{416.25}=0.9459\ \Rightarrow\ \theta=18.9^\circ.\corr{A61}{$\theta\simeq18^\circ$}{$\cos^{-1}(0.9459)=18.9^\circ$}\]
+\emph{Frequencies} ($\nu=E/h$, $h=4.136\e{-21}\un{MeV\,s}$): $\nu'=2.72\e{22}\un{Hz}$ and $\nu=5.03\e{22}\un{Hz}$.\rdg{A61}{$\theta'$ and the frequencies were asked for but never written down}{$\theta'=36.9^\circ$, $\nu'=2.72\times10^{22}$ Hz, $\nu=5.03\times10^{22}$ Hz}
+\end{example}
+
+\subsection{Doppler effect}
+The energy and momentum of a photon change from frame to frame, and hence so does its frequency.
+
+\textbf{Sound} (speed $c_s$ in the medium; upper signs: receding, lower signs: approaching):
+\[\text{observer moving: }\ \nu'=\nu_0\,\frac{c_s\mp v_{\rm obs}}{c_s},\qquad\text{source moving: }\ \nu'=\nu_0\,\frac{c_s}{c_s\pm v_s}.\]
+The two cases differ because sound has a medium. This cannot hold for light, which has none: only the relative velocity matters.
+
+\textbf{Longitudinal Doppler effect.} Let the source be at rest in $S'$, receding with $v$ along $+x$, and let it emit a photon towards the observer in $S$: $p_x'=-h\nu'/c$.
+\[E=\gamma(E'+vp_x')\ \Rightarrow\ h\nu=\gamma h\nu'\Big(1-\frac vc\Big)\ \Rightarrow\ \key{\nu=\nu'\sqrt{\frac{1-\beta}{1+\beta}}}\quad\text{(receding)}\]
+For an approaching source $\beta\to-\beta$. At low speed $\nu\simeq\nu'(1-v/c)$, as for sound.
+
+\textbf{Transverse Doppler effect.} If the photon is received at right angles to the motion in $S$, $p_x=0$ and $E'=\gamma E$:
+\begin{equation}\key{\nu=\nu_{\rm source}\sqrt{1-\frac{v^2}{c^2}}}\corr{A63}{$E=\dfrac{E'}{\sqrt{1-v^2/c^2}}$, $\nu_{DS}=\dfrac{\nu_{\rm source}}{\sqrt{1-v^2/c^2}}$}{$E=E'/\gamma$, so $E$ and $\nu$ are \emph{multiplied} by $\sqrt{1-v^2/c^2}$ (lower, as the notes then say)}\end{equation}
+The frequency is always lowered; there is no classical analogue. It is time dilation: successive maxima are emitted at the same place in $S'$, so $T=\gamma T'$.
+
+\begin{example}
+With what speed must one move for the energy of a $14.4\un{keV}$ $\gamma$-ray to increase by $10^{-6}\un{eV}$?
+\soln $\dfrac{\Delta E}{E}\simeq\dfrac vc\ \Rightarrow\ v=\dfrac{10^{-6}}{14.4\e3}\times3\e{10}\un{cm\,s^{-1}}=2.08\un{cm\,s^{-1}}$, source and observer approaching.
+\end{example}
+
+\subsection{Emission and absorption of a photon; Mössbauer effect}
+An atom or nucleus of mass $m$, initially at rest, goes from $E_n$ to a lower state $E_m$ by emitting a photon.\corr{A64}{``a photon absorbs energy and goes to an excited state''}{an atom or nucleus absorbs the photon and goes to the excited state} Momentum conservation gives it a recoil $p_R=h\nu/c$ and kinetic energy $K_R=p_R^2/2m=(h\nu)^2/2mc^2$:
+\begin{align*}
+\text{emission:}\quad E_n-E_m&=h\nu+K_R=h\nu\Big(1+\frac{h\nu}{2mc^2}\Big),\\
+\text{absorption:}\quad E_n-E_m&=h\nu-K_R=h\nu\Big(1-\frac{h\nu}{2mc^2}\Big).
+\end{align*}
+The emitted photon has slightly too little energy to be reabsorbed by an identical nucleus. The mismatch can be made up by a Doppler shift, i.e.\ by moving the source (\emph{nuclear resonant absorption}). In the \emph{Mössbauer effect} the nucleus is bound in a crystal and emission and absorption are recoil-free.\corr{A64}{``Moserbaur effect''}{Mössbauer effect} Photon recoil combined with the Doppler shift is also the basis of laser cooling.
+
+\section{Centre-of-mass frame}
+The C-frame is the frame in which the sum of the momenta of a system of particles is zero.
+
+\begin{example}[decay in flight]
+A particle of rest mass $M_0$ has total energy $3M_0c^2$. It decays into two identical particles of rest mass $m_0$, which move along the direction of motion of the parent. Find their velocities.
+\soln For the parent $\gamma_L=3$, so $V=\tfrac{\sqrt8}3c=0.943c$, and from $p^2c^2=E^2-M_0^2c^4=8M_0^2c^4$,
+\[p=\sqrt8\,M_0c\qquad(\text{check: }\gamma_LM_0V=3M_0\tfrac{\sqrt8}{3}c).\]
+Momentum and energy are conserved. In the laboratory (L) frame
+\[\gamma_1m_0u_1+\gamma_2m_0u_2=\sqrt8\,M_0c,\qquad \gamma_1m_0c^2+\gamma_2m_0c^2=3M_0c^2.\]
+\begin{added}[the notes stop here, marked ``Pending''; completed solution]
+Use the C-frame, in which the parent is at rest. Each product has energy $\tfrac12M_0c^2=\gamma^*m_0c^2$, so $\gamma^*=M_0/2m_0$ and the products move with $\pm u^*$,
+\[u^*=c\sqrt{1-\frac{4m_0^2}{M_0^2}}\qquad(\text{possible only if }m_0\le M_0/2).\]
+Transforming back to L with $V=\tfrac{\sqrt8}3c$:
+\[\key{u_1=\frac{V+u^*}{1+\dfrac{Vu^*}{c^2}},\qquad u_2=\frac{V-u^*}{1-\dfrac{Vu^*}{c^2}}}\]
+These satisfy both conservation equations (checked algebraically). A number needs the ratio $m_0/M_0$, which the problem in the notes does not give.\end{added}
+\end{example}
+\section{Force in special relativity}
+\subsection{Definition}
+Force is defined as the rate of change of momentum, $\vec F=\dfrac{\dd\vec p}{\dd t}$ (not as $m\vec a$). With $\vec p=\gamma_um_0\vec u=\dfrac{E}{c^2}\vec u$,
+\[\vec F=\vec u\,\dv{}{t}\Big(\frac{E}{c^2}\Big)+\gamma_um_0\vec a=\vec u\,\dv{}{t}\Big(\frac{K}{c^2}\Big)+\gamma_um_0\vec a.\]
+\begin{itemize}
+\item In general $\vec F\neq\gamma_um_0\vec a$, and $\vec a$ is not along $\vec F$.
+\item A constant force does not mean a constant acceleration.
+\end{itemize}
+\textbf{Work and energy.} The work done on the particle equals the increase of its kinetic energy, $\dfrac{\dd K}{\dd t}=\vec F\cdot\vec u$.\corr{A67}{work done ``by the system''}{work done \emph{on} the particle by the force} Hence
+\begin{equation}\label{eq:F}\key{\vec F=\frac{\vec u}{c^2}(\vec F\cdot\vec u)+\gamma_um_0\vec a}\end{equation}
+For $u\ll c$ this reduces to $\vec F=m_0\vec a$.
+
+\subsection{Case 1: force perpendicular to velocity}
+$\vec F\cdot\vec u=0$, so $\vec F=\gamma_um_0\vec a$: here $\vec a\parallel\vec F$. The factor $\gamma_um_0$ is called the \emph{transverse mass}.
+
+\begin{example}
+An electron moves at $0.8c$ perpendicular to a magnetic field of $1.5\un T$. Find the force and the radius of the orbit.
+\soln $F=euB=1.6\e{-19}\times2.4\e8\times1.5=5.76\e{-11}\un N$. The speed is constant, so $F=\gamma_um_0u^2/r$:
+\[r=\frac{\gamma_um_0u^2}{F}=\frac{\tfrac53\times9.1\e{-31}\times(2.4\e8)^2}{5.76\e{-11}}=1.52\e{-3}\un m.\]
+\end{example}
+
+\subsection{Case 2: force parallel to velocity}
+Now $\vec F\cdot\vec u=Fu$, and \eqref{eq:F} gives $F(1-u^2/c^2)=\gamma_um_0a$:
+\begin{equation}\key{F=\frac{m_0a}{(1-u^2/c^2)^{3/2}}=\gamma_u^3m_0a}\end{equation}
+The factor $\gamma_u^3m_0$ is called the \emph{longitudinal mass}.
+
+\textbf{Constant force.} $\displaystyle\int_0^tF\,\dd t=m_0\int_{u_0}^{u_t}\frac{\dd u}{(1-u^2/c^2)^{3/2}}$. With $u=c\sin\theta$ the integral is $\dfrac{u}{\sqrt{1-u^2/c^2}}$, so
+\[Ft=m_0\big[\gamma_tu_t-\gamma_0u_0\big].\]
+
+\begin{example}
+How long does a constant force $F$ take to accelerate a particle of rest mass $m_0$ from rest to $0.2c$?
+\soln \[t=\frac{m_0}{F}\,\frac{0.2c}{\sqrt{1-0.04}}=0.204\,\frac{m_0c}{F}.\corr{A70}{$0.2\times0.97$ in the working}{$0.2/\sqrt{0.96}=0.204$ (the final answer in the notes is right)}\]
+\end{example}
+
+\textbf{Velocity and position.} Let $A=F/m_0$. From $\gamma_tu_t=At+\gamma_0u_0$,
+\begin{equation}u_t=\frac{At+\gamma_0u_0}{\sqrt{1+\Big(\dfrac{At+\gamma_0u_0}{c}\Big)^2}},\qquad
+x=\frac{c^2}{A}\left[\sqrt{1+\Big(\frac{At+\gamma_0u_0}{c}\Big)^2}-\gamma_0\right],\corr{A71}{$x=\dfrac{c^2}{a}\sqrt t$ after the substitution}{$x=\dfrac{c^2}{A}\Big[\sqrt{1+\big(\frac{At+\gamma_0u_0}{c}\big)^2}-\gamma_0\Big]$}\end{equation}
+with $x=0$ at $t=0$. However long the force acts, $u_t<c$. For $At\ll c$ and $u_0=0$, $x\simeq\tfrac12At^2$.
+
+\subsection{Force four-vector}
+\[\fv F=\dv{\fv P}{\tau}=\gamma_u\dv{\fv P}{t}=\gamma_u\Big(F_x,F_y,F_z,\frac ic\,\vec F\cdot\vec u\Big).\corr{A71}{$\fv F=\dfrac{\dd\fv P}{\dd t}$}{$\fv F=\dfrac{\dd\fv P}{\dd\tau}$; only $\tau$ is a four-scalar}\]
+Applying \eqref{eq:M} and dividing by $\gamma_{u'}=\gamma\gamma_u(1-vu_x/c^2)$:
+\begin{equation}\label{eq:FT}\key{F_x'=\frac{F_x-\frac{v}{c^2}\vec F\cdot\vec u}{1-\frac{vu_x}{c^2}},\quad F_y'=\frac{F_y}{\gamma\big(1-\frac{vu_x}{c^2}\big)},\quad F_z'=\frac{F_z}{\gamma\big(1-\frac{vu_x}{c^2}\big)}}\corr{A72}{$\gamma_u=\gamma\gamma_u(1-vu_x/c^2)$}{$\gamma_{u'}=\gamma\gamma_u(1-vu_x/c^2)$ (prime missing)}\end{equation}
+\[\text{power:}\quad \vec F^{\,\prime}\cdot\vec u^{\,\prime}=\frac{\vec F\cdot\vec u-vF_x}{1-\frac{vu_x}{c^2}}.\corr{A73}{$v/c^2$ in the intermediate step}{$v/c$ (from $\beta$)}\]
+Inverse: $v\to-v$ and primes interchanged, e.g.\ $F_x=\dfrac{F_x'+\frac{v}{c^2}\vec F^{\,\prime}\cdot\vec u^{\,\prime}}{1+vu_x'/c^2}$, $F_y=\dfrac{F_y'}{\gamma(1+vu_x'/c^2)}$. For $v\ll c$ the force is the same in all frames.
+
+\textbf{Special case.} For a particle \emph{at rest in $S'$} ($\vec u^{\,\prime}=0$; $S'$ is its proper frame),\corr{A73}{``particle at rest in $S$''}{at rest in $S'$ ($\vec u'=0$)}
+\begin{equation}\label{eq:Frest}\key{F_x=F_x',\qquad F_y=\frac{F_y'}{\gamma},\qquad F_z=\frac{F_z'}{\gamma}}\end{equation}
+The force is largest in the proper frame.
+
+\section{Electric and magnetic fields}
+The force on a charge $q$ with velocity $\vec u$ is $\vec F=q(\vec E+\vec u\times\vec B)$ in every inertial frame, with the same $q$.
+
+\subsection{Transformation of the electric field}
+Let $q$ be at rest in $S'$: $\vec F^{\,\prime}=q\vec E^{\,\prime}$. In $S$ it moves with $v\xh$:
+\[F_x=qE_x,\qquad F_y=q(E_y-vB_z),\qquad F_z=q(E_z+vB_y).\corr{A74}{factors $v$ and $q$ dropped in $F_y$, $F_z$}{$F_y=q(E_y-vB_z)$, $F_z=q(E_z+vB_y)$}\]
+Using \eqref{eq:Frest}, $F_y'=\gamma F_y$ etc.:\corr{A74}{$F_y'=(\dots)/\gamma$}{$F_y'=\gamma F_y$, since $F_y=F_y'/\gamma$}
+\begin{equation}\key{E_x'=E_x,\quad E_y'=\gamma(E_y-vB_z),\quad E_z'=\gamma(E_z+vB_y)}\end{equation}
+Inverse: $E_x=E_x'$, $E_y=\gamma(E_y'+vB_z')$, $E_z=\gamma(E_z'-vB_y')$.
+
+\subsection{Transformation of the magnetic field}
+Let the charge move with $u_0'$ along $y'$ in $S'$:
+\[\vec F^{\,\prime}=q\,(E_x'+u_0'B_z',\ E_y',\ E_z'-u_0'B_x').\]
+In $S$: $u_x=v$, $u_y=u_0'/\gamma$, $u_z=0$, so
+\[F_x=q\Big(E_x+\frac{u_0'}{\gamma}B_z\Big),\qquad F_y=q(E_y-vB_z),\qquad F_z=q\Big(E_z+vB_y-\frac{u_0'}{\gamma}B_x\Big).\]
+Force transformation with $u_x'=0$: $F_x=F_x'+\dfrac{v}{c^2}F_y'u_0'$, $F_y=\dfrac{F_y'}\gamma$, $F_z=\dfrac{F_z'}\gamma$. Comparing the terms in $u_0'$:
+\[B_z=\gamma\Big(B_z'+\frac{v}{c^2}E_y'\Big),\qquad B_x=B_x'.\]
+Repeating with the charge moving along $z'$ gives $B_y=\gamma\big(B_y'-\frac v{c^2}E_z'\big)$. Solving for the primed fields:
+\begin{equation}\key{B_x'=B_x,\quad B_y'=\gamma\Big(B_y+\frac{v}{c^2}E_z\Big),\quad B_z'=\gamma\Big(B_z-\frac{v}{c^2}E_y\Big)}\corr{A77}{the $S\to S'$ formulas are headed ``inverse''; some primes missing in the table}{these are the direct formulas; see the table below for both}\end{equation}
+
+\begin{center}\renewcommand{\arraystretch}{1.25}\begin{tabular}{@{}ll@{\qquad\qquad}ll@{}}\toprule
+\multicolumn{2}{@{}l}{Direct ($S\to S'$)}&\multicolumn{2}{l}{Inverse ($S'\to S$)}\\\midrule
+$E_x'=E_x$&$B_x'=B_x$&$E_x=E_x'$&$B_x=B_x'$\\
+$E_y'=\gamma(E_y-vB_z)$&$B_y'=\gamma(B_y+\frac v{c^2}E_z)$&$E_y=\gamma(E_y'+vB_z')$&$B_y=\gamma(B_y'-\frac v{c^2}E_z')$\\
+$E_z'=\gamma(E_z+vB_y)$&$B_z'=\gamma(B_z-\frac v{c^2}E_y)$&$E_z=\gamma(E_z'-vB_y')$&$B_z=\gamma(B_z'+\frac v{c^2}E_y')$\\\bottomrule\end{tabular}\end{center}
+
+\textbf{Alternative derivation of $B_z'$.} Substitute $E_y'=\gamma(E_y-vB_z)$ in $E_y=\gamma(E_y'+vB_z')$:
+\[\gamma vB_z'=E_y-\gamma^2(E_y-vB_z)=E_y(1-\gamma^2)+\gamma^2vB_z.\]
+Since $1-\gamma^2=-\gamma^2v^2/c^2$, this gives $B_z'=\gamma\big(B_z-\frac{v}{c^2}E_y\big)$.
+
+\textbf{Vector form} ($\parallel$, $\perp$ relative to $\vec v$):
+\[\vec E_\parallel'=\vec E_\parallel,\quad \vec E_\perp'=\gamma\big[\vec E_\perp+(\vec v\times\vec B)_\perp\big],\qquad \vec B_\parallel'=\vec B_\parallel,\quad \vec B_\perp'=\gamma\Big[\vec B_\perp-\frac{1}{c^2}(\vec v\times\vec E)_\perp\Big].\]
+
+\begin{example}[fields and force in three frames]
+$S'$ and $S''$ move at $0.6c$ and $0.8c$ along $x$ with respect to $S$. In $S'$, $\vec B^{\,\prime}=0$ and $\vec E^{\,\prime}=E_0'\yh$, and a charge $q$ is at rest. Find the fields and the force on $q$ in all three frames.
+\soln \emph{$S'$:} $\vec F^{\,\prime}=qE_0'\yh$.
+
+\emph{$S$} ($\gamma=1.25$): $E_y=1.25E_0'$, $B_z=1.25\,\dfrac{0.6c}{c^2}E_0'=0.75\,\dfrac{E_0'}{c}$, others zero. The charge moves with $0.6c\,\xh$:
+\[F_y=q(E_y-0.6c\,B_z)=q(1.25-0.45)E_0'=0.8\,qE_0'=\frac{F_y'}{1.25}.\corr{A79}{$F_y=qE_0'$ in a box, before the right value}{$F_y=0.8\,qE_0'$, as found in the next lines once the magnetic part is included}\]
+\emph{$S''$, from $S$} ($v=0.8c$, $\gamma=\tfrac53$):
+\[E_y''=\tfrac53(1.25-0.8\times0.75)E_0'=\tfrac{13}{12}E_0',\qquad B_z''=\tfrac53(0.75-0.8\times1.25)\frac{E_0'}c=-\tfrac{5}{12}\frac{E_0'}{c}.\corr{A80}{$B_z=1.25\times0.8c\,E_0'/c^2$ inside the $B_z''$ line}{$B_z=1.25\times0.6c\,E_0'/c^2$; $0.8c$ belongs only to the step $S\to S''$ (the final $-\frac5{12}$ is right)}\]
+\emph{$S''$, directly from $S'$.} The velocity of $S''$ with respect to $S'$ is $\dfrac{0.8c-0.6c}{1-0.48}=\dfrac{5}{13}c$, \emph{not} $0.2c$, with $\gamma=\tfrac{13}{12}$.\corr{A79}{first attempt, left unfinished: velocity of $S''$ relative to $S'$ taken as $0.2c$ ($\gamma=1/\sqrt{1-0.04}$)}{relativistic subtraction: $0.2c/0.52=\frac5{13}c$, $\gamma=\frac{13}{12}$} Then $E_y''=\tfrac{13}{12}E_0'$ and $B_z''=-\tfrac{13}{12}\cdot\tfrac5{13}\tfrac{E_0'}c=-\tfrac5{12}\tfrac{E_0'}c$, the same. The charge moves with $u_x''=-\tfrac5{13}c$:
+\[F_y''=q(E_y''-u_x''B_z'')=qE_0'\Big(\frac{13}{12}-\frac{5}{13}\cdot\frac{5}{12}\Big)=\frac{12}{13}\,qE_0'.\]
+\begin{center}\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}lccc@{}}\toprule
+ & $S'$ (charge at rest) & $S$ & $S''$\\\midrule
+velocity of $q$ & $0$ & $0.6c$ & $-\frac5{13}c$\\
+$E_y/E_0'$ & $1$ & $1.25$ & $\frac{13}{12}$\\
+$cB_z/E_0'$ & $0$ & $0.75$ & $-\frac5{12}$\\
+$F_y/qE_0'$ & $1$ & $0.8$ & $\frac{12}{13}$\\\bottomrule\end{tabular}\end{center}
+In each frame $F_y=F_y'/\gamma$, as \eqref{eq:Frest} requires.
+\end{example}
+
+\section{Current density four-vector}
+\subsection{Charge and current density}
+Current density is the charge crossing unit area per unit time, $\vec J=nq\vec v_d$.\corr{A81}{$\vec J$ defined as ``charge carriers per unit volume''}{$n$ is the number of carriers per unit volume; $\vec J=nq\vec v_d$} The carriers are scattered and move with an average drift velocity $\vec v_d$. Consider charges $q$ all moving with $\vec u$, with $n$ carriers per unit volume in $S$ and $n_0$ in their rest frame. The volume is contracted along the motion, so $n=\gamma_un_0$:
+\[\rho_0=n_0q\ \text{(proper charge density, a four-scalar)},\qquad \rho=\gamma_u\rho_0,\qquad \vec J=\rho\vec u=\gamma_u\rho_0\vec u.\]
+\begin{equation}\key{\fv J=\rho_0\fv U=(J_x,J_y,J_z,i\rho c)}\corr{A82}{extra factor $\gamma_u$ multiplying $\vec J$ and $\rho c$}{$\gamma_u$ is already contained in $\rho=\gamma_u\rho_0$}\end{equation}
+\[J_x'=\gamma(J_x-v\rho),\quad J_y'=J_y,\quad J_z'=J_z,\quad \rho'=\gamma\Big(\rho-\frac{v}{c^2}J_x\Big);\]
+\[J_x=\gamma(J_x'+v\rho'),\qquad \rho=\gamma\Big(\rho'+\frac v{c^2}J_x'\Big).\corr{A82}{$\rho$ on the right-hand side of the inverse}{$\rho'$}\]
+
+\subsection{A current-carrying conductor}
+In $S$ the wire is neutral, $\rho_e+\rho_p=0$. The current is due to the electrons only; the positive charges do not move in $S$:\corr{A82--83}{``charge carriers $+q$ in the $+$ve $x$ direction'' and, on the next page, ``$+$ve charges are immobile''}{the positive ions are at rest in $S$; only the electrons drift}
+\[J_x=\rho_ev_d,\qquad J_{p}=0,\]
+where $v_d$ is the $x$-component of the drift velocity (negative if the electrons drift along $-x$). Take $S'$ moving with the electrons, $v=v_d$:
+\[\rho_e'=\gamma\Big(\rho_e-\frac{v_d}{c^2}\rho_ev_d\Big)=\gamma\rho_e\Big(1-\frac{v_d^2}{c^2}\Big)=\frac{\rho_e}{\gamma},\qquad \rho_p'=\gamma\rho_p,\]
+\[\rho'=\rho_e'+\rho_p'=\gamma\rho_p\Big[1-\Big(1-\frac{v_d^2}{c^2}\Big)\Big]=\key{\gamma\rho_p\frac{v_d^2}{c^2}}\corr{A83}{$\rho'=\gamma\rho_p\dfrac{v_d}{c^2}$}{$\rho'=\gamma\rho_p\dfrac{v_d^2}{c^2}$}\]
+A wire that is neutral in $S$ is charged in $S'$.
+
+\section{Invariance of Maxwell's equations}
+\[\nabla\cdot\vec E=\frac{\rho}{\varepsilon_0},\qquad\nabla\cdot\vec B=0,\qquad\nabla\times\vec E=-\pd{\vec B}{t},\qquad\nabla\times\vec B=\mu_0\vec J+\mu_0\varepsilon_0\pd{\vec E}{t}.\]
+These keep the same form under the Lorentz transformation. As an example take the $y$-component of Faraday's law in $S$:\rdg{A84}{Top of the sheet torn}{``Maxwell equations are invariant under Lorentz transformation''; expansion of $\nabla\times\vec E=-\partial\vec B/\partial t$ in $S$}
+\[\pd{E_x}{z}-\pd{E_z}{x}=-\pd{B_y}{t}.\]
+By the chain rule, with $x'=\gamma(x-vt)$ and $t'=\gamma(t-vx/c^2)$,
+\[\pd{}{x}=\gamma\Big(\pd{}{x'}-\frac{v}{c^2}\pd{}{t'}\Big),\quad\pd{}{y}=\pd{}{y'},\quad\pd{}{z}=\pd{}{z'},\quad\pd{}{t}=\gamma\Big(\pd{}{t'}-v\pd{}{x'}\Big).\corr{A84}{(crossed out) $\pd{}{x}=\pd{x'}{x}\pd{}{x'}+\pd{y'}{y}\pd{}{y'}+\dots+\pd{t'}{t}\pd{}{t'}$}{every term needs $\partial/\partial x$: $\pd{}{x}=\pd{x'}{x}\pd{}{x'}+\pd{t'}{x}\pd{}{t'}$}\]
+Substituting and collecting the $x'$ and $t'$ derivatives:
+\[\pd{E_x}{z'}-\pd{}{x'}\underbrace{\big[\gamma(E_z+vB_y)\big]}_{E_z'}=-\pd{}{t'}\underbrace{\Big[\gamma\Big(B_y+\frac{v}{c^2}E_z\Big)\Big]}_{B_y'}.\]
+Since $E_x=E_x'$,
+\begin{equation}\key{\pd{E_x'}{z'}-\pd{E_z'}{x'}=-\pd{B_y'}{t'}}\end{equation}
+which has the same form as in $S$. The other components and equations follow in the same way. \hfill\textbf{End of Part I}
+\clearpage
+\part{Special relativity and invariances}
+\section{Transformations and postulates}
+\subsection{Galilean transformation (\texorpdfstring{$v\ll c$}{v << c})}
+\[x'=x-vt,\quad y'=y,\quad z'=z,\quad t'=t;\qquad u_x'=u_x-v;\qquad \vec a^{\,\prime}=\vec a.\]
+Coordinates and velocity are \emph{variant} under the Galilean transformation; acceleration, time and Newton's law are \emph{invariant}. In inertial frames only relative motion has observable effects.
+
+\textbf{Michelson--Morley.} It was assumed that light has speed $c$ with respect to the aether. Attempts to explain the null result were the aether-drag hypothesis and the Lorentz length contraction, $l=l_0\sqrt{1-v^2/c^2}$.
+
+\textbf{Postulates of special relativity.}
+\begin{enumerate}
+\item All the laws of physics (mechanics and electromagnetism) are the same in all inertial frames.
+\item The speed of light in vacuum is the same in all inertial frames.
+\end{enumerate}
+
+\subsection{Lorentz transformation}
+\[x'=\gamma(x-vt),\quad y'=y,\quad z'=z,\quad t'=\gamma\Big(t-\frac{v}{c^2}x\Big);\qquad x=\gamma(x'+vt'),\quad t=\gamma\Big(t'+\frac{v}{c^2}x'\Big).\]
+For $v\ll c$ it reduces to the Galilean transformation. The quantity
+\[x^2+y^2+z^2-c^2t^2=x'^2+y'^2+z'^2-c^2t'^2\]
+is invariant under the Lorentz transformation, whatever its value; it is zero for events connected by a light signal.\corr{B2}{``the quantity $x^2+y^2+z^2-c^2t^2=0$ is invariant''}{the quantity $x^2+y^2+z^2-c^2t^2$ is invariant for \emph{any} value, not only $0$}
+
+\subsection{Two events in two frames}
+Let events $A$ and $B$ have coordinates $(x_A,t_A)$, $(x_B,t_B)$ in $S$ and $(x_A',t_A')$, $(x_B',t_B')$ in $S'$.
+\begin{align*}
+x_A'&=\gamma(x_A-vt_A),& t_A'&=\gamma\Big(t_A-\frac v{c^2}x_A\Big),& x_A&=\gamma(x_A'+vt_A'),& t_A&=\gamma\Big(t_A'+\frac v{c^2}x_A'\Big),\\
+x_B'&=\gamma(x_B-vt_B),& t_B'&=\gamma\Big(t_B-\frac v{c^2}x_B\Big),& x_B&=\gamma(x_B'+vt_B'),& t_B&=\gamma\Big(t_B'+\frac v{c^2}x_B'\Big).\corr{B2}{$t_A'$ written with $t_B$, $x_B$; primes missing in the inverse $t_A$, $t_B$}{subscripts and primes as shown}
+\end{align*}
+\begin{description}[leftmargin=1.2em]
+\item[Case 1.] Co-local but not simultaneous in $S$ ($x_A=x_B$, $t_A\ne t_B$): $x_B'-x_A'=\gamma v(t_A-t_B)\neq0$. Not co-local in $S'$.
+\item[Case 2.] Co-local and simultaneous in $S$: also co-local and simultaneous in $S'$.
+\item[Case 3.] Simultaneous but not co-local in $S$ ($t_A=t_B$, $x_A\neq x_B$): $t_B'-t_A'=\gamma\dfrac{v}{c^2}(x_A-x_B)\neq0$. Not simultaneous in $S'$.
+\end{description}
+
+\section{Length contraction and time dilation}
+\subsection{Length contraction}
+The endpoints are measured simultaneously in $S$ ($t_A=t_B$). The rod is at rest in $S'$: $l'=x_B'-x_A'$ is the proper length and $l=x_B-x_A$ the improper one.
+\[x_B'-x_A'=\gamma\big[(x_B-x_A)-v(t_B-t_A)\big]=\gamma(x_B-x_A)\ \Rightarrow\ \key{l=\frac{l'}\gamma=l'\sq}\corr{B3}{$v$ missing before $(t_B-t_A)$; $l=\dfrac{l'}{\sqrt{1-v^2/c^2}}$}{$l=l'\sqrt{1-v^2/c^2}$}\]
+Contraction takes place only along the direction of motion. For a rod at angle $\theta'$ to the motion in $S'$:
+\[l=l'\sqrt{\cos^2\theta'\Big(1-\frac{v^2}{c^2}\Big)+\sin^2\theta'}=l'\sqrt{1-\frac{v^2}{c^2}\cos^2\theta'},\qquad \tan\theta=\gamma\tan\theta'.\corr{B3}{$\theta$ in the formula for $l$}{$\theta'$, the angle in the rest frame of the rod}\]
+At $\theta'=90^\circ$ there is no contraction.
+
+\subsection{Time dilation}
+For a clock at rest in $S'$, $x_A'=x_B'$:\corr{B3}{$x_A=x_B$}{$x_A'=x_B'$: the clock is at rest in $S'$}
+\[\key{\Delta t=\gamma\,\Delta t'=\frac{\Delta t'}{\sqrt{1-v^2/c^2}}}\qquad\Big(\Delta t'=\Delta t\sq\ \text{is the proper time}\Big).\corr{B3}{$\Delta t'=\dfrac{\Delta t}{\sqrt{1-v^2/c^2}}$}{$\Delta t'=\Delta t\sqrt{1-v^2/c^2}$}\]
+
+\begin{example}[muon decay]
+$\mu^-\to e^-+\bar\nu_e+\nu_\mu$, with $\tau_0=2.2\e{-6}\un s$ at rest. Find the lifetime at $v=0.99c$.
+\soln $\gamma=1/\sqrt{1-0.9801}=7.09$, so $\tau=\gamma\tau_0=15.6\e{-6}\un s=15.6\un{\mu s}$.\corr{B3}{$\tau'=\tau_0/\sqrt{1-v^2/c^2}\simeq7.088$}{$7.088$ is $\gamma$; the lifetime is $\gamma\tau_0=15.6\ \mu$s}
+\end{example}
+
+\begin{example}[moving charged rod]
+A rod of proper length $L$ carries charge $Q$, so $\lambda_0=Q/L$. When it moves along its length with $v$, the charge is unchanged and the length is contracted:
+\[\lambda=\frac{Q}{L\sqrt{1-v^2/c^2}}=\gamma\lambda_0.\]
+\end{example}
+
+\begin{example}[two events]
+$x_B-x_A=7.5\e8\un m$ and $t_B-t_A=6.5\un s$.\rdg{B4}{Blurred data; exponent hard to read; no question or answer written}{$7.5\times10^{8}$ m and $6.5$ s. The exponent could also be a 5; 8 is adopted because it makes $c\Delta t$, $\Delta x$ and $c\Delta\tau$ an exact $13:5:12$ triple}
+\begin{added}[the notes give only these data; the natural questions are answered here]
+$\Delta x/c=2.5\un s<6.5\un s$, so the interval is time-like and the proper time interval is $\Delta\tau=\sqrt{6.5^2-2.5^2}=6\un s$. The frame in which both events occur at the same place moves with $v=\Delta x/\Delta t=1.15\e8\un{m\,s^{-1}}=\tfrac5{13}c$.\end{added}
+\end{example}
+
+\section{Velocities and light}
+\subsection{Transformation of velocity}
+\[u_x'=\dv{x'}{t'}=\frac{u_x-v}{1-\frac{vu_x}{c^2}},\qquad u_y'=\frac{u_y}{\gamma\big(1-\frac{vu_x}{c^2}\big)},\qquad u_z'=\frac{u_z}{\gamma\big(1-\frac{vu_x}{c^2}\big)}.\corr{B4}{$u_z$ in the denominator of $u_z'$; $\dd x'=\gamma(u_x-v\,\dd t)$, $\dd y'=u_y$, $\dd z'=u_z$}{$u_x$ in all three denominators; $\dd x'=\gamma(\dd x-v\,\dd t)$, $\dd y'=\dd y$, $\dd z'=\dd z$}\]
+
+\begin{example}
+Seen from the earth ($S$), $A$ moves at $c/2$ along $x$ and $B$ at $c/2$ at $60^\circ$ to it. Find the velocity of $B$ with respect to $A$.
+\begin{center}\begin{tikzpicture}\draw[vel] (0,0)--(2.4,0) node[right,lab]{$A$: $c/2$};\draw[vel] (0,0)--(60:2.1) node[right,lab]{$B$: $c/2$};\draw (.6,0) arc (0:60:.6);\node[lab] at (30:.95){$60^\circ$};\end{tikzpicture}\end{center}
+\soln $u_x=\tfrac c2\cos60^\circ=\tfrac c4$, $u_y=\tfrac{\sqrt3}{4}c$, $v=\tfrac c2$, $\gamma=\tfrac2{\sqrt3}$, and $1-\tfrac{vu_x}{c^2}=\tfrac78$.
+\[u_x'=\frac{\frac c4-\frac c2}{7/8}=-\frac27c,\qquad u_y'=\frac{\frac{\sqrt3}4c}{\frac{2}{\sqrt3}\cdot\frac78}=\frac37c,\qquad |u'|=\frac{\sqrt{13}}{7}c=0.515c.\]
+\end{example}
+
+\subsection{Light in a moving medium}
+Water of refractive index $n$ flows with $v$ in $S$. In the water frame $u_x'=c/n$, so
+\[u=\frac{\frac cn+v}{1+\frac{v}{cn}}=\frac{c(c+nv)}{cn+v}.\]
+By the binomial expansion, for $v\ll c$,
+\[u=\frac cn\Big(1+\frac{nv}{c}\Big)\Big(1+\frac{v}{nc}\Big)^{-1}\simeq\frac cn\Big(1+\frac{nv}c\Big)\Big(1-\frac v{nc}\Big)\simeq\key{\frac cn+v\Big(1-\frac1{n^2}\Big)}\corr{B5}{$u=\dfrac{n(c+nv)}{cn+v}$}{$u=\dfrac{c(c+nv)}{cn+v}$ (dimensions of velocity)}\]
+
+\subsection{Doppler effect}
+\textbf{Sound} (speed $V$), source at rest, observer moving with $V_o$: $\nu=\nu_0\dfrac{V\pm V_o}{V}$ ($+$ approaching, $-$ receding).\corr{B5}{$V_s$ in the denominator}{$V$, the speed of sound (the source is at rest)}
+
+\textbf{Light}, longitudinal (the same whether the source or the observer moves):
+\[\text{approaching: }\ \nu=\nu_0\sqrt{\frac{1+\beta}{1-\beta}},\qquad\text{receding: }\ \nu=\nu_0\sqrt{\frac{1-\beta}{1+\beta}}.\]
+\textbf{General direction} ($\theta$ = angle, in the observer's frame, between the velocity of the source and the direction from source to observer):
+\[\key{\nu=\nu_0\,\frac{\sqrt{1-v^2/c^2}}{1-\frac vc\cos\theta}}\]
+\begin{center}\begin{tikzpicture}\draw[vel] (0,0)--(1.8,0) node[above,lab]{$v$};\draw[dashed] (1.8,0)--(3.4,0);\fill (0,0) circle (2pt) node[left,lab]{source};\draw[ray] (0,0)--(-40:2.2) node[right,lab]{observer};\draw (.6,0) arc (0:-40:.6);\node[lab] at (-20:.85){$\theta$};\end{tikzpicture}\end{center}
+$\theta=0$: approaching; $\theta=\pi$: receding; $\theta=90^\circ$: the transverse effect $\nu=\nu_0\sqrt{1-v^2/c^2}$.
+
+\section{Momentum, energy and force}
+\subsection{Relativistic momentum and energy}
+If the masses of the particles are assumed to be independent of speed, the law of conservation of momentum is not valid in all inertial frames. To keep momentum conserved,
+\[m=\frac{m_0}{\sqrt{1-v^2/c^2}}\quad(m_0:\text{ proper mass}),\qquad \vec p=\gamma m_0\vec v.\]
+The work done by the force gives the kinetic energy, $\dd E_K=\vec F\cdot\dd\vec r$:
+\[E_K=mc^2-m_0c^2,\qquad E=mc^2=\gamma m_0c^2,\qquad p^2=m_0^2c^2(\gamma^2-1),\qquad \key{E^2=p^2c^2+m_0^2c^4}\corr{B6}{$\gamma_0m_0c^2$}{$\gamma m_0c^2$: $\gamma_0$ would suggest a different Lorentz factor}\]
+For a photon ($m_0=0$), $E=pc$.
+
+\subsection{Transformation of momentum and energy}
+With real components $(ct,x,y,z)$ the Lorentz transformation reads
+\[\begin{pmatrix}ct'\\x'\\y'\\z'\end{pmatrix}=\begin{pmatrix}\gamma&-\beta\gamma&0&0\\-\beta\gamma&\gamma&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix}\begin{pmatrix}ct\\x\\y\\z\end{pmatrix},\qquad
+\begin{pmatrix}E'/c\\p_x'\\p_y'\\p_z'\end{pmatrix}=\begin{pmatrix}\gamma&-\beta\gamma&0&0\\-\beta\gamma&\gamma&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix}\begin{pmatrix}E/c\\p_x\\p_y\\p_z\end{pmatrix}.\corr{B7}{column $(E,p_x,p_y,p_z)$ with the same matrix; $E=\gamma(E-vp_x)$}{$(E/c,p_x,p_y,p_z)$; $E'=\gamma(E-vp_x)$}\]
+This is the same transformation as the matrix \eqref{eq:M} of Part I, which uses $ict$ as the fourth component. Written out:
+\[p_x'=\gamma\Big(p_x-\frac{v}{c^2}E\Big),\quad p_y'=p_y,\quad p_z'=p_z,\quad E'=\gamma(E-vp_x).\]
+
+\subsection{Motion under a constant force}
+$F_0=\dv{}{t}(\gamma m_0v)$, starting from rest at $x=0$:
+\[v(t)=\frac{F_0ct}{\sqrt{F_0^2t^2+m_0^2c^2}},\qquad \key{x(t)=\frac{m_0c^2}{F_0}\left[\sqrt{1+\Big(\frac{F_0t}{m_0c}\Big)^2}-1\right]}\corr{B8}{$\sqrt{1+\dfrac{F_0t}{mc^2}}$}{$\sqrt{1+\Big(\dfrac{F_0t}{m_0c}\Big)^2}$}\]
+This is a hyperbola in the $x$--$t$ plane (\emph{hyperbolic motion}).
+
+\subsection{Work--energy theorem}
+\[W=\int\dv pt\,\dd x=\int v\,\dd(\gamma m_0v)=\int\gamma^3m_0v\,\dd v=\Big[\gamma m_0c^2\Big]_i^f=m_fc^2-m_ic^2,\]
+using $\dfrac{\dd(\gamma m_0v)}{\dd v}=\gamma^3m_0$.
+
+\subsection{Transformation of force}
+From $\dd p_x=\gamma\big(\dd p_x'+\frac v{c^2}\dd E'\big)$, $\dd p_y=\dd p_y'$ and $\dd t=\gamma\big(\dd t'+\frac v{c^2}\dd x'\big)$, for a particle at rest in $S'$ ($\dd x'=0$, $\dd E'=0$):
+\[F_x=F_x',\qquad F_y=\frac{F_y'}\gamma,\qquad F_z=\frac{F_z'}\gamma.\corr{B8}{$F_y'=\dfrac{F_y}\gamma$}{$F_y=\dfrac{F_y'}\gamma$ for a particle at rest in $S'$ (agrees with Part I)}\]
+Only the force perpendicular to the relative motion changes.
+
+\section{Electromagnetism and invariants}
+\subsection{Magnetism as a relativistic effect}
+\begin{center}\begin{tikzpicture}
+\draw (0,0) rectangle (5,.8);\foreach \x in {.4,.9,...,4.7}{\node[font=\scriptsize] at (\x,.57){$-$};\node[font=\scriptsize] at (\x,.22){$+$};}
+\draw[vel] (-.1,.57)--(-1.1,.57) node[left,lab]{$v$};\draw[vel] (5.1,.22)--(6.1,.22) node[right,lab]{$v$};\node[lab] at (2.5,1.05){$-\lambda$};\node[lab] at (2.5,-.28){$+\lambda$};
+\fill (2.5,-1.2) circle (2pt) node[left,lab]{$q$};\draw[vel] (2.6,-1.2)--(3.5,-1.2) node[right,lab]{$u$};\end{tikzpicture}\end{center}
+\begin{added}[the notes contain only the figure of the wire; the charge $q$ and the argument are supplied]
+A line charge $+\lambda$ moves to the right and $-\lambda$ to the left, each with speed $v$. In $S$ the wire is neutral and carries the current $I=2\lambda v$. A charge $q$ at distance $s$ moves parallel to the wire with speed $u$. In the rest frame of $q$ the two line charges are contracted differently, and the charge-density transformation gives
+\[\lambda'=-\gamma_u\frac{u}{c^2}I=-\frac{2\lambda uv}{c^2\sqrt{1-u^2/c^2}}\neq0.\]
+So $q$ feels an electric force $F'=\dfrac{q\lambda'}{2\pi\varepsilon_0s}$. Back in $S$, $F=\dfrac{F'}{\gamma_u}=-qu\,\dfrac{\mu_0I}{2\pi s}$ (negative means attraction, for $q>0$). This is exactly the magnetic force $quB$.\end{added}
+
+\subsection{Field transformation}
+\begin{center}\begin{tikzpicture}
+\draw[very thick] (0,1.5)--(4,1.5) node[right,lab]{$+\sigma$};\draw[very thick] (0,0)--(4,0) node[right,lab]{$-\sigma$};\foreach \x in {.5,1.25,2,2.75,3.5}\draw[->] (\x,1.45)--(\x,.07);\node[lab] at (1.63,.75){$\vec E$};
+\axesat{6.2}{.2}{$S'$}{'}\draw[vel] (7,1)--(8.1,1) node[right,lab]{$v$ (parallel to the plates)};\end{tikzpicture}\end{center}
+A capacitor at rest in $S$ has surface charge density $\pm\sigma$ and $E=\sigma/\varepsilon_0$. For $S'$ moving parallel to the plates, the plates are contracted along the motion, so the density is $\pm\gamma\sigma$ and $E'=\gamma E$. In general, for relative motion $v$ along $x$,
+\[E_x'=E_x,\quad E_y'=\gamma(E_y-vB_z),\quad E_z'=\gamma(E_z+vB_y);\]
+\[B_x'=B_x,\quad B_y'=\gamma\Big(B_y+\frac v{c^2}E_z\Big),\quad B_z'=\gamma\Big(B_z-\frac v{c^2}E_y\Big).\]
+
+\begin{example}[charge moving in a field]
+A charge $q$ moves with $\vec v$; $S'$ moves with the same $\vec v$.
+\begin{added}[the notes contain only the figure]
+In $S$ the force is $\vec F=q(\vec E+\vec v\times\vec B)$. In $S'$ the charge is at rest, so only the electric field acts, $\vec F^{\,\prime}=q\vec E^{\,\prime}$. If there is only a magnetic field in $S$, then $\vec E^{\,\prime}=\gamma\,\vec v\times\vec B$, and the two forces are related by $F_\perp=F_\perp'/\gamma$.\end{added}
+\end{example}
+
+\subsection{Conservation and invariance}
+\begin{itemize}
+\item \textbf{Invariant}: has the same value in all reference frames.
+\item \textbf{Conserved}: has the same value before and after a process (in one frame).
+\end{itemize}
+Energy and momentum are conserved but not invariant; rest mass is invariant but the sum of rest masses is not conserved (Part I: $2m_0\to2.5m_0$); charge is both.
+
+\begin{samepage}\textbf{Important invariants:}\corr{B9}{$x^2+y^2+z^2=c^2t^2$ listed as an invariant quantity}{the invariant is $x^2+y^2+z^2-c^2t^2$; the equation is its value for light}\nopagebreak
+\begin{center}\begin{tabular}{@{}ll@{}}\toprule
+rest mass $m_0$ & $E^2-p^2c^2=m_0^2c^4$\\
+$\vec E\cdot\vec B$ & $E^2-c^2B^2$ (fields)\\
+$x^2+y^2+z^2-c^2t^2$ & phase of a wave, $\vec k\cdot\vec r-\omega t$\\
+electric charge & speed of light in vacuum\\
+form of Maxwell's equations&\\\bottomrule\end{tabular}\end{center}\end{samepage}
+
+\begin{example}[two charges]
+$q_1$ is at rest in $S_1$; $q_2$, at perpendicular distance $l$ from it, moves with $v$. $S_2$ is the rest frame of $q_2$.
+\begin{added}[the notes contain only the figure, read in this way]
+In $S_1$ the field of $q_1$ is purely electric, so at the moment when $q_2$ is at the perpendicular distance $l$ the force on it is $F_1=\dfrac{1}{4\pi\varepsilon_0}\dfrac{q_1q_2}{l^2}$. In $S_2$, $q_2$ is at rest and $E_\perp'=\gamma E_\perp$, so $F_2=\gamma F_1$. This is $F_y=F_y'/\gamma$ again; the charges and the distance $l$ are the same in both frames.\end{added}
+\end{example}
+
+\subsection{Summary and a decay at rest}
+\[m=\frac{m_0}{\sqrt{1-v^2/c^2}},\qquad E=\frac{m_0c^2}{\sqrt{1-v^2/c^2}},\qquad\vec p=\frac{m_0\vec v}{\sqrt{1-v^2/c^2}}.\]
+If the rest mass is zero and $v=c$, these expressions for $E$ and $p$ are indeterminate ($0/0$); the relation $E=pc$ still holds.
+
+\begin{example}[pion decay at rest]
+$\pi^-\to\mu^-+\bar\nu_\mu$. Find the energy of the muon, taking the neutrino as massless.
+\soln Before the decay $E=m_\pi c^2$. After it $\vec p_\mu=-\vec p_\nu$; let $p$ be the common magnitude.
+\[m_\pi c^2=\sqrt{p^2c^2+m_\mu^2c^4}+pc.\]
+Here $pc=m_\pi c^2-E_\mu$. Squaring, $E_\mu^2-m_\mu^2c^4=(m_\pi c^2-E_\mu)^2$, so
+\[\key{E_\mu=\frac{m_\pi^2+m_\mu^2}{2m_\pi}\,c^2},\qquad pc=\frac{m_\pi^2-m_\mu^2}{2m_\pi}\,c^2.\corr{B9}{first mass in the numerator looks like $m_\nu$}{$m_\pi$: the neutrino is taken as massless}\]
+\end{example}
+\hfill\textbf{End of Part II}
+
+\clearpage
+\appendix
+\phantomsection\addcontentsline{toc}{part}{Appendices}
+\section{Corrections made to the handwritten notes}\label{app:corr}
+``A8'' means page 8 of the scanned file \emph{Special Relativity NPTEL notes}; ``B3'' means page 3 of \emph{Special Relativity Invariances}. Click a number to go to the place in the text.
+
+{\small\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}p{.8cm}p{1.2cm}>{\raggedright\arraybackslash}p{6cm}>{\raggedright\arraybackslash}p{6.5cm}@{}}
+\toprule No.&Page&In the notes&Corrected to\\\midrule\endfirsthead
+\toprule No.&Page&In the notes&Corrected to\\\midrule\endhead
+\bottomrule\endfoot
+\errata
+\end{longtable}}
+
+\section{Torn, smudged or blank places and how they were read}\label{app:rdg}
+{\small\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}p{.8cm}p{1.2cm}>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{7cm}@{}}
+\toprule No.&Page&Problem&Reading adopted\\\midrule\endfirsthead
+\toprule No.&Page&Problem&Reading adopted\\\midrule\endhead
+\bottomrule\endfoot
+\readings
+\end{longtable}}
+\end{document}

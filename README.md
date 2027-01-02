@@ -43,3 +43,18 @@ constraint that prevents over-subtracting it.
   every soft limit, and the full algebraic assembly.
 
 Sources in `trijet/pdf/`; index in [`trijet/README.md`](trijet/README.md).
+
+## `special_relativity/` — special relativity notes (theory and problems)
+
+Handwritten notes typeset in LaTeX and checked: Part I follows the NPTEL lectures of Prof. Shiva Prasad,
+Part II covers special relativity and invariances.
+
+- **[`special_relativity/special_relativity_notes.pdf`](special_relativity/special_relativity_notes.pdf)** (35 pp, `.tex` alongside) —
+  Appendix A lists every correction made to the handwritten pages, Appendix B every torn or smudged place and how it was read.
+- **[`special_relativity/checks/verify.py`](special_relativity/checks/verify.py)** — symbolic and numerical checks of the formulas and worked examples (requires `sympy`).
+
+```
+cd special_relativity
+latexmk -pdf special_relativity_notes.tex
+python3 checks/verify.py    # 167 checks
+```
